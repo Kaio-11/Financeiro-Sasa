@@ -1052,6 +1052,204 @@ button.cc:hover{transform:translateY(-2px);box-shadow:0 22px 38px rgba(20,45,30,
 
 }
 
+
+
+/* =========================================================
+
+   NOVAS SEÇÕES (fechamento, listas, calendário, faturas, FAB)
+
+   As animações acima continuam iguais.
+
+   ========================================================= */
+
+
+
+/* ---------- fechamento do mês ---------- */
+
+.fechamento{position:relative;overflow:hidden}
+
+.fechamento.fech-ok{background:linear-gradient(135deg,var(--verde-claro),var(--branco) 70%);border-color:var(--verde-borda)}
+
+.fechamento.fech-ruim{background:linear-gradient(135deg,var(--vermelho-claro),var(--branco) 70%);border-color:#F3C3C3}
+
+.fech-topo{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+.fech-numero{font-size:44px;font-weight:800;letter-spacing:-2px;line-height:1.05;margin:6px 0 4px;color:var(--tinta)}
+
+.fech-ok .fech-numero{color:var(--verde-escuro)}
+
+.fech-ruim .fech-numero{color:var(--vermelho)}
+
+.fech-frase{margin:0;font-size:12.5px;color:var(--tinta-2);font-weight:600;line-height:1.5}
+
+.fech-contas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+
+.fech-contas > div{background:rgba(255,255,255,.6);border:1px solid var(--borda);border-radius:12px;padding:8px 10px}
+
+.fech-contas span{display:block;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-3)}
+
+.fech-contas b{display:block;font-size:13px;margin-top:2px}
+
+
+
+/* ---------- linhas de lista ---------- */
+
+.linha-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #EFF2ED;min-width:0}
+
+.linha-item:last-child{border-bottom:0}
+
+.linha-item.apagado{opacity:.55}
+
+.linha-info{flex:1;min-width:0}
+
+.linha-info b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.linha-info span{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--tinta-3);font-weight:600;flex-wrap:wrap}
+
+.riscado{text-decoration:line-through}
+
+.caixa-check{width:24px;height:24px;flex:0 0 24px;border-radius:7px;border:1.5px solid var(--borda);background:var(--branco);display:grid;place-items:center;cursor:pointer;color:#fff;padding:0}
+
+.caixa-check.on{background:var(--verde);border-color:var(--verde)}
+
+.linha-bolinha{width:9px;height:9px;border-radius:99px;flex:0 0 9px}
+
+.linha-bolinha.saida{background:var(--vermelho)}
+
+.linha-bolinha.entrada{background:var(--verde)}
+
+.linha-bolinha.pago{background:var(--verde-borda)}
+
+.mini-form{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--borda)}
+
+.mini-form .input{flex:1;min-width:110px;padding:7px 9px;font-size:12px}
+
+.mini-form .input-valor{max-width:96px;flex:0 0 96px}
+
+.mini-check{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--tinta-2);white-space:nowrap}
+
+
+
+/* ---------- calendário ---------- */
+
+.cal-semana{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+
+.cal-semana span{text-align:center;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-3)}
+
+.cal-grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+
+.cal-vazio{min-height:46px}
+
+.cal-dia{min-height:46px;border:1px solid var(--borda);background:var(--branco);border-radius:9px;padding:4px 4px 3px;display:flex;flex-direction:column;gap:2px;cursor:pointer;font:inherit;color:var(--tinta);text-align:left}
+
+.cal-dia:hover{border-color:var(--verde-borda)}
+
+.cal-dia.hoje{border-color:var(--verde);border-width:1.5px}
+
+.cal-dia.sel{background:var(--verde-claro);border-color:var(--verde)}
+
+.cal-num{font-size:11px;font-weight:800;line-height:1}
+
+.cal-pontos{display:flex;gap:3px;flex-wrap:wrap}
+
+.cal-ponto{width:6px;height:6px;border-radius:50%;display:inline-block}
+
+.cal-ponto.saida{background:var(--vermelho)}
+
+.cal-ponto.entrada{background:var(--verde)}
+
+.cal-totais{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+
+
+
+/* ---------- faturas do cartão ---------- */
+
+.bolinha-cartao{width:14px;height:14px;border-radius:50%;flex:0 0 14px;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--borda)}
+
+.faturas{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+
+.fatura{display:flex;align-items:center;gap:4px;background:#F7FAF5;border:1px solid var(--borda);border-radius:10px;padding:5px 6px 5px 8px;font-size:10.5px;font-weight:800;color:var(--tinta-2)}
+
+.fatura.atual{border-color:var(--verde-borda);background:var(--verde-claro);color:var(--verde-escuro)}
+
+.fatura b{flex:1;font-size:11px;color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.fatura.atual b{color:var(--verde-escuro)}
+
+.campo-busca{display:flex;gap:6px}
+
+.campo-busca .input{flex:1}
+
+
+
+/* ---------- botão flutuante ---------- */
+
+.fab{position:fixed;right:20px;bottom:20px;width:54px;height:54px;border-radius:50%;border:0;background:var(--verde);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 28px rgba(22,163,74,.35);z-index:60;transition:.18s;font:inherit}
+
+.fab:hover{background:var(--verde-escuro);transform:translateY(-2px)}
+
+.fab:active{transform:scale(.95)}
+
+.toast{bottom:84px}
+
+
+
+/* ---------- celular: cabeçalho fixo em cima, menu fixo embaixo ---------- */
+
+@media (max-width:980px){
+
+  body{padding:0}
+
+  .sidebar{position:fixed;top:0;left:0;right:0;margin:0;width:auto;padding:6px 12px;border-radius:0;border:0;border-bottom:1px solid var(--borda);flex-direction:row;align-items:center;gap:8px;z-index:55;box-shadow:0 2px 10px rgba(20,45,30,.06);height:54px;overflow:visible;background:var(--branco);bottom:auto}
+
+  .marca{padding:0;margin:0;border:0;flex:0 0 auto;gap:8px}
+
+  .marca span:not(.marca-icone){display:none}
+
+  .marca-icone{width:34px;height:34px;flex:0 0 34px}
+
+  .marca b{font-size:14px}
+
+  .nav{position:fixed;left:0;right:0;bottom:0;flex-direction:row;gap:0;background:var(--branco);border-top:1px solid var(--borda);padding:5px 2px calc(5px + env(safe-area-inset-bottom));z-index:55;margin:0;overflow-x:auto;scrollbar-width:none;justify-content:space-between;width:auto}
+
+  .nav::-webkit-scrollbar{display:none}
+
+  .nav-item{flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:9px;padding:3px 2px;border-radius:8px;flex:1 0 auto;min-width:52px;text-align:center;white-space:nowrap;width:auto;line-height:1.1}
+
+  .nav-item svg{width:17px;height:17px;flex:0 0 17px}
+
+  .sidebar-pe{display:none}
+
+  .conteudo{margin:0;padding:calc(54px + 12px) max(12px, env(safe-area-inset-left)) calc(86px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-right));max-width:none}
+
+  .topbar{padding:0 2px 0}
+
+  .topbar h1{font-size:20px}
+
+  .topbar .sub{display:none}
+
+  .seletor{margin-left:auto}
+
+  .fab{right:14px;bottom:calc(72px + env(safe-area-inset-bottom));width:52px;height:52px}
+
+  .toast{left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:none}
+
+  .fech-numero{font-size:36px}
+
+  .fech-contas{grid-template-columns:1fr}
+
+}
+
+@media (max-width:760px){
+
+  .cal-dia{min-height:42px;padding:3px}
+
+  .cal-num{font-size:10px}
+
+  .mini-form .input-valor{max-width:none;flex:1 0 90px}
+
+}
+
 `;
 
 
@@ -1690,7 +1888,19 @@ function carregarDados() {
 
   const p = carregarPacoteLocal();
 
-  return p ? p.dados : dadosIniciais();
+  if (!p) return migrarDados(dadosIniciais());
+
+  if (!p.dados.fechamento) {
+
+    try {
+
+      localStorage.setItem("snoopy-financas-legado-v1", JSON.stringify(p.dados));
+
+    } catch (e) {/* sem localStorage */}
+
+  }
+
+  return migrarDados(p.dados);
 
 }
 
@@ -3198,789 +3408,205 @@ function ItemTransacao({
 
 /* =========================================================
 
-   ABA: VISÃO GERAL
+   PLANEJAMENTO DO MÊS - fechamento, entradas, contas e migração
+
+   (mantém os dados antigos: nada é apagado na atualização)
 
    ========================================================= */
 
 
 
-function CartaoMeta({
+function normalizarFechamento(d) {
 
-  meta,
+  const f = d && d.fechamento || {};
 
-  salvarMeta
+  return {
 
-}) {
+    saldoAtual: Number(f.saldoAtual) || 0,
 
-  const [editando, setEditando] = useState(false);
+    reserva: Number(f.reserva) || 0,
 
-  const [obj, setObj] = useState("");
+    entradas: Array.isArray(f.entradas) ? f.entradas : [],
 
-  const [guardado, setGuardado] = useState("");
+    contas: Array.isArray(f.contas) ? f.contas : []
 
-  const [aporte, setAporte] = useState("");
-
-  useEffect(() => {
-
-    setObj(String(meta.objetivo).replace(".", ","));
-
-    setGuardado(String(meta.guardado).replace(".", ","));
-
-  }, [meta]);
-
-  const pct = meta.objetivo > 0 ? Math.min(100, meta.guardado / meta.objetivo * 100) : 0;
-
-  const pctTexto = meta.objetivo > 0 ? Math.round(meta.guardado / meta.objetivo * 100) : 0;
-
-  const concluida = meta.objetivo > 0 && meta.guardado >= meta.objetivo;
-
-  function guardarEdicao() {
-
-    const o = parseValor(obj);
-
-    const g = parseValor(guardado);
-
-    if (!(o > 0)) return;
-
-    salvarMeta({
-
-      objetivo: o,
-
-      guardado: Number.isFinite(g) && g >= 0 ? g : 0
-
-    });
-
-    setEditando(false);
-
-  }
-
-  function adicionarAporte() {
-
-    const v = parseValor(aporte);
-
-    if (!(v > 0)) return;
-
-    salvarMeta(Object.assign({}, meta, {
-
-      guardado: round2(meta.guardado + v)
-
-    }));
-
-    setAporte("");
-
-  }
-
-  return /*#__PURE__*/React.createElement(Cartao, {
-
-    titulo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", null, "\uD83C\uDFAF"), " Meta de poupan\xE7a"),
-
-    extra: /*#__PURE__*/React.createElement("button", {
-
-      className: "btn-icone btn-icone-pequeno",
-
-      title: editando ? "Fechar edição" : "Editar meta",
-
-      onClick: () => setEditando(!editando)
-
-    }, /*#__PURE__*/React.createElement(Icone, {
-
-      nome: editando ? "fechar" : "lapis",
-
-      tamanho: 15
-
-    }))
-
-  }, /*#__PURE__*/React.createElement("div", {
-
-    className: "meta-valores"
-
-  }, /*#__PURE__*/React.createElement("span", {
-
-    className: "meta-grande"
-
-  }, brl(meta.guardado)), /*#__PURE__*/React.createElement("span", {
-
-    className: "meta-objetivo"
-
-  }, "de ", brl(meta.objetivo))), /*#__PURE__*/React.createElement("div", {
-
-    className: "barra-progresso"
-
-  }, /*#__PURE__*/React.createElement("i", {
-
-    style: {
-
-      width: pct + "%"
-
-    }
-
-  }), /*#__PURE__*/React.createElement("span", {
-
-    className: "pata",
-
-    style: {
-
-      left: Math.max(3, pct) + "%"
-
-    }
-
-  }, /*#__PURE__*/React.createElement(Icone, {
-
-    nome: "pata",
-
-    tamanho: 13
-
-  }))), /*#__PURE__*/React.createElement("div", {
-
-    className: "meta-rodape"
-
-  }, /*#__PURE__*/React.createElement("span", {
-
-    className: "meta-pct"
-
-  }, concluida ? "Meta batida! 🎉" : pctTexto + "% do objetivo"), /*#__PURE__*/React.createElement("span", {
-
-    className: "texto-fraco",
-
-    style: {
-
-      fontSize: 10.5,
-
-      fontWeight: 700
-
-    }
-
-  }, concluida ? "Snoopy está orgulhoso!" : "faltam " + brl(Math.max(0, meta.objetivo - meta.guardado)))), editando && /*#__PURE__*/React.createElement("div", {
-
-    className: "meta-form"
-
-  }, /*#__PURE__*/React.createElement("div", {
-
-    className: "linha-campos"
-
-  }, /*#__PURE__*/React.createElement(Campo, {
-
-    label: "Objetivo (R$)"
-
-  }, /*#__PURE__*/React.createElement("input", {
-
-    className: "input",
-
-    inputMode: "decimal",
-
-    value: obj,
-
-    onChange: e => setObj(e.target.value)
-
-  })), /*#__PURE__*/React.createElement(Campo, {
-
-    label: "J\xE1 guardado (R$)"
-
-  }, /*#__PURE__*/React.createElement("input", {
-
-    className: "input",
-
-    inputMode: "decimal",
-
-    value: guardado,
-
-    onChange: e => setGuardado(e.target.value)
-
-  }))), /*#__PURE__*/React.createElement(Botao, {
-
-    variante: "suave",
-
-    className: "btn-mini",
-
-    onClick: guardarEdicao
-
-  }, "Salvar meta")), /*#__PURE__*/React.createElement("div", {
-
-    className: "meta-aporte"
-
-  }, /*#__PURE__*/React.createElement("input", {
-
-    className: "input",
-
-    placeholder: "Quanto guardar agora? Ex.: 50",
-
-    inputMode: "decimal",
-
-    value: aporte,
-
-    onChange: e => setAporte(e.target.value),
-
-    onKeyDown: e => {
-
-      if (e.key === "Enter") adicionarAporte();
-
-    }
-
-  }), /*#__PURE__*/React.createElement(Botao, {
-
-    variante: "verde",
-
-    className: "btn-mini",
-
-    onClick: adicionarAporte,
-
-    disabled: !(parseValor(aporte) > 0)
-
-  }, /*#__PURE__*/React.createElement(Icone, {
-
-    nome: "guardar",
-
-    tamanho: 14
-
-  }), " Guardar")));
+  };
 
 }
 
-function TelaGeral({
+function migrarDados(d) {
 
-  dados,
+  if (!d) return d;
 
-  mes,
+  const novo = Object.assign({}, d);
 
-  irPara,
+  if (!novo.fechamento) {
 
-  abrirLancar,
+    const cards = (novo.cards || []).map(c => {
 
-  salvarMeta
+      const pagamentos = {};
 
-}) {
+      (novo.transactions || []).forEach(t => {
 
-  const resumo = resumoMes(dados, mes);
+        if (t.forma !== "cartao" || t.cartaoId !== c.id) return;
 
-  const serie = serieUltimosMeses(dados, mes, 6);
+        const vals = dividirParcelas(t.valor, t.parcelas);
 
-  const categorias = gastosPorCategoria(dados, mes);
+        for (let i = 0; i < t.parcelas; i++) {
 
-  const ultimas = ultimasTransacoes(dados, 6);
+          const m = addMeses(t.data.slice(0, 7), i);
 
-  const previsao = compromissosProximos(dados, mes, 6);
+          pagamentos[m] = round2((pagamentos[m] || 0) + vals[i]);
 
-  const totalPrevisto = round2(previsao.reduce((s, p) => s + p.total, 0));
+        }
 
-  const maiorPrev = Math.max.apply(null, previsao.map(p => p.total).concat([1]));
+      });
 
-  return /*#__PURE__*/React.createElement("div", {
+      return Object.assign({}, c, {
 
-    className: "layout-geral"
+        pagamentos,
 
-  }, /*#__PURE__*/React.createElement("div", {
+        vencimento: c.vencimento || 10
 
-    className: "coluna"
-
-  }, /*#__PURE__*/React.createElement("div", {
-
-    className: "hero"
-
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-
-    className: "hero-ola"
-
-  }, "Ol\xE1! \uD83D\uDC4B"), /*#__PURE__*/React.createElement("h2", null, "Bora cuidar do seu dinheiro?"), /*#__PURE__*/React.createElement("div", {
-
-    className: "hero-tags"
-
-  }, /*#__PURE__*/React.createElement("span", {
-
-    className: "hero-tag"
-
-  }, "\uD83D\uDCC5 ", rotuloMes(mes)), /*#__PURE__*/React.createElement("span", {
-
-    className: "hero-tag"
-
-  }, "\uD83D\uDC3E Saldo do m\xEAs: ", brl(resumo.saldo)))), /*#__PURE__*/React.createElement("img", {
-
-    src: IMG_VISOR,
-
-    alt: "Snoopy trabalhando no caixa registrador"
-
-  })), /*#__PURE__*/React.createElement("div", {
-
-    className: "kpis"
-
-  }, /*#__PURE__*/React.createElement("div", {
-
-    className: "cartao kpi"
-
-  }, /*#__PURE__*/React.createElement("div", {
-
-    className: "kpi-topo"
-
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-
-    className: "kpi-rotulo"
-
-  }, /*#__PURE__*/React.createElement(Icone, {
-
-    nome: "subir",
-
-    tamanho: 13
-
-  }), " Receitas"), /*#__PURE__*/React.createElement("div", {
-
-    className: "kpi-valor texto-verde"
-
-  }, brl(resumo.receitas))), /*#__PURE__*/React.createElement("span", {
-
-    className: "kpi-icone",
-
-    style: {
-
-      background: "var(--verde-claro)",
-
-      color: "var(--verde-escuro)"
-
-    }
-
-  }, /*#__PURE__*/React.createElement(Icone, {
-
-    nome: "subir",
-
-    tamanho: 16
-
-  }))), /*#__PURE__*/React.createElement("div", {
-
-    className: "kpi-rodape"
-
-  }, /*#__PURE__*/React.createElement("span", {
-
-    className: "kpi-dica"
-
-  }, "\xFAltimos 6 meses"), /*#__PURE__*/React.createElement(Sparkline, {
-
-    dados: serie.map(s => s.receitas),
-
-    cor: "#16A34A",
-
-    id: "receitas"
-
-  }))), /*#__PURE__*/React.createElement("div", {
-
-    className: "cartao kpi"
-
-  }, /*#__PURE__*/React.createElement("div", {
-
-    className: "kpi-topo"
-
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-
-    className: "kpi-rotulo"
-
-  }, /*#__PURE__*/React.createElement(Icone, {
-
-    nome: "descer",
-
-    tamanho: 13
-
-  }), " Gastos"), /*#__PURE__*/React.createElement("div", {
-
-    className: "kpi-valor",
-
-    style: {
-
-      color: "var(--vermelho)"
-
-    }
-
-  }, brl(resumo.gastos))), /*#__PURE__*/React.createElement("span", {
-
-    className: "kpi-icone",
-
-    style: {
-
-      background: "var(--vermelho-claro)",
-
-      color: "var(--vermelho)"
-
-    }
-
-  }, /*#__PURE__*/React.createElement(Icone, {
-
-    nome: "descer",
-
-    tamanho: 16
-
-  }))), /*#__PURE__*/React.createElement("div", {
-
-    className: "kpi-rodape"
-
-  }, /*#__PURE__*/React.createElement("span", {
-
-    className: "kpi-dica"
-
-  }, "\xE0 vista + cart\xE3o"), /*#__PURE__*/React.createElement(Sparkline, {
-
-    dados: serie.map(s => s.gastos),
-
-    cor: "#DC4C4C",
-
-    id: "gastos"
-
-  }))), /*#__PURE__*/React.createElement("div", {
-
-    className: "cartao kpi"
-
-  }, /*#__PURE__*/React.createElement("div", {
-
-    className: "kpi-topo"
-
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-
-    className: "kpi-rotulo"
-
-  }, /*#__PURE__*/React.createElement(Icone, {
-
-    nome: "carteira",
-
-    tamanho: 13
-
-  }), " Saldo"), /*#__PURE__*/React.createElement("div", {
-
-    className: "kpi-valor",
-
-    style: {
-
-      color: resumo.saldo < 0 ? "var(--vermelho)" : "var(--verde-escuro)"
-
-    }
-
-  }, brl(resumo.saldo))), /*#__PURE__*/React.createElement("span", {
-
-    className: "kpi-icone",
-
-    style: {
-
-      background: "var(--amarelo-claro)",
-
-      color: "#8A6A00"
-
-    }
-
-  }, /*#__PURE__*/React.createElement(Icone, {
-
-    nome: "carteira",
-
-    tamanho: 16
-
-  }))), /*#__PURE__*/React.createElement("div", {
-
-    className: "kpi-rodape"
-
-  }, /*#__PURE__*/React.createElement("span", {
-
-    className: "kpi-dica"
-
-  }, resumo.saldo < 0 ? "mês no vermelho" : "mês no azul ✅"), /*#__PURE__*/React.createElement(Sparkline, {
-
-    dados: serie.map(s => s.saldo),
-
-    cor: "#0F766E",
-
-    id: "saldo"
-
-  })))), /*#__PURE__*/React.createElement(Cartao, {
-
-    titulo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Icone, {
-
-      nome: "cartao",
-
-      tamanho: 16
-
-    }), " Meus cart\xF5es"),
-
-    sub: "Limite usado em aberto, somando todas as parcelas futuras",
-
-    extra: /*#__PURE__*/React.createElement("button", {
-
-      className: "link",
-
-      onClick: () => irPara("cartoes")
-
-    }, "Gerenciar \u2192")
-
-  }, dados.cards.length === 0 ? /*#__PURE__*/React.createElement(Vazio, {
-
-    emoji: "\uD83D\uDCB3",
-
-    titulo: "Nenhum cart\xE3o cadastrado",
-
-    texto: "Cadastre seus cart\xF5es para registrar compras parceladas e acompanhar o limite.",
-
-    acao: /*#__PURE__*/React.createElement(Botao, {
-
-      variante: "suave",
-
-      className: "btn-mini",
-
-      onClick: () => irPara("cartoes")
-
-    }, "Cadastrar cart\xE3o")
-
-  }) : /*#__PURE__*/React.createElement("div", {
-
-    className: "cartoes-scroll"
-
-  }, dados.cards.map(c => {
-
-    const uso = usoCartao(dados, c.id);
-
-    return /*#__PURE__*/React.createElement(CartaoCredito, {
-
-      key: c.id,
-
-      cartao: c,
-
-      usado: uso.usado,
-
-      compacto: true,
-
-      onClick: () => irPara("cartoes")
+      });
 
     });
 
-  }), /*#__PURE__*/React.createElement("button", {
+    let saldo = 0;
 
-    className: "cc-add",
+    (novo.transactions || []).forEach(t => {
 
-    onClick: () => irPara("cartoes")
-
-  }, /*#__PURE__*/React.createElement("span", null, "\uFF0B"), " Novo cart\xE3o"))), /*#__PURE__*/React.createElement(Cartao, {
-
-    titulo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Icone, {
-
-      nome: "grade",
-
-      tamanho: 15
-
-    }), " Gastos por categoria"),
-
-    sub: rotuloMes(mes)
-
-  }, categorias.length === 0 ? /*#__PURE__*/React.createElement(Vazio, {
-
-    emoji: "\uD83C\uDF6A",
-
-    titulo: "Nenhum gasto neste m\xEAs",
-
-    texto: "Quando voc\xEA lan\xE7ar despesas, elas aparecem aqui agrupadas por categoria."
-
-  }) : /*#__PURE__*/React.createElement(GraficoCategorias, {
-
-    itens: categorias
-
-  })), /*#__PURE__*/React.createElement(Cartao, {
-
-    titulo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Icone, {
-
-      nome: "historico",
-
-      tamanho: 15
-
-    }), " \xDAltimas transa\xE7\xF5es"),
-
-    sub: "Os lan\xE7amentos mais recentes, de todos os meses",
-
-    extra: /*#__PURE__*/React.createElement("button", {
-
-      className: "link",
-
-      onClick: () => irPara("historico")
-
-    }, "Ver hist\xF3rico \u2192")
-
-  }, ultimas.length === 0 ? /*#__PURE__*/React.createElement(Vazio, {
-
-    emoji: "\uD83D\uDCD2",
-
-    titulo: "Nada lan\xE7ado ainda",
-
-    texto: "Comece registrando uma receita ou um gasto."
-
-  }) : /*#__PURE__*/React.createElement("div", null, ultimas.map(t => {
-
-    const receita = t.tipo === "receita";
-
-    const cartao = t.forma === "cartao" ? dados.cards.find(c => c.id === t.cartaoId) : null;
-
-    const sub = cartao ? "Cartão " + (cartao ? cartao.nome : "?") + " · " + t.parcelas + "x · " + diaMes(t.data) : t.categoria + " · " + diaMes(t.data);
-
-    return /*#__PURE__*/React.createElement(ItemTransacao, {
-
-      key: t.id,
-
-      emoji: cartao ? "💳" : emojiCategoria(t.tipo, t.categoria),
-
-      titulo: t.descricao,
-
-      sub: sub,
-
-      valor: (receita ? "+ " : "− ") + brl(t.valor),
-
-      cor: receita ? "var(--verde-escuro)" : "var(--tinta)"
+      if (t.tipo === "receita") saldo += Number(t.valor) || 0;else saldo -= Number(t.valor) || 0;
 
     });
 
-  })))), /*#__PURE__*/React.createElement("div", {
+    novo.cards = cards;
 
-    className: "coluna"
+    novo.fechamento = {
 
-  }, /*#__PURE__*/React.createElement(Cartao, {
+      saldoAtual: round2(saldo),
 
-    titulo: "A\xE7\xF5es r\xE1pidas",
+      reserva: novo.meta ? Number(novo.meta.guardado) || 0 : 0,
 
-    sub: "Um atalho para o que voc\xEA faz todo dia"
+      entradas: [],
 
-  }, /*#__PURE__*/React.createElement("div", {
+      contas: []
 
-    className: "acoes"
+    };
 
-  }, /*#__PURE__*/React.createElement("button", {
+  }
 
-    className: "acao acao-verde",
+  novo.fechamento = normalizarFechamento(novo);
 
-    onClick: () => abrirLancar("receita")
+  novo.cards = (novo.cards || []).map(c => Object.assign({}, c, {
 
-  }, /*#__PURE__*/React.createElement("span", {
+    pagamentos: c.pagamentos || {},
 
-    className: "icone-acao"
+    vencimento: c.vencimento || 10
 
-  }, /*#__PURE__*/React.createElement(Icone, {
+  }));
 
-    nome: "subir",
+  return novo;
 
-    tamanho: 15
+}
 
-  })), "Nova receita"), /*#__PURE__*/React.createElement("button", {
+function resumoFechamento(dados) {
 
-    className: "acao acao-vermelha",
+  const f = normalizarFechamento(dados);
 
-    onClick: () => abrirLancar("gasto")
+  const entradasContadas = round2(f.entradas.filter(e => e.certa || e.marcada).reduce((s, e) => s + (Number(e.valor) || 0), 0));
 
-  }, /*#__PURE__*/React.createElement("span", {
+  const contasRestantes = round2(f.contas.filter(c => !c.paga).reduce((s, c) => s + (Number(c.valor) || 0), 0));
 
-    className: "icone-acao"
+  const previsto = round2(f.saldoAtual + entradasContadas - contasRestantes);
 
-  }, /*#__PURE__*/React.createElement(Icone, {
+  return {
 
-    nome: "descer",
+    entradasContadas,
 
-    tamanho: 15
+    contasRestantes,
 
-  })), "Novo gasto"), /*#__PURE__*/React.createElement("button", {
+    previsto,
 
-    className: "acao acao-amarela",
+    sobra: previsto >= 0,
 
-    onClick: () => abrirLancar("cartao")
+    falta: previsto < 0 ? Math.abs(previsto) : 0
 
-  }, /*#__PURE__*/React.createElement("span", {
+  };
 
-    className: "icone-acao"
+}
 
-  }, /*#__PURE__*/React.createElement(Icone, {
+function pagamentoCartaoNoMes(card, mes) {
 
-    nome: "cartao",
+  return round2((card && card.pagamentos || {})[mes] || 0);
 
-    tamanho: 15
+}
 
-  })), "Compra no cart\xE3o"), /*#__PURE__*/React.createElement("button", {
+function totalCartoesNoMes(dados, mes) {
 
-    className: "acao acao-azul",
+  return round2((dados.cards || []).reduce((s, c) => s + pagamentoCartaoNoMes(c, mes), 0));
 
-    onClick: () => irPara("historico")
+}
 
-  }, /*#__PURE__*/React.createElement("span", {
+function mesesDoCartao(card) {
 
-    className: "icone-acao"
+  const p = card && card.pagamentos || {};
 
-  }, /*#__PURE__*/React.createElement(Icone, {
+  return Object.keys(p).filter(m => p[m] > 0).sort();
 
-    nome: "historico",
+}
 
-    tamanho: 15
+function itensDoMes(dados, mes) {
 
-  })), "Ver hist\xF3rico"))), /*#__PURE__*/React.createElement(CartaoMeta, {
+  const f = normalizarFechamento(dados);
 
-    meta: dados.meta,
+  const itens = [];
 
-    salvarMeta: salvarMeta
+  f.contas.forEach(c => {
 
-  }), /*#__PURE__*/React.createElement(Cartao, {
+    if (String(c.vencimento || "").slice(0, 7) !== mes) return;
 
-    titulo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Icone, {
+    itens.push({
 
-      nome: "sino",
+      tipo: "saida",
 
-      tamanho: 15
+      id: c.id,
 
-    }), " Compromissos futuros"),
+      nome: c.nome,
 
-    sub: "Parcelas do cart\xE3o j\xE1 marcadas para os pr\xF3ximos meses"
+      valor: Number(c.valor) || 0,
 
-  }, totalPrevisto === 0 ? /*#__PURE__*/React.createElement(Vazio, {
+      data: c.vencimento,
 
-    emoji: "\uD83D\uDD4A\uFE0F",
+      paga: !!c.paga
 
-    titulo: "Nada comprometido",
+    });
 
-    texto: "Os pr\xF3ximos 6 meses est\xE3o livres de parcelas de cart\xE3o. Snoopy aprova!"
+  });
 
-  }) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+  f.entradas.forEach(e => {
 
-    className: "prev-total"
+    if (String(e.data || "").slice(0, 7) !== mes) return;
 
-  }, /*#__PURE__*/React.createElement("b", {
+    itens.push({
 
-    className: "texto-amarelo"
+      tipo: "entrada",
 
-  }, brl(totalPrevisto)), /*#__PURE__*/React.createElement("span", null, "pr\xF3ximos 6 meses")), /*#__PURE__*/React.createElement(GraficoPrevisao, {
+      id: e.id,
 
-    dados: previsao
+      nome: e.nome,
 
-  }), /*#__PURE__*/React.createElement("div", {
+      valor: Number(e.valor) || 0,
 
-    className: "prev-lista"
+      data: e.data,
 
-  }, previsao.filter(p => p.total > 0).map(p => /*#__PURE__*/React.createElement("div", {
+      conta: !!(e.certa || e.marcada)
 
-    className: "prev-linha",
+    });
 
-    key: p.mes
+  });
 
-  }, /*#__PURE__*/React.createElement("span", {
-
-    className: "prev-mes"
-
-  }, rotuloMes(p.mes, true)), /*#__PURE__*/React.createElement("span", {
-
-    className: "prev-barra"
-
-  }, /*#__PURE__*/React.createElement("i", {
-
-    style: {
-
-      width: Math.max(4, p.total / maiorPrev * 100) + "%"
-
-    }
-
-  })), /*#__PURE__*/React.createElement("span", {
-
-    className: "prev-valor"
-
-  }, brl(p.total))))), /*#__PURE__*/React.createElement("div", {
-
-    className: "alerta-snoopy"
-
-  }, /*#__PURE__*/React.createElement(Icone, {
-
-    nome: "pata",
-
-    tamanho: 16
-
-  }), /*#__PURE__*/React.createElement("span", null, "Essas parcelas j\xE1 t\xEAm data marcada. Antes de comprar de novo, veja se cabem no seu m\xEAs."))))));
+  return itens.sort((a, b) => String(a.data).localeCompare(String(b.data)));
 
 }
 
@@ -3988,161 +3614,63 @@ function TelaGeral({
 
 /* =========================================================
 
-   ABA: LANÇAR
+   ABA: CALENDÁRIO - tudo o que vence e o que entra no mês
 
    ========================================================= */
 
 
 
-function TelaLancar({
+function TelaCalendario({
 
   dados,
 
-  adicionarTransacao,
+  mes,
 
-  notify,
-
-  modoInicial,
-
-  irPara
+  setMes
 
 }) {
 
-  /* ---------- formulário à vista ---------- */
+  const itens = itensDoMes(dados, mes);
 
-  const tipoInicial = modoInicial === "receita" ? "receita" : "gasto";
+  const porDia = {};
 
-  const [tipo, setTipo] = useState(tipoInicial);
+  itens.forEach(i => {
 
-  const [descricao, setDescricao] = useState("");
+    const dia = Number(String(i.data).slice(8, 10));
 
-  const [valor, setValor] = useState("");
+    (porDia[dia] = porDia[dia] || []).push(i);
 
-  const [categoria, setCategoria] = useState(CATEGORIAS[tipoInicial][0].nome);
+  });
 
-  const [data, setData] = useState(hojeISO());
+  const {
 
-  function trocarTipo(novo) {
+    ano,
 
-    setTipo(novo);
+    mes: m
 
-    setCategoria(CATEGORIAS[novo][0].nome);
+  } = partesMes(mes);
 
-  }
+  const totalDias = new Date(ano, m, 0).getDate();
 
-  function enviarAvista(e) {
+  const inicio = new Date(ano, m - 1, 1).getDay();
 
-    e.preventDefault();
+  const hoje = new Date();
 
-    const v = parseValor(valor);
+  const ehMesAtual = hoje.getFullYear() === ano && hoje.getMonth() + 1 === m;
 
-    if (!descricao.trim()) return notify("Dê um nome para o lançamento 🐾");
+  const [diaSel, setDiaSel] = useState(ehMesAtual ? hoje.getDate() : null);
 
-    if (!(v > 0)) return notify("Informe um valor maior que zero");
+  const entradasMes = round2(itens.filter(i => i.tipo === "entrada").reduce((s, i) => s + i.valor, 0));
 
-    if (!data) return notify("Escolha a data do lançamento");
+  const saidasMes = round2(itens.filter(i => i.tipo === "saida").reduce((s, i) => s + i.valor, 0));
 
-    adicionarTransacao({
+  const sel = diaSel ? porDia[diaSel] || [] : [];
 
-      tipo,
+  const celulas = [];
 
-      forma: "avista",
+  for (let i = 0; i < inicio; i++) celulas.push(null);
 
-      descricao: descricao.trim(),
-
-      valor: v,
-
-      categoria,
-
-      data
-
-    });
-
-    notify((tipo === "receita" ? "Receita" : "Gasto") + " de " + brl(v) + " lançado! 🐾");
-
-    setDescricao("");
-
-    setValor("");
-
-  }
-
-
-
-  /* ---------- formulário cartão ---------- */
-
-  const [cartaoId, setCartaoId] = useState(dados.cards.length ? dados.cards[0].id : "");
-
-  const [cDescricao, setCDescricao] = useState("");
-
-  const [cValor, setCValor] = useState("");
-
-  const [cCategoria, setCCategoria] = useState("Compras");
-
-  const [cData, setCData] = useState(hojeISO());
-
-  const [parcelas, setParcelas] = useState("3");
-
-  const cartaoSel = dados.cards.find(c => c.id === cartaoId);
-
-  const nParcelas = Math.min(24, Math.max(1, Math.round(parseValor(parcelas) || 1)));
-
-  const valorNum = parseValor(cValor) || 0;
-
-  const valoresParcelas = dividirParcelas(valorNum, nParcelas);
-
-  const mesCompra = cData ? cData.slice(0, 7) : mesKeyDe(new Date());
-
-  const uso = cartaoSel ? usoCartao(dados, cartaoSel.id) : {
-
-    usado: 0,
-
-    emAberto: 0
-
-  };
-
-  const usoApos = cartaoSel ? round2(uso.usado + valorNum) : 0;
-
-  function enviarCartao(e) {
-
-    e.preventDefault();
-
-    if (!cartaoSel) return notify("Cadastre um cartão primeiro 💳");
-
-    if (!cDescricao.trim()) return notify("Dê um nome para a compra 🐾");
-
-    if (!(valorNum > 0)) return notify("Informe um valor maior que zero");
-
-    if (!cData) return notify("Escolha a data da compra");
-
-    adicionarTransacao({
-
-      tipo: "gasto",
-
-      forma: "cartao",
-
-      cartaoId: cartaoSel.id,
-
-      descricao: cDescricao.trim(),
-
-      valor: valorNum,
-
-      categoria: cCategoria,
-
-      data: cData,
-
-      parcelas: nParcelas
-
-    });
-
-    notify("Compra de " + brl(valorNum) + " em " + nParcelas + "x registrada! 🐾");
-
-    setCDescricao("");
-
-    setCValor("");
-
-    setParcelas("3");
-
-  }
+  for (let d = 1; d <= totalDias; d++) celulas.push(d);
 
   return /*#__PURE__*/React.createElement("div", {
 
@@ -4150,25 +3678,891 @@ function TelaLancar({
 
   }, /*#__PURE__*/React.createElement("div", {
 
-    className: "duas"
+    className: "cartao"
+
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "cartao-topo"
+
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", null, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "historico",
+
+    tamanho: 16
+
+  }), " Calend\xE1rio de ", rotuloMes(mes)), /*#__PURE__*/React.createElement("p", {
+
+    className: "sub"
+
+  }, "Toque em um dia para ver o que vence, o que est\xE1 devendo e o que entra")), /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-flex",
+
+    style: {
+
+      gap: 6
+
+    }
+
+  }, /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-icone",
+
+    onClick: () => setMes(addMeses(mes, -1)),
+
+    "aria-label": "M\xEAs anterior"
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "esq",
+
+    tamanho: 15
+
+  })), /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-icone",
+
+    onClick: () => setMes(addMeses(mes, 1)),
+
+    "aria-label": "Pr\xF3ximo m\xEAs"
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "dir",
+
+    tamanho: 15
+
+  })))), /*#__PURE__*/React.createElement("div", {
+
+    className: "cal-semana"
+
+  }, ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"].map(d => /*#__PURE__*/React.createElement("span", {
+
+    key: d
+
+  }, d))), /*#__PURE__*/React.createElement("div", {
+
+    className: "cal-grade"
+
+  }, celulas.map((dia, i) => {
+
+    if (!dia) return /*#__PURE__*/React.createElement("span", {
+
+      key: "v" + i,
+
+      className: "cal-vazio"
+
+    });
+
+    const doDia = porDia[dia] || [];
+
+    const temSaida = doDia.some(x => x.tipo === "saida");
+
+    const temEntrada = doDia.some(x => x.tipo === "entrada");
+
+    const ehHoje = ehMesAtual && dia === hoje.getDate();
+
+    return /*#__PURE__*/React.createElement("button", {
+
+      key: dia,
+
+      className: "cal-dia" + (ehHoje ? " hoje" : "") + (diaSel === dia ? " sel" : ""),
+
+      onClick: () => setDiaSel(diaSel === dia ? null : dia),
+
+      "aria-label": "Dia " + dia + (doDia.length ? ", " + doDia.length + " item(ns)" : "")
+
+    }, /*#__PURE__*/React.createElement("span", {
+
+      className: "cal-num"
+
+    }, dia), doDia.length > 0 && /*#__PURE__*/React.createElement("span", {
+
+      className: "cal-pontos"
+
+    }, temSaida && /*#__PURE__*/React.createElement("i", {
+
+      className: "cal-ponto saida"
+
+    }), temEntrada && /*#__PURE__*/React.createElement("i", {
+
+      className: "cal-ponto entrada"
+
+    })));
+
+  })), /*#__PURE__*/React.createElement("div", {
+
+    className: "cal-totais"
+
+  }, /*#__PURE__*/React.createElement("span", {
+
+    className: "etiqueta et-verde"
+
+  }, "Entradas: ", brl(entradasMes)), /*#__PURE__*/React.createElement("span", {
+
+    className: "etiqueta et-vermelha"
+
+  }, "Sa\xEDdas: ", brl(saidasMes)), /*#__PURE__*/React.createElement("span", {
+
+    className: "etiqueta et-cinza"
+
+  }, "Saldo dos itens: ", brl(round2(entradasMes - saidasMes))))), /*#__PURE__*/React.createElement("div", {
+
+    className: "cartao"
+
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "cartao-topo"
+
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", null, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "sino",
+
+    tamanho: 15
+
+  }), " ", diaSel ? "Dia " + String(diaSel).padStart(2, "0") + " de " + MESES[m - 1] : "Escolha um dia"), /*#__PURE__*/React.createElement("p", {
+
+    className: "sub"
+
+  }, "Vermelho \xE9 o que sai, verde \xE9 o que entra")), diaSel && /*#__PURE__*/React.createElement(Etiqueta, {
+
+    cor: "cinza"
+
+  }, sel.length, " item(ns)")), !diaSel ? /*#__PURE__*/React.createElement(Vazio, {
+
+    emoji: "\uD83D\uDCC5",
+
+    titulo: "Nenhum dia selecionado",
+
+    texto: "Toque em um dia do calend\xE1rio para ver os itens dele."
+
+  }) : sel.length === 0 ? /*#__PURE__*/React.createElement(Vazio, {
+
+    emoji: "\uD83C\uDF3F",
+
+    titulo: "Dia livre",
+
+    texto: "Nada para pagar nem receber nesse dia."
+
+  }) : /*#__PURE__*/React.createElement("div", {
+
+    className: "lista-limpa"
+
+  }, sel.map(i => /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-item",
+
+    key: i.tipo + i.id
+
+  }, /*#__PURE__*/React.createElement("span", {
+
+    className: "linha-bolinha " + i.tipo
+
+  }), /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-info"
+
+  }, /*#__PURE__*/React.createElement("b", null, i.nome), /*#__PURE__*/React.createElement("span", null, i.tipo === "saida" ? i.paga ? "Pago" : "A pagar" : i.conta ? "A receber (contando)" : "A receber (incerta)", " \xB7 ", dataCompleta(i.data))), /*#__PURE__*/React.createElement("b", {
+
+    className: i.tipo === "saida" ? "texto-vermelho" : "texto-verde"
+
+  }, i.tipo === "saida" ? "− " : "+ ", brl(i.valor)))))));
+
+}
+
+
+
+/* =========================================================
+
+   ABA: VISÃO GERAL - fechamento do mês (vai sobrar ou faltar?)
+
+   ========================================================= */
+
+
+
+function TelaGeral({
+
+  dados,
+
+  mes,
+
+  atualizarFechamento,
+
+  adicionarEntrada,
+
+  removerEntrada,
+
+  alternarEntrada,
+
+  adicionarConta,
+
+  removerConta,
+
+  marcarContaPaga,
+
+  novoMes
+
+}) {
+
+  const f = normalizarFechamento(dados);
+
+  const r = resumoFechamento(dados);
+
+  const [saldo, setSaldo] = useState(String(f.saldoAtual).replace(".", ","));
+
+  const [reserva, setReserva] = useState(String(f.reserva).replace(".", ","));
+
+  const [ne, setNe] = useState({
+
+    nome: "",
+
+    valor: "",
+
+    data: hojeISO(),
+
+    certa: true
+
+  });
+
+  const [nc, setNc] = useState({
+
+    nome: "",
+
+    valor: "",
+
+    vencimento: hojeISO()
+
+  });
+
+  useEffect(() => {
+
+    setSaldo(String(f.saldoAtual).replace(".", ","));
+
+  }, [f.saldoAtual]);
+
+  useEffect(() => {
+
+    setReserva(String(f.reserva).replace(".", ","));
+
+  }, [f.reserva]);
+
+  function salvarSaldo() {
+
+    const v = parseValor(saldo);
+
+    if (Number.isFinite(v)) atualizarFechamento({
+
+      saldoAtual: v
+
+    });
+
+  }
+
+  function salvarReserva() {
+
+    const v = parseValor(reserva);
+
+    if (Number.isFinite(v)) atualizarFechamento({
+
+      reserva: v
+
+    });
+
+  }
+
+  function addEntrada() {
+
+    const v = parseValor(ne.valor);
+
+    if (!ne.nome.trim() || !(v > 0)) return;
+
+    adicionarEntrada({
+
+      nome: ne.nome.trim(),
+
+      valor: v,
+
+      data: ne.data || hojeISO(),
+
+      certa: ne.certa,
+
+      marcada: false
+
+    });
+
+    setNe(Object.assign({}, ne, {
+
+      nome: "",
+
+      valor: ""
+
+    }));
+
+  }
+
+  function addConta() {
+
+    const v = parseValor(nc.valor);
+
+    if (!nc.nome.trim() || !(v > 0)) return;
+
+    adicionarConta({
+
+      nome: nc.nome.trim(),
+
+      valor: v,
+
+      vencimento: nc.vencimento || hojeISO()
+
+    });
+
+    setNc(Object.assign({}, nc, {
+
+      nome: "",
+
+      valor: ""
+
+    }));
+
+  }
+
+  const frase = r.sobra ? "No fim do mês vai sobrar " + brl(r.previsto) + ". 🐾" : f.reserva >= r.falta ? "Vai faltar " + brl(r.falta) + " - mas a reserva de emergência cobre. 🛟" : "Vai faltar " + brl(r.falta) + " - e a reserva não cobre tudo: faltariam " + brl(round2(r.falta - f.reserva)) + ".";
+
+  return /*#__PURE__*/React.createElement("div", {
+
+    className: "coluna"
+
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "cartao fechamento " + (r.sobra ? "fech-ok" : "fech-ruim")
+
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "fech-topo"
+
+  }, /*#__PURE__*/React.createElement("span", {
+
+    className: "mini-rotulo"
+
+  }, "Fechamento do m\xEAs"), /*#__PURE__*/React.createElement(Etiqueta, {
+
+    cor: r.sobra ? "verde" : "vermelha"
+
+  }, r.sobra ? "vai sobrar" : "vai faltar")), /*#__PURE__*/React.createElement("div", {
+
+    className: "fech-numero"
+
+  }, brl(r.previsto)), /*#__PURE__*/React.createElement("p", {
+
+    className: "fech-frase"
+
+  }, frase), /*#__PURE__*/React.createElement("div", {
+
+    className: "fech-contas"
+
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Saldo atual"), /*#__PURE__*/React.createElement("b", null, brl(f.saldoAtual))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "+ Entradas"), /*#__PURE__*/React.createElement("b", {
+
+    className: "texto-verde"
+
+  }, brl(r.entradasContadas))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "\u2212 Contas a pagar"), /*#__PURE__*/React.createElement("b", {
+
+    className: "texto-vermelho"
+
+  }, brl(r.contasRestantes))))), /*#__PURE__*/React.createElement("div", {
+
+    className: "cartao"
+
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "cartao-topo"
+
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", null, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "carteira",
+
+    tamanho: 16
+
+  }), " Seus n\xFAmeros"), /*#__PURE__*/React.createElement("p", {
+
+    className: "sub"
+
+  }, "O saldo atual entra na conta; a reserva s\xF3 responde se cobriria a falta"))), /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-campos"
+
+  }, /*#__PURE__*/React.createElement(Campo, {
+
+    label: "Saldo atual (R$)"
+
+  }, /*#__PURE__*/React.createElement("input", {
+
+    className: "input",
+
+    inputMode: "decimal",
+
+    value: saldo,
+
+    onChange: e => setSaldo(e.target.value),
+
+    onBlur: salvarSaldo
+
+  })), /*#__PURE__*/React.createElement(Campo, {
+
+    label: "Reserva de emerg\xEAncia (R$)",
+
+    hint: "Fica separada: n\xE3o entra na conta do m\xEAs"
+
+  }, /*#__PURE__*/React.createElement("input", {
+
+    className: "input",
+
+    inputMode: "decimal",
+
+    value: reserva,
+
+    onChange: e => setReserva(e.target.value),
+
+    onBlur: salvarReserva
+
+  }))), /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-flex mt12"
+
+  }, /*#__PURE__*/React.createElement(Botao, {
+
+    variante: "suave",
+
+    className: "btn-mini",
+
+    onClick: () => novoMes(true)
+
+  }, "Novo m\xEAs (manter listas)"), /*#__PURE__*/React.createElement(Botao, {
+
+    variante: "ghost",
+
+    className: "btn-mini",
+
+    onClick: () => novoMes(false)
+
+  }, "Come\xE7ar do zero"))), /*#__PURE__*/React.createElement("div", {
+
+    className: "cartao"
+
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "cartao-topo"
+
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", null, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "subir",
+
+    tamanho: 15
+
+  }), " Entradas"), /*#__PURE__*/React.createElement("p", {
+
+    className: "sub"
+
+  }, "Certa sempre conta; incerta s\xF3 conta se voc\xEA marcar")), /*#__PURE__*/React.createElement(Etiqueta, {
+
+    cor: "verde"
+
+  }, brl(round2(f.entradas.reduce((s, e) => s + (Number(e.valor) || 0), 0))))), f.entradas.length === 0 ? /*#__PURE__*/React.createElement(Vazio, {
+
+    emoji: "\uD83D\uDCB5",
+
+    titulo: "Nenhuma entrada",
+
+    texto: "Cadastre o sal\xE1rio e o que voc\xEA tem para receber."
+
+  }) : /*#__PURE__*/React.createElement("div", {
+
+    className: "lista-limpa"
+
+  }, f.entradas.map(e => /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-item" + (e.certa || e.marcada ? "" : " apagado"),
+
+    key: e.id
+
+  }, /*#__PURE__*/React.createElement("button", {
+
+    className: "caixa-check" + (e.certa || e.marcada ? " on" : ""),
+
+    onClick: () => !e.certa && alternarEntrada(e.id),
+
+    "aria-label": (e.certa ? "Entrada certa" : "Contar esta entrada incerta") + ": " + e.nome,
+
+    title: e.certa ? "Entrada certa (sempre conta)" : "Contar esta entrada incerta"
+
+  }, (e.certa || e.marcada) && /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "ok",
+
+    tamanho: 11
+
+  })), /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-info"
+
+  }, /*#__PURE__*/React.createElement("b", null, e.nome), /*#__PURE__*/React.createElement("span", null, dataCompleta(e.data), " \xB7 ", /*#__PURE__*/React.createElement(Etiqueta, {
+
+    cor: e.certa ? "verde" : "amarela"
+
+  }, e.certa ? "CERTA" : "INCERTA"))), /*#__PURE__*/React.createElement("b", {
+
+    className: "texto-verde"
+
+  }, "+ ", brl(e.valor)), /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-icone btn-icone-pequeno",
+
+    title: "Excluir entrada",
+
+    onClick: () => removerEntrada(e.id)
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "lixo",
+
+    tamanho: 13
+
+  }))))), /*#__PURE__*/React.createElement("div", {
+
+    className: "mini-form"
+
+  }, /*#__PURE__*/React.createElement("input", {
+
+    className: "input",
+
+    placeholder: "Nome (ex.: sal\xE1rio)",
+
+    value: ne.nome,
+
+    onChange: e => setNe(Object.assign({}, ne, {
+
+      nome: e.target.value
+
+    }))
+
+  }), /*#__PURE__*/React.createElement("input", {
+
+    className: "input input-valor",
+
+    inputMode: "decimal",
+
+    placeholder: "R$",
+
+    value: ne.valor,
+
+    onChange: e => setNe(Object.assign({}, ne, {
+
+      valor: e.target.value
+
+    }))
+
+  }), /*#__PURE__*/React.createElement("input", {
+
+    className: "input",
+
+    type: "date",
+
+    value: ne.data,
+
+    onChange: e => setNe(Object.assign({}, ne, {
+
+      data: e.target.value
+
+    }))
+
+  }), /*#__PURE__*/React.createElement("label", {
+
+    className: "mini-check"
+
+  }, /*#__PURE__*/React.createElement("input", {
+
+    type: "checkbox",
+
+    checked: ne.certa,
+
+    onChange: e => setNe(Object.assign({}, ne, {
+
+      certa: e.target.checked
+
+    }))
+
+  }), " certa"), /*#__PURE__*/React.createElement(Botao, {
+
+    variante: "verde",
+
+    className: "btn-mini",
+
+    onClick: addEntrada
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "mais",
+
+    tamanho: 13
+
+  }), " Add"))), /*#__PURE__*/React.createElement("div", {
+
+    className: "cartao"
+
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "cartao-topo"
+
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", null, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "descer",
+
+    tamanho: 15
+
+  }), " Contas a pagar"), /*#__PURE__*/React.createElement("p", {
+
+    className: "sub"
+
+  }, "Ao marcar como paga, ela fica riscada e o saldo desce sozinho")), /*#__PURE__*/React.createElement(Etiqueta, {
+
+    cor: "vermelha"
+
+  }, brl(round2(f.contas.filter(c => !c.paga).reduce((s, c) => s + (Number(c.valor) || 0), 0))))), f.contas.length === 0 ? /*#__PURE__*/React.createElement(Vazio, {
+
+    emoji: "\uD83E\uDDFE",
+
+    titulo: "Nenhuma conta",
+
+    texto: "Anote aluguel, luz, faturas... e veja quanto falta pagar."
+
+  }) : /*#__PURE__*/React.createElement("div", {
+
+    className: "lista-limpa"
+
+  }, f.contas.slice().sort((a, b) => String(a.vencimento).localeCompare(String(b.vencimento))).map(c => /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-item" + (c.paga ? " apagado" : ""),
+
+    key: c.id
+
+  }, /*#__PURE__*/React.createElement("button", {
+
+    className: "caixa-check" + (c.paga ? " on" : ""),
+
+    onClick: () => marcarContaPaga(c.id),
+
+    "aria-label": (c.paga ? "Desmarcar paga" : "Marcar paga") + ": " + c.nome,
+
+    title: c.paga ? "Desmarcar como paga" : "Marcar como paga"
+
+  }, c.paga && /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "ok",
+
+    tamanho: 11
+
+  })), /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-info"
+
+  }, /*#__PURE__*/React.createElement("b", {
+
+    className: c.paga ? "riscado" : ""
+
+  }, c.nome), /*#__PURE__*/React.createElement("span", null, "Vence ", dataCompleta(c.vencimento), c.origem === "cartao" ? " · fatura do cartão" : "")), /*#__PURE__*/React.createElement("b", {
+
+    className: "texto-vermelho"
+
+  }, "\u2212 ", brl(c.valor)), /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-icone btn-icone-pequeno",
+
+    title: "Excluir conta",
+
+    onClick: () => removerConta(c.id)
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "lixo",
+
+    tamanho: 13
+
+  }))))), /*#__PURE__*/React.createElement("div", {
+
+    className: "mini-form"
+
+  }, /*#__PURE__*/React.createElement("input", {
+
+    className: "input",
+
+    placeholder: "Nome da conta (ex.: aluguel)",
+
+    value: nc.nome,
+
+    onChange: e => setNc(Object.assign({}, nc, {
+
+      nome: e.target.value
+
+    }))
+
+  }), /*#__PURE__*/React.createElement("input", {
+
+    className: "input input-valor",
+
+    inputMode: "decimal",
+
+    placeholder: "R$",
+
+    value: nc.valor,
+
+    onChange: e => setNc(Object.assign({}, nc, {
+
+      valor: e.target.value
+
+    }))
+
+  }), /*#__PURE__*/React.createElement("input", {
+
+    className: "input",
+
+    type: "date",
+
+    value: nc.vencimento,
+
+    onChange: e => setNc(Object.assign({}, nc, {
+
+      vencimento: e.target.value
+
+    }))
+
+  }), /*#__PURE__*/React.createElement(Botao, {
+
+    variante: "verde",
+
+    className: "btn-mini",
+
+    onClick: addConta
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "mais",
+
+    tamanho: 13
+
+  }), " Add"))));
+
+}
+
+
+
+/* =========================================================
+
+   ABA: LANÇAR - registro rápido de entrada ou conta
+
+   ========================================================= */
+
+
+
+function TelaLancar({
+
+  modoInicial,
+
+  adicionarEntrada,
+
+  adicionarConta,
+
+  notify,
+
+  irPara
+
+}) {
+
+  const [modo, setModo] = useState(modoInicial === "entrada" ? "entrada" : "conta");
+
+  const [nome, setNome] = useState("");
+
+  const [valor, setValor] = useState("");
+
+  const [data, setData] = useState(hojeISO());
+
+  const [certa, setCerta] = useState(true);
+
+  function enviar(e) {
+
+    e.preventDefault();
+
+    const v = parseValor(valor);
+
+    if (!nome.trim()) return notify("Dê um nome para o lançamento 🐾");
+
+    if (!(v > 0)) return notify("Informe um valor maior que zero");
+
+    if (modo === "entrada") {
+
+      adicionarEntrada({
+
+        nome: nome.trim(),
+
+        valor: v,
+
+        data: data || hojeISO(),
+
+        certa,
+
+        marcada: false
+
+      });
+
+      notify("Entrada de " + brl(v) + " anotada! 🐾");
+
+    } else {
+
+      adicionarConta({
+
+        nome: nome.trim(),
+
+        valor: v,
+
+        vencimento: data || hojeISO()
+
+      });
+
+      notify("Conta de " + brl(v) + " anotada! 🐾");
+
+    }
+
+    setNome("");
+
+    setValor("");
+
+  }
+
+  return /*#__PURE__*/React.createElement("div", {
+
+    className: "coluna",
+
+    style: {
+
+      maxWidth: 560
+
+    }
 
   }, /*#__PURE__*/React.createElement(Cartao, {
 
     titulo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Icone, {
 
-      nome: "carteira",
+      nome: "mais",
 
       tamanho: 16
 
-    }), " Transa\xE7\xE3o \xE0 vista"),
+    }), " Lan\xE7ar r\xE1pido"),
 
-    sub: "Receitas e gastos que saem na hora"
+    sub: "Escolha se \xE9 dinheiro que entra ou conta que sai"
 
   }, /*#__PURE__*/React.createElement("form", {
 
     className: "formulario",
 
-    onSubmit: enviarAvista
+    onSubmit: enviar
 
   }, /*#__PURE__*/React.createElement("div", {
 
@@ -4182,31 +4576,31 @@ function TelaLancar({
 
     type: "button",
 
-    className: tipo === "receita" ? "ativo-receita" : "",
+    className: modo === "entrada" ? "ativo-receita" : "",
 
-    onClick: () => trocarTipo("receita")
+    onClick: () => setModo("entrada")
 
-  }, "\uFF0B Receita"), /*#__PURE__*/React.createElement("button", {
+  }, "\uFF0B Entrada"), /*#__PURE__*/React.createElement("button", {
 
     type: "button",
 
-    className: tipo === "gasto" ? "ativo-gasto" : "",
+    className: modo === "conta" ? "ativo-gasto" : "",
 
-    onClick: () => trocarTipo("gasto")
+    onClick: () => setModo("conta")
 
-  }, "\u2212 Gasto")), /*#__PURE__*/React.createElement(Campo, {
+  }, "\u2212 Conta a pagar")), /*#__PURE__*/React.createElement(Campo, {
 
-    label: "Descri\xE7\xE3o"
+    label: "Nome"
 
   }, /*#__PURE__*/React.createElement("input", {
 
     className: "input",
 
-    placeholder: tipo === "receita" ? "Ex.: Salário de dezembro" : "Ex.: Mercado da semana",
+    placeholder: modo === "entrada" ? "Ex.: salário, freela..." : "Ex.: aluguel, luz, fatura...",
 
-    value: descricao,
+    value: nome,
 
-    onChange: e => setDescricao(e.target.value)
+    onChange: e => setNome(e.target.value)
 
   })), /*#__PURE__*/React.createElement("div", {
 
@@ -4230,7 +4624,7 @@ function TelaLancar({
 
   })), /*#__PURE__*/React.createElement(Campo, {
 
-    label: "Data"
+    label: modo === "entrada" ? "Data do recebimento" : "Vencimento"
 
   }, /*#__PURE__*/React.createElement("input", {
 
@@ -4242,333 +4636,49 @@ function TelaLancar({
 
     onChange: e => setData(e.target.value)
 
-  }))), /*#__PURE__*/React.createElement(Campo, {
+  }))), modo === "entrada" && /*#__PURE__*/React.createElement("label", {
 
-    label: "Categoria"
-
-  }, /*#__PURE__*/React.createElement("select", {
-
-    className: "input",
-
-    value: categoria,
-
-    onChange: e => setCategoria(e.target.value)
-
-  }, CATEGORIAS[tipo].map(c => /*#__PURE__*/React.createElement("option", {
-
-    key: c.nome,
-
-    value: c.nome
-
-  }, c.emoji, " ", c.nome)))), /*#__PURE__*/React.createElement("div", {
-
-    className: "form-rodape"
-
-  }, /*#__PURE__*/React.createElement("span", {
-
-    className: "previa-valor",
+    className: "mini-check",
 
     style: {
 
-      color: tipo === "receita" ? "var(--verde-escuro)" : "var(--vermelho)"
+      fontSize: 12
 
     }
 
-  }, tipo === "receita" ? "+ " : "− ", brl(parseValor(valor) || 0)), /*#__PURE__*/React.createElement(Botao, {
-
-    variante: tipo === "receita" ? "verde" : "perigo",
-
-    type: "submit"
-
-  }, tipo === "receita" ? "Lançar receita" : "Lançar gasto")))), /*#__PURE__*/React.createElement(Cartao, {
-
-    titulo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Icone, {
-
-      nome: "cartao",
-
-      tamanho: 16
-
-    }), " Compra no cart\xE3o"),
-
-    sub: "O app distribui as parcelas nos meses certos"
-
-  }, dados.cards.length === 0 ? /*#__PURE__*/React.createElement(Vazio, {
-
-    emoji: "\uD83D\uDCB3",
-
-    titulo: "Nenhum cart\xE3o cadastrado",
-
-    texto: "Cadastre um cart\xE3o para poder registrar compras parceladas.",
-
-    acao: /*#__PURE__*/React.createElement(Botao, {
-
-      variante: "suave",
-
-      className: "btn-mini",
-
-      onClick: () => irPara("cartoes")
-
-    }, "Cadastrar cart\xE3o")
-
-  }) : /*#__PURE__*/React.createElement("form", {
-
-    className: "formulario",
-
-    onSubmit: enviarCartao
-
-  }, /*#__PURE__*/React.createElement("div", {
-
-    className: "linha-campos"
-
-  }, /*#__PURE__*/React.createElement(Campo, {
-
-    label: "Cart\xE3o"
-
-  }, /*#__PURE__*/React.createElement("select", {
-
-    className: "input",
-
-    value: cartaoId,
-
-    onChange: e => setCartaoId(e.target.value)
-
-  }, dados.cards.map(c => /*#__PURE__*/React.createElement("option", {
-
-    key: c.id,
-
-    value: c.id
-
-  }, c.nome, " \xB7 ", c.bandeira)))), /*#__PURE__*/React.createElement(Campo, {
-
-    label: "Parcelas",
-
-    hint: "de 1 a 24 vezes"
-
   }, /*#__PURE__*/React.createElement("input", {
 
-    className: "input",
+    type: "checkbox",
 
-    inputMode: "numeric",
+    checked: certa,
 
-    type: "number",
+    onChange: e => setCerta(e.target.checked)
 
-    min: "1",
+  }), "Entrada certa (se desmarcar, ela s\xF3 conta se voc\xEA marcar depois)"), /*#__PURE__*/React.createElement(Botao, {
 
-    max: "24",
+    variante: "verde",
 
-    value: parcelas,
+    type: "submit",
 
-    onChange: e => setParcelas(e.target.value)
-
-  }))), /*#__PURE__*/React.createElement(Campo, {
-
-    label: "Descri\xE7\xE3o"
-
-  }, /*#__PURE__*/React.createElement("input", {
-
-    className: "input",
-
-    placeholder: "Ex.: Fone de ouvido",
-
-    value: cDescricao,
-
-    onChange: e => setCDescricao(e.target.value)
-
-  })), /*#__PURE__*/React.createElement("div", {
-
-    className: "linha-campos tres"
-
-  }, /*#__PURE__*/React.createElement(Campo, {
-
-    label: "Valor total (R$)"
-
-  }, /*#__PURE__*/React.createElement("input", {
-
-    className: "input",
-
-    inputMode: "decimal",
-
-    placeholder: "0,00",
-
-    value: cValor,
-
-    onChange: e => setCValor(e.target.value)
-
-  })), /*#__PURE__*/React.createElement(Campo, {
-
-    label: "Data da compra"
-
-  }, /*#__PURE__*/React.createElement("input", {
-
-    className: "input",
-
-    type: "date",
-
-    value: cData,
-
-    onChange: e => setCData(e.target.value)
-
-  })), /*#__PURE__*/React.createElement(Campo, {
-
-    label: "Categoria"
-
-  }, /*#__PURE__*/React.createElement("select", {
-
-    className: "input",
-
-    value: cCategoria,
-
-    onChange: e => setCCategoria(e.target.value)
-
-  }, CATEGORIAS.gasto.map(c => /*#__PURE__*/React.createElement("option", {
-
-    key: c.nome,
-
-    value: c.nome
-
-  }, c.emoji, " ", c.nome))))), /*#__PURE__*/React.createElement("div", {
-
-    className: "previa-parcelas"
-
-  }, valorNum > 0 ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, nParcelas, "x de ", brl(valoresParcelas[0])), " \xB7 primeira em ", rotuloMes(mesCompra, true), " \xB7 \xFAltima em ", rotuloMes(addMeses(mesCompra, nParcelas - 1), true)), /*#__PURE__*/React.createElement("div", {
-
-    className: "chips-meses"
-
-  }, valoresParcelas.slice(0, 8).map((v, i) => /*#__PURE__*/React.createElement("span", {
-
-    className: "chip-mes",
-
-    key: i
-
-  }, rotuloMes(addMeses(mesCompra, i), true), " \xB7 ", brl(v))), nParcelas > 8 && /*#__PURE__*/React.createElement("span", {
-
-    className: "chip-mes"
-
-  }, "+", nParcelas - 8, " parcelas"))) : /*#__PURE__*/React.createElement("span", null, "Digite o valor para ver como as parcelas ser\xE3o distribu\xEDdas m\xEAs a m\xEAs.")), cartaoSel && valorNum > 0 && /*#__PURE__*/React.createElement("div", {
-
-    className: "linha-flex",
-
-    style: {
-
-      justifyContent: "space-between",
-
-      fontSize: 11,
-
-      fontWeight: 700,
-
-      color: "var(--tinta-3)"
-
-    }
-
-  }, /*#__PURE__*/React.createElement("span", null, "Limite usado do ", cartaoSel.nome, ": ", brl(uso.usado), " \u2192 ", brl(usoApos)), /*#__PURE__*/React.createElement("span", {
-
-    className: usoApos > cartaoSel.limite ? "texto-vermelho" : "texto-verde"
-
-  }, usoApos > cartaoSel.limite ? "passa do limite!" : "cabe no limite")), /*#__PURE__*/React.createElement("div", {
-
-    className: "form-rodape"
-
-  }, /*#__PURE__*/React.createElement("span", {
-
-    className: "previa-valor texto-vermelho"
-
-  }, "\u2212 ", brl(valorNum)), /*#__PURE__*/React.createElement(Botao, {
-
-    variante: "amarelo",
-
-    type: "submit"
+    disabled: !nome.trim() || !(parseValor(valor) > 0)
 
   }, /*#__PURE__*/React.createElement(Icone, {
 
-    nome: "cartao",
+    nome: "ok",
 
     tamanho: 15
 
-  }), " Registrar compra"))))), /*#__PURE__*/React.createElement("div", {
+  }), " ", modo === "entrada" ? "Adicionar entrada" : "Adicionar conta"))), /*#__PURE__*/React.createElement("div", {
 
-    className: "cartao",
+    className: "alerta-snoopy"
 
-    style: {
+  }, /*#__PURE__*/React.createElement(Icone, {
 
-      background: "linear-gradient(115deg,#FFF9EA,#FFFDF6 55%,#EFF9F2)",
+    nome: "pata",
 
-      borderColor: "#F2E7C3"
+    tamanho: 16
 
-    }
-
-  }, /*#__PURE__*/React.createElement("div", {
-
-    className: "mini-rotulo",
-
-    style: {
-
-      marginBottom: 8
-
-    }
-
-  }, "Como o parcelamento funciona"), /*#__PURE__*/React.createElement("div", {
-
-    className: "linha-flex",
-
-    style: {
-
-      gap: 24,
-
-      alignItems: "flex-start",
-
-      flexWrap: "wrap"
-
-    }
-
-  }, /*#__PURE__*/React.createElement("div", {
-
-    style: {
-
-      flex: 1,
-
-      minWidth: 240,
-
-      fontSize: 12.5,
-
-      color: "var(--tinta-2)",
-
-      lineHeight: 1.55
-
-    }
-
-  }, /*#__PURE__*/React.createElement("b", {
-
-    className: "texto-verde"
-
-  }, "1."), " Voc\xEA registra a compra com o n\xFAmero de parcelas. ", /*#__PURE__*/React.createElement("b", {
-
-    className: "texto-verde"
-
-  }, "2."), " O app divide o valor e coloca cada parcela no m\xEAs certo. ", /*#__PURE__*/React.createElement("b", {
-
-    className: "texto-verde"
-
-  }, "3."), " As parcelas aparecem no hist\xF3rico, na timeline do cart\xE3o e nos compromissos futuros."), /*#__PURE__*/React.createElement("div", {
-
-    style: {
-
-      fontSize: 12.5,
-
-      color: "var(--tinta-2)",
-
-      lineHeight: 1.55,
-
-      flex: 1,
-
-      minWidth: 240
-
-    }
-
-  }, /*#__PURE__*/React.createElement("b", {
-
-    className: "texto-verde"
-
-  }, "Dica do Snoopy:"), " antes de parcelar, olhe os \u201CCompromissos futuros\u201D na Vis\xE3o Geral. Se a parcela n\xE3o cabe no m\xEAs, o carinho pode virar aperto. \uD83D\uDC3E"))));
+  }), /*#__PURE__*/React.createElement("span", null, "O que voc\xEA lan\xE7ar aqui j\xE1 aparece na Vis\xE3o geral, no calend\xE1rio e no fechamento do m\xEAs.")));
 
 }
 
@@ -4576,41 +4686,11 @@ function TelaLancar({
 
 /* =========================================================
 
-   ABA: CARTÕES
+   ABA: CARTÕES - nome, limite e quanto pagar em cada mês
 
    ========================================================= */
 
 
-
-function parcelasDoMesDoCartao(dados, cartaoId, mes) {
-
-  const out = [];
-
-  dados.transactions.forEach(t => {
-
-    if (t.forma !== "cartao" || t.cartaoId !== cartaoId) return;
-
-    const idx = diffMeses(t.data.slice(0, 7), mes);
-
-    if (idx >= 0 && idx < t.parcelas) {
-
-      out.push({
-
-        transacao: t,
-
-        numero: idx + 1,
-
-        valor: dividirParcelas(t.valor, t.parcelas)[idx]
-
-      });
-
-    }
-
-  });
-
-  return out.sort((a, b) => b.valor - a.valor);
-
-}
 
 function TelaCartoes({
 
@@ -4620,19 +4700,39 @@ function TelaCartoes({
 
   adicionarCartao,
 
-  removerCartao
+  removerCartao,
+
+  salvarPagamentoCartao,
+
+  removerPagamentoCartao
 
 }) {
 
   const [nome, setNome] = useState("");
 
-  const [bandeira, setBandeira] = useState("Mastercard");
-
   const [limite, setLimite] = useState("");
 
-  const [cor, setCor] = useState(PALETA_CARTOES[0]);
+  const [diaVenc, setDiaVenc] = useState("10");
 
-  function enviar(e) {
+  const [cartaoSel, setCartaoSel] = useState(dados.cards.length ? dados.cards[0].id : "");
+
+  const [mesFatura, setMesFatura] = useState(mes);
+
+  const [valorFatura, setValorFatura] = useState("");
+
+  useEffect(() => {
+
+    setMesFatura(mes);
+
+  }, [mes]);
+
+  useEffect(() => {
+
+    if (!dados.cards.some(c => c.id === cartaoSel)) setCartaoSel(dados.cards.length ? dados.cards[0].id : "");
+
+  }, [dados.cards]);
+
+  function criarCartao(e) {
 
     e.preventDefault();
 
@@ -4644,11 +4744,15 @@ function TelaCartoes({
 
       nome: nome.trim(),
 
-      bandeira,
+      bandeira: "Outro",
 
       limite: lim,
 
-      cor
+      cor: PALETA_CARTOES[dados.cards.length % PALETA_CARTOES.length],
+
+      pagamentos: {},
+
+      vencimento: Math.min(28, Math.max(1, Math.round(parseValor(diaVenc) || 10)))
 
     });
 
@@ -4656,31 +4760,27 @@ function TelaCartoes({
 
     setLimite("");
 
-    setCor(PALETA_CARTOES[(dados.cards.length + 1) % PALETA_CARTOES.length]);
+  }
+
+  function registrarFatura() {
+
+    const v = parseValor(valorFatura);
+
+    if (!cartaoSel || !(v > 0)) return;
+
+    salvarPagamentoCartao(cartaoSel, mesFatura, v);
+
+    setValorFatura("");
 
   }
 
-  function excluir(card) {
+  const mesesOpcoes = Array.from({
 
-    const compras = dados.transactions.filter(t => t.cartaoId === card.id).length;
+    length: 12
 
-    const msg = compras ? "Excluir o cartão " + card.nome + "? As " + compras + " compra(s) ligadas a ele também serão removidas." : "Excluir o cartão " + card.nome + "?";
+  }, (_, i) => addMeses(mes, i));
 
-    if (window.confirm(msg)) removerCartao(card.id);
-
-  }
-
-  const previa = {
-
-    nome: nome.trim() || "Novo cartão",
-
-    bandeira,
-
-    limite: parseValor(limite) || 0,
-
-    cor
-
-  };
+  const totalPendente = round2(dados.cards.reduce((s, c) => s + Object.keys(c.pagamentos || {}).reduce((t, m) => t + (Number(c.pagamentos[m]) || 0), 0), 0));
 
   return /*#__PURE__*/React.createElement("div", {
 
@@ -4706,79 +4806,117 @@ function TelaCartoes({
 
     titulo: "Nenhum cart\xE3o ainda",
 
-    texto: "Cadastre o primeiro cart\xE3o no formul\xE1rio ao lado para come\xE7ar a acompanhar limite e parcelas."
+    texto: "Cadastre o cart\xE3o ao lado e defina quanto pagar em cada m\xEAs."
 
   })) : dados.cards.map(card => {
 
-    const uso = usoCartao(dados, card.id);
+    const meses = mesesDoCartao(card);
 
-    const meses = Array.from({
-
-      length: 6
-
-    }, (_, i) => addMeses(mes, i));
-
-    const porMes = meses.map(m => ({
-
-      mes: m,
-
-      itens: parcelasDoMesDoCartao(dados, card.id, m)
-
-    }));
-
-    const maxTotal = Math.max.apply(null, porMes.map(x => x.itens.reduce((s, i) => s + i.valor, 0)).concat([1]));
-
-    const comprasOrdenadas = dados.transactions.filter(t => t.forma === "cartao" && t.cartaoId === card.id).sort((a, b) => a.data.localeCompare(b.data)).map(t => t.id);
+    const total = round2(meses.reduce((s, m) => s + (Number(card.pagamentos[m]) || 0), 0));
 
     return /*#__PURE__*/React.createElement("div", {
 
-      className: "cc-bloco",
+      className: "cartao",
 
       key: card.id
 
     }, /*#__PURE__*/React.createElement("div", {
 
-      className: "cc-bloco-topo"
+      className: "cartao-topo"
 
-    }, /*#__PURE__*/React.createElement(CartaoCredito, {
+    }, /*#__PURE__*/React.createElement("div", {
 
-      cartao: card,
-
-      usado: uso.usado
-
-    }), /*#__PURE__*/React.createElement("div", {
+      className: "linha-flex",
 
       style: {
 
-        minWidth: 0
+        gap: 10
 
       }
 
-    }, /*#__PURE__*/React.createElement("div", {
+    }, /*#__PURE__*/React.createElement("span", {
 
-      className: "cc-stats"
+      className: "bolinha-cartao",
 
-    }, /*#__PURE__*/React.createElement("div", {
+      style: {
 
-      className: "cc-stat"
+        background: card.cor || "#16A34A"
 
-    }, /*#__PURE__*/React.createElement("span", null, "Limite"), /*#__PURE__*/React.createElement("b", null, brl(card.limite))), /*#__PURE__*/React.createElement("div", {
+      }
 
-      className: "cc-stat"
+    }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", null, card.nome), /*#__PURE__*/React.createElement("p", {
 
-    }, /*#__PURE__*/React.createElement("span", null, "Em aberto"), /*#__PURE__*/React.createElement("b", {
+      className: "sub"
 
-      className: uso.usado > card.limite ? "texto-vermelho" : ""
+    }, "Limite ", brl(card.limite), " \xB7 vence dia ", card.vencimento || 10))), /*#__PURE__*/React.createElement("div", {
 
-    }, brl(uso.usado))), /*#__PURE__*/React.createElement("div", {
+      className: "linha-flex",
 
-      className: "cc-stat"
+      style: {
 
-    }, /*#__PURE__*/React.createElement("span", null, "Dispon\xEDvel"), /*#__PURE__*/React.createElement("b", {
+        gap: 6
 
-      className: "texto-verde"
+      }
 
-    }, brl(Math.max(0, card.limite - uso.usado))))), /*#__PURE__*/React.createElement("div", {
+    }, /*#__PURE__*/React.createElement(Etiqueta, {
+
+      cor: "amarela"
+
+    }, "Total ", brl(total)), /*#__PURE__*/React.createElement("button", {
+
+      className: "btn-icone btn-icone-pequeno",
+
+      title: "Excluir cart\xE3o",
+
+      onClick: () => window.confirm("Excluir o cartão " + card.nome + "?") && removerCartao(card.id)
+
+    }, /*#__PURE__*/React.createElement(Icone, {
+
+      nome: "lixo",
+
+      tamanho: 14
+
+    })))), meses.length === 0 ? /*#__PURE__*/React.createElement("p", {
+
+      className: "texto-fraco",
+
+      style: {
+
+        fontSize: 11.5,
+
+        margin: 0
+
+      }
+
+    }, "Nenhum valor definido. Use o formul\xE1rio ao lado para registrar a fatura de cada m\xEAs.") : /*#__PURE__*/React.createElement("div", {
+
+      className: "faturas"
+
+    }, meses.map(m => /*#__PURE__*/React.createElement("div", {
+
+      className: "fatura" + (m === mes ? " atual" : ""),
+
+      key: m
+
+    }, /*#__PURE__*/React.createElement("span", null, rotuloMes(m, true)), /*#__PURE__*/React.createElement("b", null, brl(card.pagamentos[m])), /*#__PURE__*/React.createElement("button", {
+
+      className: "btn-icone btn-icone-pequeno",
+
+      title: "Remover este m\xEAs",
+
+      onClick: () => removerPagamentoCartao(card.id, m)
+
+    }, /*#__PURE__*/React.createElement(Icone, {
+
+      nome: "fechar",
+
+      tamanho: 11
+
+    }))))), /*#__PURE__*/React.createElement("div", {
+
+      className: "divisor"
+
+    }), /*#__PURE__*/React.createElement("div", {
 
       className: "linha-flex",
 
@@ -4786,105 +4924,49 @@ function TelaCartoes({
 
         justifyContent: "space-between",
 
-        marginTop: 8,
+        fontSize: 11.5,
 
-        gap: 8
+        fontWeight: 800
 
       }
 
     }, /*#__PURE__*/React.createElement("span", {
 
-      style: {
+      className: "texto-fraco"
 
-        fontSize: 10.5,
+    }, "Este m\xEAs (", rotuloMes(mes, true), ")"), /*#__PURE__*/React.createElement("span", {
 
-        fontWeight: 700,
+      className: "texto-vermelho"
 
-        color: "var(--tinta-3)"
+    }, brl(pagamentoCartaoNoMes(card, mes)))));
 
-      }
+  }), dados.cards.length > 0 && /*#__PURE__*/React.createElement("div", {
 
-    }, uso.emAberto > 0 ? uso.emAberto + " parcela(s) em aberto · " + Math.round(uso.usado / Math.max(card.limite, 1) * 100) + "% do limite usado" : "Sem parcelas em aberto · limite livre"), /*#__PURE__*/React.createElement("button", {
+    className: "cartao"
 
-      className: "btn-icone btn-icone-pequeno",
+  }, /*#__PURE__*/React.createElement("div", {
 
-      title: "Excluir cart\xE3o",
+    className: "linha-flex",
 
-      onClick: () => excluir(card)
+    style: {
 
-    }, /*#__PURE__*/React.createElement(Icone, {
+      justifyContent: "space-between",
 
-      nome: "lixo",
+      fontSize: 12,
 
-      tamanho: 15
+      fontWeight: 800
 
-    }))))), /*#__PURE__*/React.createElement("div", {
+    }
 
-      className: "tl-titulo"
+  }, /*#__PURE__*/React.createElement("span", {
 
-    }, /*#__PURE__*/React.createElement(Icone, {
+    className: "texto-fraco"
 
-      nome: "historico",
+  }, "Total pendente em todos os cart\xF5es"), /*#__PURE__*/React.createElement("span", {
 
-      tamanho: 12
+    className: "texto-vermelho"
 
-    }), " Parcelas por m\xEAs \xB7 a partir de ", rotuloMes(mes, true)), /*#__PURE__*/React.createElement("div", {
-
-      className: "tl"
-
-    }, porMes.map(({
-
-      mes: m,
-
-      itens
-
-    }) => {
-
-      const total = round2(itens.reduce((s, i) => s + i.valor, 0));
-
-      return /*#__PURE__*/React.createElement("div", {
-
-        className: "tl-linha",
-
-        key: m
-
-      }, /*#__PURE__*/React.createElement("span", {
-
-        className: "tl-mes"
-
-      }, rotuloMes(m, true)), /*#__PURE__*/React.createElement("div", {
-
-        className: "tl-trilho"
-
-      }, itens.length === 0 ? /*#__PURE__*/React.createElement("span", {
-
-        className: "tl-vazio"
-
-      }, "sem parcelas") : itens.map((it, i) => /*#__PURE__*/React.createElement("i", {
-
-        key: it.transacao.id + "-" + i,
-
-        className: "tl-seg",
-
-        title: it.transacao.descricao + " · " + it.numero + "/" + it.transacao.parcelas + " · " + brl(it.valor),
-
-        style: {
-
-          width: Math.max(3, it.valor / maxTotal * 100) + "%",
-
-          background: ajustarCor(card.cor, comprasOrdenadas.indexOf(it.transacao.id) % 2 === 0 ? -0.05 : 0.3)
-
-        }
-
-      }))), /*#__PURE__*/React.createElement("span", {
-
-        className: "tl-total"
-
-      }, total ? brl(total) : "—"));
-
-    })));
-
-  })), /*#__PURE__*/React.createElement("div", {
+  }, brl(totalPendente))))), /*#__PURE__*/React.createElement("div", {
 
     className: "coluna"
 
@@ -4898,25 +4980,17 @@ function TelaCartoes({
 
     }), " Novo cart\xE3o"),
 
-    sub: "D\xEA um nome, limite e a cor do seu cart\xE3o"
+    sub: "S\xF3 o nome, o limite e o dia do vencimento"
 
   }, /*#__PURE__*/React.createElement("form", {
 
     className: "formulario",
 
-    onSubmit: enviar
+    onSubmit: criarCartao
 
-  }, /*#__PURE__*/React.createElement(CartaoCredito, {
+  }, /*#__PURE__*/React.createElement(Campo, {
 
-    cartao: previa,
-
-    usado: 0,
-
-    compacto: true
-
-  }), /*#__PURE__*/React.createElement(Campo, {
-
-    label: "Nome do cart\xE3o"
+    label: "Nome do cart\xE3o ou conta"
 
   }, /*#__PURE__*/React.createElement("input", {
 
@@ -4934,24 +5008,6 @@ function TelaCartoes({
 
   }, /*#__PURE__*/React.createElement(Campo, {
 
-    label: "Bandeira"
-
-  }, /*#__PURE__*/React.createElement("select", {
-
-    className: "input",
-
-    value: bandeira,
-
-    onChange: e => setBandeira(e.target.value)
-
-  }, BANDEIRAS.map(b => /*#__PURE__*/React.createElement("option", {
-
-    key: b,
-
-    value: b
-
-  }, b)))), /*#__PURE__*/React.createElement(Campo, {
-
     label: "Limite (R$)"
 
   }, /*#__PURE__*/React.createElement("input", {
@@ -4966,41 +5022,19 @@ function TelaCartoes({
 
     onChange: e => setLimite(e.target.value)
 
-  }))), /*#__PURE__*/React.createElement(Campo, {
+  })), /*#__PURE__*/React.createElement(Campo, {
 
-    label: "Cor do cart\xE3o"
+    label: "Vence no dia"
 
-  }, /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("input", {
 
-    className: "paleta"
+    className: "input",
 
-  }, PALETA_CARTOES.map(c => /*#__PURE__*/React.createElement("button", {
+    inputMode: "numeric",
 
-    type: "button",
+    value: diaVenc,
 
-    key: c,
-
-    className: cor === c ? "sel" : "",
-
-    style: {
-
-      background: c
-
-    },
-
-    onClick: () => setCor(c),
-
-    "aria-label": "Cor " + c
-
-  })), /*#__PURE__*/React.createElement("input", {
-
-    type: "color",
-
-    value: cor,
-
-    onChange: e => setCor(e.target.value),
-
-    title: "Cor personalizada"
+    onChange: e => setDiaVenc(e.target.value)
 
   }))), /*#__PURE__*/React.createElement(Botao, {
 
@@ -5018,29 +5052,103 @@ function TelaCartoes({
 
   }), " Adicionar cart\xE3o"))), /*#__PURE__*/React.createElement(Cartao, {
 
-    titulo: "\uD83D\uDC36 Dica do Snoopy"
+    titulo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Icone, {
 
-  }, /*#__PURE__*/React.createElement("p", {
+      nome: "descer",
 
-    className: "dica-texto",
+      tamanho: 16
+
+    }), " Quanto pagar"),
+
+    sub: "A fatura entra como conta a pagar do m\xEAs escolhido"
+
+  }, dados.cards.length === 0 ? /*#__PURE__*/React.createElement("p", {
+
+    className: "texto-fraco",
 
     style: {
 
-      marginBottom: 0
+      fontSize: 12,
+
+      margin: 0
 
     }
 
-  }, "O limite do cart\xE3o n\xE3o \xE9 dinheiro extra. Use a barra de cada cart\xE3o para ver quanto j\xE1 est\xE1 comprometido antes de parcelar de novo."), /*#__PURE__*/React.createElement("div", {
+  }, "Cadastre um cart\xE3o primeiro.") : /*#__PURE__*/React.createElement("div", {
 
-    className: "alerta-snoopy"
+    className: "formulario"
+
+  }, /*#__PURE__*/React.createElement(Campo, {
+
+    label: "Cart\xE3o"
+
+  }, /*#__PURE__*/React.createElement("select", {
+
+    className: "input",
+
+    value: cartaoSel,
+
+    onChange: e => setCartaoSel(e.target.value)
+
+  }, dados.cards.map(c => /*#__PURE__*/React.createElement("option", {
+
+    key: c.id,
+
+    value: c.id
+
+  }, c.nome)))), /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-campos"
+
+  }, /*#__PURE__*/React.createElement(Campo, {
+
+    label: "M\xEAs da fatura"
+
+  }, /*#__PURE__*/React.createElement("select", {
+
+    className: "input",
+
+    value: mesFatura,
+
+    onChange: e => setMesFatura(e.target.value)
+
+  }, mesesOpcoes.map(m => /*#__PURE__*/React.createElement("option", {
+
+    key: m,
+
+    value: m
+
+  }, rotuloMes(m))))), /*#__PURE__*/React.createElement(Campo, {
+
+    label: "Valor (R$)"
+
+  }, /*#__PURE__*/React.createElement("input", {
+
+    className: "input",
+
+    inputMode: "decimal",
+
+    placeholder: "0,00",
+
+    value: valorFatura,
+
+    onChange: e => setValorFatura(e.target.value)
+
+  }))), /*#__PURE__*/React.createElement(Botao, {
+
+    variante: "verde",
+
+    onClick: registrarFatura,
+
+    disabled: !(parseValor(valorFatura) > 0)
 
   }, /*#__PURE__*/React.createElement(Icone, {
 
-    nome: "pata",
+    nome: "ok",
 
-    tamanho: 16
+    tamanho: 14
 
-  }), /*#__PURE__*/React.createElement("span", null, "Parcelas em aberto somam no limite mesmo que voc\xEA s\xF3 pague m\xEAs que vem.")))));
+  }), " Salvar fatura")))));
 
 }
 
@@ -5048,7 +5156,7 @@ function TelaCartoes({
 
 /* =========================================================
 
-   ABA: HISTÓRICO
+   ABA: HISTÓRICO - o que entrou e saiu no mês selecionado
 
    ========================================================= */
 
@@ -5060,31 +5168,31 @@ function TelaHistorico({
 
   mes,
 
+  removerConta,
+
+  removerEntrada,
+
   removerTransacao
 
 }) {
 
-  const resumo = resumoMes(dados, mes);
+  const [busca, setBusca] = useState("");
 
-  const avista = dados.transactions.filter(t => t.forma === "avista" && t.data.slice(0, 7) === mes).sort((a, b) => a.data.localeCompare(b.data));
+  const f = normalizarFechamento(dados);
 
-  const parcelas = parcelasDoMes(dados, mes);
+  const termo = busca.trim().toLowerCase();
 
-  const totalReceitas = round2(avista.filter(t => t.tipo === "receita").reduce((s, t) => s + t.valor, 0));
+  const combina = texto => !termo || String(texto || "").toLowerCase().includes(termo);
 
-  const totalGastos = round2(avista.filter(t => t.tipo === "gasto").reduce((s, t) => s + t.valor, 0));
+  const contas = f.contas.filter(c => String(c.vencimento).slice(0, 7) === mes && combina(c.nome)).sort((a, b) => String(a.vencimento).localeCompare(String(b.vencimento)));
 
-  const totalParcelas = round2(parcelas.reduce((s, p) => s + p.valorParcela, 0));
+  const entradas = f.entradas.filter(e => String(e.data).slice(0, 7) === mes && combina(e.nome)).sort((a, b) => String(a.data).localeCompare(String(b.data)));
 
-  function excluirParcela(p) {
+  const pagas = round2(contas.filter(c => c.paga).reduce((s, c) => s + c.valor, 0));
 
-    if (window.confirm("Excluir a compra \"" + p.descricao + "\"? Todas as " + p.parcelas + " parcelas serão removidas.")) {
+  const pendentes = round2(contas.filter(c => !c.paga).reduce((s, c) => s + c.valor, 0));
 
-      removerTransacao(p.id);
-
-    }
-
-  }
+  const recebidas = round2(entradas.filter(e => e.certa || e.marcada).reduce((s, e) => s + e.valor, 0));
 
   return /*#__PURE__*/React.createElement("div", {
 
@@ -5098,47 +5206,63 @@ function TelaHistorico({
 
     className: "resumo-item"
 
-  }, /*#__PURE__*/React.createElement("span", null, "Receitas"), /*#__PURE__*/React.createElement("b", {
+  }, /*#__PURE__*/React.createElement("span", null, "Contas pagas"), /*#__PURE__*/React.createElement("b", {
 
     className: "texto-verde"
 
-  }, brl(totalReceitas))), /*#__PURE__*/React.createElement("div", {
+  }, brl(pagas))), /*#__PURE__*/React.createElement("div", {
 
     className: "resumo-item"
 
-  }, /*#__PURE__*/React.createElement("span", null, "Gastos \xE0 vista"), /*#__PURE__*/React.createElement("b", {
+  }, /*#__PURE__*/React.createElement("span", null, "Ainda a pagar"), /*#__PURE__*/React.createElement("b", {
 
-    style: {
+    className: "texto-vermelho"
 
-      color: "var(--vermelho)"
-
-    }
-
-  }, brl(totalGastos))), /*#__PURE__*/React.createElement("div", {
+  }, brl(pendentes))), /*#__PURE__*/React.createElement("div", {
 
     className: "resumo-item"
 
-  }, /*#__PURE__*/React.createElement("span", null, "Parcelas do cart\xE3o"), /*#__PURE__*/React.createElement("b", {
+  }, /*#__PURE__*/React.createElement("span", null, "Entradas contadas"), /*#__PURE__*/React.createElement("b", {
 
-    style: {
+    className: "texto-verde"
 
-      color: "#8A6A00"
-
-    }
-
-  }, brl(totalParcelas))), /*#__PURE__*/React.createElement("div", {
+  }, brl(recebidas))), /*#__PURE__*/React.createElement("div", {
 
     className: "resumo-item"
 
-  }, /*#__PURE__*/React.createElement("span", null, "Saldo do m\xEAs"), /*#__PURE__*/React.createElement("b", {
+  }, /*#__PURE__*/React.createElement("span", null, "Saldo dos itens"), /*#__PURE__*/React.createElement("b", null, brl(round2(recebidas - pagas))))), /*#__PURE__*/React.createElement("div", {
+
+    className: "cartao"
+
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "campo-busca"
+
+  }, /*#__PURE__*/React.createElement("input", {
+
+    className: "input",
+
+    placeholder: "Buscar por nome\u2026",
+
+    value: busca,
+
+    onChange: e => setBusca(e.target.value),
+
+    "aria-label": "Buscar no hist\xF3rico"
+
+  })), /*#__PURE__*/React.createElement("p", {
+
+    className: "sub",
 
     style: {
 
-      color: resumo.saldo < 0 ? "var(--vermelho)" : "var(--verde-escuro)"
+      margin: "6px 0 0",
+
+      fontSize: 11
 
     }
 
-  }, brl(resumo.saldo)))), /*#__PURE__*/React.createElement("div", {
+  }, "Mostrando ", rotuloMes(mes), " \xB7 ", contas.length + entradas.length, " item(ns)")), /*#__PURE__*/React.createElement("div", {
 
     className: "duas"
 
@@ -5146,111 +5270,241 @@ function TelaHistorico({
 
     titulo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Icone, {
 
-      nome: "carteira",
+      nome: "descer",
 
       tamanho: 15
 
-    }), " Transa\xE7\xF5es \xE0 vista"),
+    }), " Sa\xEDdas / contas"),
 
     sub: rotuloMes(mes),
 
     extra: /*#__PURE__*/React.createElement(Etiqueta, {
 
-      cor: "cinza"
+      cor: "vermelha"
 
-    }, avista.length, " lan\xE7amento(s)")
+    }, contas.length)
 
-  }, avista.length === 0 ? /*#__PURE__*/React.createElement(Vazio, {
+  }, contas.length === 0 ? /*#__PURE__*/React.createElement(Vazio, {
 
     emoji: "\uD83E\uDDFE",
 
-    titulo: "Nada \xE0 vista neste m\xEAs",
+    titulo: "Nenhuma conta neste m\xEAs",
 
-    texto: "Receitas e gastos lan\xE7ados diretamente na conta aparecem aqui."
+    texto: "As contas que voc\xEA anotar aparecem aqui."
 
   }) : /*#__PURE__*/React.createElement("div", {
 
     className: "lista-limpa"
 
-  }, avista.map(t => {
+  }, contas.map(c => /*#__PURE__*/React.createElement("div", {
 
-    const receita = t.tipo === "receita";
+    className: "linha-item" + (c.paga ? " apagado" : ""),
 
-    return /*#__PURE__*/React.createElement(ItemTransacao, {
-
-      key: t.id,
-
-      emoji: emojiCategoria(t.tipo, t.categoria),
-
-      titulo: t.descricao,
-
-      sub: t.categoria + " · " + dataCompleta(t.data),
-
-      valor: (receita ? "+ " : "− ") + brl(t.valor),
-
-      cor: receita ? "var(--verde-escuro)" : "var(--tinta)",
-
-      onExcluir: () => removerTransacao(t.id)
-
-    });
-
-  }), /*#__PURE__*/React.createElement("div", {
-
-    className: "divisor"
-
-  }), /*#__PURE__*/React.createElement("div", {
-
-    className: "linha-flex",
-
-    style: {
-
-      justifyContent: "space-between",
-
-      fontSize: 11.5,
-
-      fontWeight: 800
-
-    }
+    key: c.id
 
   }, /*#__PURE__*/React.createElement("span", {
 
-    className: "texto-fraco"
+    className: "linha-bolinha " + (c.paga ? "pago" : "saida")
 
-  }, "Saldo \xE0 vista do m\xEAs"), /*#__PURE__*/React.createElement("span", {
+  }), /*#__PURE__*/React.createElement("div", {
 
-    className: totalReceitas - totalGastos < 0 ? "texto-vermelho" : "texto-verde"
+    className: "linha-info"
 
-  }, brl(round2(totalReceitas - totalGastos)))))), /*#__PURE__*/React.createElement(Cartao, {
+  }, /*#__PURE__*/React.createElement("b", {
+
+    className: c.paga ? "riscado" : ""
+
+  }, c.nome), /*#__PURE__*/React.createElement("span", null, dataCompleta(c.vencimento), " \xB7 ", c.paga ? "paga" : "a pagar", c.origem === "cartao" ? " · fatura" : "")), /*#__PURE__*/React.createElement("b", {
+
+    className: "texto-vermelho"
+
+  }, "\u2212 ", brl(c.valor)), /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-icone btn-icone-pequeno",
+
+    title: "Excluir",
+
+    onClick: () => removerConta(c.id)
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "lixo",
+
+    tamanho: 13
+
+  })))))), /*#__PURE__*/React.createElement(Cartao, {
 
     titulo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Icone, {
 
-      nome: "cartao",
+      nome: "subir",
 
       tamanho: 15
 
-    }), " Parcelas do cart\xE3o"),
+    }), " Entradas"),
 
     sub: rotuloMes(mes),
 
     extra: /*#__PURE__*/React.createElement(Etiqueta, {
 
-      cor: "amarela"
+      cor: "verde"
 
-    }, parcelas.length, " parcela(s)")
+    }, entradas.length)
 
-  }, parcelas.length === 0 ? /*#__PURE__*/React.createElement(Vazio, {
+  }, entradas.length === 0 ? /*#__PURE__*/React.createElement(Vazio, {
 
-    emoji: "\uD83D\uDCB3",
+    emoji: "\uD83D\uDCB5",
 
-    titulo: "Nenhuma parcela neste m\xEAs",
+    titulo: "Nenhuma entrada neste m\xEAs",
 
-    texto: "Compras parceladas em outros meses n\xE3o aparecem aqui."
+    texto: "Sal\xE1rios e valores a receber aparecem aqui."
 
   }) : /*#__PURE__*/React.createElement("div", {
 
     className: "lista-limpa"
 
-  }, parcelas.map((p, i) => {
+  }, entradas.map(e => /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-item",
+
+    key: e.id
+
+  }, /*#__PURE__*/React.createElement("span", {
+
+    className: "linha-bolinha entrada"
+
+  }), /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-info"
+
+  }, /*#__PURE__*/React.createElement("b", null, e.nome), /*#__PURE__*/React.createElement("span", null, dataCompleta(e.data), " \xB7 ", /*#__PURE__*/React.createElement(Etiqueta, {
+
+    cor: e.certa ? "verde" : "amarela"
+
+  }, e.certa ? "CERTA" : e.marcada ? "INCERTA (contando)" : "INCERTA"))), /*#__PURE__*/React.createElement("b", {
+
+    className: "texto-verde"
+
+  }, "+ ", brl(e.valor)), /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-icone btn-icone-pequeno",
+
+    title: "Excluir",
+
+    onClick: () => removerEntrada(e.id)
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "lixo",
+
+    tamanho: 13
+
+  }))))))), /*#__PURE__*/React.createElement(SecaoAntigos, {
+
+    dados: dados,
+
+    mes: mes,
+
+    removerTransacao: removerTransacao
+
+  }));
+
+}
+
+function SecaoAntigos({
+
+  dados,
+
+  mes,
+
+  removerTransacao
+
+}) {
+
+  const avista = dados.transactions.filter(t => t.forma === "avista" && t.data.slice(0, 7) === mes).sort((a, b) => a.data.localeCompare(b.data));
+
+  const parcelas = parcelasDoMes(dados, mes);
+
+  if (!avista.length && !parcelas.length) return null;
+
+  return /*#__PURE__*/React.createElement(Cartao, {
+
+    titulo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Icone, {
+
+      nome: "historico",
+
+      tamanho: 15
+
+    }), " Registros antigos"),
+
+    sub: "Seus lan\xE7amentos anteriores continuam guardados aqui"
+
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "duas",
+
+    style: {
+
+      alignItems: "start"
+
+    }
+
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "lista-limpa"
+
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "lista-cabeca"
+
+  }, /*#__PURE__*/React.createElement("b", null, "\xC0 vista"), /*#__PURE__*/React.createElement("span", null, avista.length, " item(ns)")), avista.length === 0 ? /*#__PURE__*/React.createElement("p", {
+
+    className: "texto-fraco",
+
+    style: {
+
+      fontSize: 11.5,
+
+      margin: 0
+
+    }
+
+  }, "Nada neste m\xEAs.") : avista.map(t => /*#__PURE__*/React.createElement(ItemTransacao, {
+
+    key: t.id,
+
+    emoji: emojiCategoria(t.tipo, t.categoria),
+
+    titulo: t.descricao,
+
+    sub: t.categoria + " · " + dataCompleta(t.data),
+
+    valor: (t.tipo === "receita" ? "+ " : "− ") + brl(t.valor),
+
+    cor: t.tipo === "receita" ? "var(--verde-escuro)" : "var(--tinta)",
+
+    onExcluir: removerTransacao ? () => removerTransacao(t.id) : undefined
+
+  }))), /*#__PURE__*/React.createElement("div", {
+
+    className: "lista-limpa"
+
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "lista-cabeca"
+
+  }, /*#__PURE__*/React.createElement("b", null, "Parcelas do cart\xE3o"), /*#__PURE__*/React.createElement("span", null, parcelas.length, " parcela(s)")), parcelas.length === 0 ? /*#__PURE__*/React.createElement("p", {
+
+    className: "texto-fraco",
+
+    style: {
+
+      fontSize: 11.5,
+
+      margin: 0
+
+    }
+
+  }, "Nada neste m\xEAs.") : parcelas.map((p, i) => {
 
     const cartao = dados.cards.find(c => c.id === p.cartaoId);
 
@@ -5262,115 +5516,21 @@ function TelaHistorico({
 
       titulo: p.descricao,
 
-      sub: /*#__PURE__*/React.createElement(React.Fragment, null, cartao && /*#__PURE__*/React.createElement("span", {
-
-        className: "linha-flex",
-
-        style: {
-
-          gap: 4
-
-        }
-
-      }, /*#__PURE__*/React.createElement("i", {
-
-        style: {
-
-          width: 7,
-
-          height: 7,
-
-          borderRadius: 99,
-
-          background: cartao.cor,
-
-          display: "inline-block"
-
-        }
-
-      }), cartao.nome), /*#__PURE__*/React.createElement("span", null, "\xB7 parcela ", p.numero, "/", p.parcelas, " \xB7 comprada em ", diaMes(p.data))),
+      sub: (cartao ? cartao.nome + " · " : "") + "parcela " + p.numero + "/" + p.parcelas,
 
       valor: "− " + brl(p.valorParcela),
 
       cor: "var(--tinta)",
 
-      onExcluir: () => excluirParcela(p)
+      onExcluir: removerTransacao ? () => {
+
+        if (window.confirm("Excluir a compra \"" + p.descricao + "\"? Todas as " + p.parcelas + " parcelas serão removidas.")) removerTransacao(p.id);
+
+      } : undefined
 
     });
 
-  }), /*#__PURE__*/React.createElement("div", {
-
-    className: "divisor"
-
-  }), /*#__PURE__*/React.createElement("div", {
-
-    className: "linha-flex",
-
-    style: {
-
-      justifyContent: "space-between",
-
-      fontSize: 11.5,
-
-      fontWeight: 800
-
-    }
-
-  }, /*#__PURE__*/React.createElement("span", {
-
-    className: "texto-fraco"
-
-  }, "Total de parcelas"), /*#__PURE__*/React.createElement("span", {
-
-    className: "texto-vermelho"
-
-  }, brl(totalParcelas)))))), /*#__PURE__*/React.createElement(Cartao, null, /*#__PURE__*/React.createElement("div", {
-
-    className: "linha-flex",
-
-    style: {
-
-      justifyContent: "space-between",
-
-      gap: 10
-
-    }
-
-  }, /*#__PURE__*/React.createElement("div", {
-
-    className: "linha-flex",
-
-    style: {
-
-      gap: 8,
-
-      fontSize: 12,
-
-      color: "var(--tinta-2)",
-
-      fontWeight: 600
-
-    }
-
-  }, /*#__PURE__*/React.createElement(Icone, {
-
-    nome: "pata",
-
-    tamanho: 16
-
-  }), "Snoopy conferiu: no m\xEAs voc\xEA recebeu ", /*#__PURE__*/React.createElement("b", {
-
-    className: "texto-verde"
-
-  }, brl(resumo.receitas)), " e gastou ", /*#__PURE__*/React.createElement("b", {
-
-    className: "texto-vermelho"
-
-  }, brl(resumo.gastos)), "."), /*#__PURE__*/React.createElement(Etiqueta, {
-
-    cor: resumo.saldo < 0 ? "vermelha" : "verde"
-
-  }, resumo.saldo < 0 ? "Saldo negativo" : "Saldo positivo", " \xB7 ", brl(resumo.saldo)))));
+  }))));
 
 }
 
@@ -5628,13 +5788,13 @@ const ABAS = [{
 
   id: "geral",
 
-  nome: "Visão Geral",
+  nome: "Visão geral",
 
   icone: "grade",
 
   titulo: "Visão geral",
 
-  sub: "Um panorama do seu mês, com o Snoopy de olho em tudo"
+  sub: "No fim do mês vai sobrar ou faltar?"
 
 }, {
 
@@ -5646,7 +5806,7 @@ const ABAS = [{
 
   titulo: "Lançar",
 
-  sub: "Registre receitas, gastos e compras no cartão"
+  sub: "Registre rápido uma entrada ou uma conta"
 
 }, {
 
@@ -5658,7 +5818,19 @@ const ABAS = [{
 
   titulo: "Cartões",
 
-  sub: "Limites, uso em aberto e parcelas mês a mês"
+  sub: "Quanto pagar em cada mês"
+
+}, {
+
+  id: "calendario",
+
+  nome: "Calendário",
+
+  icone: "historico",
+
+  titulo: "Calendário",
+
+  sub: "O que vence, o que está devendo e o que entra"
 
 }, {
 
@@ -5666,11 +5838,11 @@ const ABAS = [{
 
   nome: "Histórico",
 
-  icone: "historico",
+  icone: "carteira",
 
   titulo: "Histórico",
 
-  sub: "Tudo o que aconteceu no mês selecionado"
+  sub: "O que entrou e saiu no mês selecionado"
 
 }, {
 
@@ -5862,11 +6034,23 @@ function App() {
 
     carregarDoBanco().then(p => {
 
-      if (!ativo || !p) return;
+      if (!ativo) return;
 
-      const local = carregarPacoteLocal();
+      if (p) {
 
-      if (!local || p.em > local.em) setDados(p.dados);
+        const local = carregarPacoteLocal();
+
+        if (!local || p.em > local.em) {
+
+          setDados(migrarDados(p.dados));
+
+          return;
+
+        }
+
+      }
+
+      salvarDados(dados); /* grava a migração na abertura, sem perder nada */
 
     });
 
@@ -5982,6 +6166,328 @@ function App() {
 
   }
 
+  function atualizarFechamento(mudancas) {
+
+    setDados(d => Object.assign({}, d, {
+
+      fechamento: Object.assign({}, normalizarFechamento(d), mudancas)
+
+    }));
+
+  }
+
+  function adicionarEntrada(e) {
+
+    setDados(d => {
+
+      const f = normalizarFechamento(d);
+
+      return Object.assign({}, d, {
+
+        fechamento: Object.assign({}, f, {
+
+          entradas: [Object.assign({
+
+            id: uid()
+
+          }, e)].concat(f.entradas)
+
+        })
+
+      });
+
+    });
+
+  }
+
+  function removerEntrada(id) {
+
+    setDados(d => {
+
+      const f = normalizarFechamento(d);
+
+      return Object.assign({}, d, {
+
+        fechamento: Object.assign({}, f, {
+
+          entradas: f.entradas.filter(e => e.id !== id)
+
+        })
+
+      });
+
+    });
+
+    notify("Entrada removida.");
+
+  }
+
+  function alternarEntrada(id) {
+
+    setDados(d => {
+
+      const f = normalizarFechamento(d);
+
+      return Object.assign({}, d, {
+
+        fechamento: Object.assign({}, f, {
+
+          entradas: f.entradas.map(e => e.id === id ? Object.assign({}, e, {
+
+            marcada: !e.marcada
+
+          }) : e)
+
+        })
+
+      });
+
+    });
+
+  }
+
+  function adicionarConta(c) {
+
+    setDados(d => {
+
+      const f = normalizarFechamento(d);
+
+      return Object.assign({}, d, {
+
+        fechamento: Object.assign({}, f, {
+
+          contas: f.contas.concat([Object.assign({
+
+            id: uid(),
+
+            paga: false
+
+          }, c)])
+
+        })
+
+      });
+
+    });
+
+  }
+
+  function removerConta(id) {
+
+    setDados(d => {
+
+      const f = normalizarFechamento(d);
+
+      return Object.assign({}, d, {
+
+        fechamento: Object.assign({}, f, {
+
+          contas: f.contas.filter(c => c.id !== id)
+
+        })
+
+      });
+
+    });
+
+    notify("Conta removida.");
+
+  }
+
+  function marcarContaPaga(id) {
+
+    setDados(d => {
+
+      const f = normalizarFechamento(d);
+
+      const conta = f.contas.find(c => c.id === id);
+
+      if (!conta) return d;
+
+      const paga = !conta.paga;
+
+      return Object.assign({}, d, {
+
+        fechamento: Object.assign({}, f, {
+
+          saldoAtual: round2(f.saldoAtual - (paga ? conta.valor : -conta.valor)),
+
+          contas: f.contas.map(c => c.id === id ? Object.assign({}, c, {
+
+            paga
+
+          }) : c)
+
+        })
+
+      });
+
+    });
+
+  }
+
+  function novoMes(manter) {
+
+    const msg = manter ? "Começar um novo mês? As listas continuam e as contas manuais voltam a ficar em aberto." : "Começar do zero? Entradas e contas manuais serão apagadas (os cartões continuam).";
+
+    if (!window.confirm(msg)) return;
+
+    setDados(d => {
+
+      const f = normalizarFechamento(d);
+
+      if (manter) {
+
+        return Object.assign({}, d, {
+
+          fechamento: Object.assign({}, f, {
+
+            contas: f.contas.map(c => c.origem === "cartao" ? c : Object.assign({}, c, {
+
+              paga: false
+
+            }))
+
+          })
+
+        });
+
+      }
+
+      return Object.assign({}, d, {
+
+        fechamento: Object.assign({}, f, {
+
+          entradas: [],
+
+          contas: f.contas.filter(c => c.origem === "cartao")
+
+        })
+
+      });
+
+    });
+
+    notify(manter ? "Novo mês! Contas em aberto de novo. 🐾" : "Tudo zerado. Bora começar de novo! 🐾");
+
+  }
+
+  function salvarPagamentoCartao(cartaoId, mesFatura, valor) {
+
+    setDados(d => {
+
+      const v = round2(valor);
+
+      const card = d.cards.find(c => c.id === cartaoId);
+
+      const cards = d.cards.map(c => c.id !== cartaoId ? c : Object.assign({}, c, {
+
+        pagamentos: Object.assign({}, c.pagamentos, {
+
+          [mesFatura]: v
+
+        })
+
+      }));
+
+      const f = normalizarFechamento(d);
+
+      const existente = f.contas.find(c => c.origem === "cartao" && c.cartaoId === cartaoId && c.mes === mesFatura);
+
+      let contas;
+
+      if (existente) {
+
+        contas = f.contas.map(c => c.id === existente.id ? Object.assign({}, c, {
+
+          valor: v,
+
+          nome: "Fatura " + (card ? card.nome : "cartão")
+
+        }) : c);
+
+      } else {
+
+        const dia = String(Math.min(28, Math.max(1, card && card.vencimento || 10))).padStart(2, "0");
+
+        contas = f.contas.concat([{
+
+          id: uid(),
+
+          nome: "Fatura " + (card ? card.nome : "cartão"),
+
+          valor: v,
+
+          vencimento: mesFatura + "-" + dia,
+
+          paga: false,
+
+          origem: "cartao",
+
+          cartaoId,
+
+          mes: mesFatura
+
+        }]);
+
+      }
+
+      return Object.assign({}, d, {
+
+        cards,
+
+        fechamento: Object.assign({}, f, {
+
+          contas
+
+        })
+
+      });
+
+    });
+
+    notify("Fatura salva! 💳");
+
+  }
+
+  function removerPagamentoCartao(cartaoId, mesFatura) {
+
+    setDados(d => {
+
+      const cards = d.cards.map(c => {
+
+        if (c.id !== cartaoId) return c;
+
+        const pag = Object.assign({}, c.pagamentos);
+
+        delete pag[mesFatura];
+
+        return Object.assign({}, c, {
+
+          pagamentos: pag
+
+        });
+
+      });
+
+      const f = normalizarFechamento(d);
+
+      return Object.assign({}, d, {
+
+        cards,
+
+        fechamento: Object.assign({}, f, {
+
+          contas: f.contas.filter(c => !(c.origem === "cartao" && c.cartaoId === cartaoId && c.mes === mesFatura && !c.paga))
+
+        })
+
+      });
+
+    });
+
+  }
+
   function zerarDados() {
 
     if (!window.confirm("Apagar todos os dados do app? Isso não pode ser desfeito.")) return;
@@ -5997,6 +6503,18 @@ function App() {
         objetivo: 1000,
 
         guardado: 0
+
+      },
+
+      fechamento: {
+
+        saldoAtual: 0,
+
+        reserva: 0,
+
+        entradas: [],
+
+        contas: []
 
       }
 
@@ -6058,13 +6576,13 @@ function App() {
 
         const d = JSON.parse(String(leitor.result));
 
-        if (!d || !Array.isArray(d.transactions) || !Array.isArray(d.cards) || !d.meta || typeof d.meta.objetivo !== "number") {
+        if (!d || !Array.isArray(d.cards) || !(d.fechamento || Array.isArray(d.transactions) && d.meta)) {
 
           throw new Error("formato");
 
         }
 
-        setDados(d);
+        setDados(migrarDados(d));
 
         notify("Dados importados! 🐾");
 
@@ -6240,17 +6758,27 @@ function App() {
 
     mes: mes,
 
-    irPara: irPara,
+    atualizarFechamento: atualizarFechamento,
 
-    abrirLancar: abrirLancar,
+    adicionarEntrada: adicionarEntrada,
 
-    salvarMeta: salvarMeta
+    removerEntrada: removerEntrada,
+
+    alternarEntrada: alternarEntrada,
+
+    adicionarConta: adicionarConta,
+
+    removerConta: removerConta,
+
+    marcarContaPaga: marcarContaPaga,
+
+    novoMes: novoMes
 
   }), aba === "lancar" && /*#__PURE__*/React.createElement(TelaLancar, {
 
-    dados: dados,
+    adicionarEntrada: adicionarEntrada,
 
-    adicionarTransacao: adicionarTransacao,
+    adicionarConta: adicionarConta,
 
     notify: notify,
 
@@ -6266,7 +6794,19 @@ function App() {
 
     adicionarCartao: adicionarCartao,
 
-    removerCartao: removerCartao
+    removerCartao: removerCartao,
+
+    salvarPagamentoCartao: salvarPagamentoCartao,
+
+    removerPagamentoCartao: removerPagamentoCartao
+
+  }), aba === "calendario" && /*#__PURE__*/React.createElement(TelaCalendario, {
+
+    dados: dados,
+
+    mes: mes,
+
+    setMes: setMes
 
   }), aba === "historico" && /*#__PURE__*/React.createElement(TelaHistorico, {
 
@@ -6274,9 +6814,29 @@ function App() {
 
     mes: mes,
 
+    removerConta: removerConta,
+
+    removerEntrada: removerEntrada,
+
     removerTransacao: removerTransacao
 
-  }), aba === "dicas" && /*#__PURE__*/React.createElement(TelaDicas, null))), aviso && /*#__PURE__*/React.createElement("div", {
+  }), aba === "dicas" && /*#__PURE__*/React.createElement(TelaDicas, null))), aba !== "lancar" && /*#__PURE__*/React.createElement("button", {
+
+    className: "fab",
+
+    onClick: () => abrirLancar("conta"),
+
+    "aria-label": "Lan\xE7ar r\xE1pido",
+
+    title: "Lan\xE7ar r\xE1pido"
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "mais",
+
+    tamanho: 25
+
+  })), aviso && /*#__PURE__*/React.createElement("div", {
 
     className: "toast",
 
