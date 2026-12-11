@@ -23,11 +23,13 @@
 
 ## O que mudou nesta versão
 - App começa **vazio** (sem dados de exemplo) e lê o que já está guardado no aparelho.
-- Layout de celular: cabeçalho fixo no topo e menu fixo embaixo.
-- Visão geral explicada em frases: saldo atual, cenários "só o certo" e "com tudo", contas a pagar em ordem de vencimento.
-- Cartões resumidos: nome, limite, vencimento e valor por mês.
-- Calendário com contas, faturas, dívidas e recebimentos por dia.
-- Status das contas (paga em dia, atrasada, vence hoje...) e destaque das atrasadas.
+- Layout de celular: cabeçalho fixo no topo, menu fixo embaixo e botão "+".
+- O dinheiro da conta agora se chama **"Saldo no débito"** (nunca muda sozinho; só edição manual ou lançamento em Débito).
+- Marcar conta como paga pergunta **"Pago com:"** (Débito / Cartão / Não descontar).
+- Lançar com origem: Débito (entra/sai do saldo) ou Cartão (vai para a fatura).
+- Visão geral explicada em frases: saldo no débito, contas a pagar em ordem de data, cenários "só o certo" e "com tudo", e o que a diferença significa.
+- Cartões com base da fatura por mês + compras parceladas (1 a 64), fatura paga, limite usado/disponível.
+- Calendário com contas, faturas, dívidas e recebimentos por dia, com status e destaque das atrasadas.
 - Exportar/Importar backup também no celular.
 - Histórico: "Saldo dos itens" virou "Entradas − contas pagas do mês".
 
