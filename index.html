@@ -1430,6 +1430,8 @@ button.cc:hover{transform:translateY(-2px);box-shadow:0 22px 38px rgba(20,45,30,
 
 .pago-com .input-tipo{max-width:110px;padding:4px 6px;font-size:11px}
 
+.alerta-erro{background:var(--vermelho-claro);border-color:#F3C3C3;color:var(--vermelho)}
+
 @media (max-width:980px){
 
   .so-mobile{display:flex}
@@ -2054,13 +2056,35 @@ function salvarDados(d) {
 
   });
 
+  let ok = true;
+
   try {
 
     localStorage.setItem(CHAVE_STORAGE, pacote);
 
-  } catch (e) {/* sem localStorage */}
+  } catch (e) {
+
+    ok = false;
+
+  }
 
   salvarNoBanco(pacote);
+
+  return ok;
+
+}
+
+function pacoteLocalBruto() {
+
+  try {
+
+    return localStorage.getItem(CHAVE_STORAGE);
+
+  } catch (e) {
+
+    return null;
+
+  }
 
 }
 
@@ -7788,6 +7812,8 @@ function App() {
 
   const primeiraRenderizacao = useRef(true);
 
+  const [avisoSalvar, setAvisoSalvar] = useState(false);
+
   useEffect(() => {
 
     try {
@@ -7808,7 +7834,9 @@ function App() {
 
     }
 
-    salvarDados(dados);
+    const ok = salvarDados(dados);
+
+    setAvisoSalvar(!ok);
 
   }, [dados]);
 
@@ -7820,19 +7848,23 @@ function App() {
 
       if (!ativo) return;
 
-      if (p) {
+      const local = carregarPacoteLocal();
 
-        const local = carregarPacoteLocal();
+      if (p && (!local || p.em > local.em)) {
 
-        if (!local || p.em > local.em) {
+        setDados(migrarDados(p.dados));
 
-          setDados(migrarDados(p.dados));
-
-          return;
-
-        }
+        return;
 
       }
+
+      if (!local && pacoteLocalBruto()) {
+
+        setAvisoSalvar(true);
+
+        return;
+
+      } /* dado salvo ilegível: preserva e avisa */
 
       salvarDados(dados); /* grava a migração na abertura, sem perder nada */
 
@@ -8850,7 +8882,17 @@ function App() {
 
     tamanho: 15
 
-  }), /*#__PURE__*/React.createElement("span", null, "Este navegador n\xE3o est\xE1 deixando salvar. Para guardar no celular, abra o app pela tela de in\xEDcio ou use \u201CExportar\u201D.")), podeSalvar && ehIOS && !instalado && /*#__PURE__*/React.createElement("div", {
+  }), /*#__PURE__*/React.createElement("span", null, "Este navegador n\xE3o est\xE1 deixando salvar. Para guardar no celular, abra o app pela tela de in\xEDcio ou use \u201CExportar\u201D.")), avisoSalvar && /*#__PURE__*/React.createElement("div", {
+
+    className: "alerta-snoopy aviso-topo alerta-erro"
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "sino",
+
+    tamanho: 15
+
+  }), /*#__PURE__*/React.createElement("span", null, "N\xE3o consegui salvar no aparelho. Use \u201CExportar backup\u201D (\xEDcone no topo no celular) para n\xE3o perder o que voc\xEA lan\xE7ou.")), podeSalvar && ehIOS && !instalado && /*#__PURE__*/React.createElement("div", {
 
     className: "alerta-snoopy aviso-topo"
 
