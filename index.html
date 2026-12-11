@@ -1250,6 +1250,184 @@ button.cc:hover{transform:translateY(-2px);box-shadow:0 22px 38px rgba(20,45,30,
 
 }
 
+
+
+/* ---------- atualização: contas, status e faturas ---------- */
+
+.destaques{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px}
+
+.cenarios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+
+.cenario{border-radius:12px;padding:9px 11px;border:1px solid var(--borda);background:rgba(255,255,255,.65)}
+
+.cenario span{display:block;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-3)}
+
+.cenario b{display:block;font-size:17px;letter-spacing:-.5px;margin-top:2px}
+
+.cenario.ok b{color:var(--verde-escuro)}
+
+.cenario.ruim b{color:var(--vermelho)}
+
+.cenario.dif{background:transparent;border-style:dashed}
+
+.cenario-talvez{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--tinta-2);padding:4px 0;border-bottom:1px dashed var(--borda)}
+
+.cenario-talvez:last-child{border-bottom:0}
+
+.cobertura{font-size:10.5px;font-weight:800}
+
+.cobertura.ok{color:var(--verde-escuro)}
+
+.cobertura.ruim{color:var(--vermelho)}
+
+.input-data{max-width:130px;padding:4px 6px;font-size:11px}
+
+.linha-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #EFF2ED;min-width:0}
+
+.linha-item:last-child{border-bottom:0}
+
+.linha-item.apagado{opacity:.55}
+
+.linha-item.talvez{border:1px dashed var(--verde-borda);border-radius:10px;background:#FBFDF8;padding:8px 6px;margin-bottom:4px}
+
+.linha-info{flex:1;min-width:0}
+
+.linha-info b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.linha-info span{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--tinta-3);font-weight:600;flex-wrap:wrap}
+
+.riscado{text-decoration:line-through}
+
+.caixa-check{width:24px;height:24px;flex:0 0 24px;border-radius:7px;border:1.5px solid var(--borda);background:var(--branco);display:grid;place-items:center;cursor:pointer;color:#fff;padding:0}
+
+.caixa-check.on{background:var(--verde);border-color:var(--verde)}
+
+.caixa-check:disabled{opacity:.7;cursor:default}
+
+.linha-bolinha{width:9px;height:9px;border-radius:99px;flex:0 0 9px}
+
+.linha-bolinha.saida{background:var(--vermelho)}
+
+.linha-bolinha.entrada{background:var(--verde)}
+
+.linha-bolinha.pago{background:var(--verde-borda)}
+
+.btn-link-mini{border:0;background:none;padding:0;font:inherit;font-weight:800;color:var(--verde-escuro);text-decoration:underline;cursor:pointer;font-size:10px}
+
+.mini-form{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--borda)}
+
+.mini-form .input{flex:1;min-width:110px;padding:7px 9px;font-size:12px}
+
+.mini-form .input-valor{max-width:96px;flex:0 0 96px}
+
+.mini-form .input-tipo{max-width:110px;flex:0 0 110px}
+
+.fatura-topo{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:12px}
+
+.fatura-totais{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+
+.fatura-totais > div{background:#F7FAF5;border:1px solid var(--borda);border-radius:11px;padding:7px 9px}
+
+.fatura-totais span{display:block;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-3)}
+
+.fatura-totais b{display:block;font-size:12.5px;margin-top:2px}
+
+.fatura-totais .total{background:var(--verde-claro);border-color:var(--verde-borda)}
+
+.fatura-totais .total b{color:var(--verde-escuro);font-size:14px}
+
+.base-linha{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:11px;font-weight:700;color:var(--tinta-2)}
+
+.meses-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+
+.mes-chip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--borda);background:#F7FAF5;border-radius:10px;padding:6px 9px;cursor:pointer;font:inherit;color:var(--tinta-2);font-size:9.5px;font-weight:800;white-space:nowrap;flex:0 0 auto}
+
+.mes-chip b{font-size:11px;color:var(--tinta)}
+
+.mes-chip.ativo{background:var(--verde-claro);border-color:var(--verde-borda);color:var(--verde-escuro)}
+
+.mes-chip.ativo b{color:var(--verde-escuro)}
+
+.mes-chip.paga{border-color:var(--verde-borda)}
+
+.parcelas-lista{display:flex;flex-direction:column}
+
+.parcela-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #EFF2ED;min-width:0}
+
+.parcela-item:last-child{border-bottom:0}
+
+.parcela-item.paga{opacity:.55}
+
+.parcela-item.paga .linha-info b{text-decoration:line-through}
+
+.parcela-emoji{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#F4F7F2;display:grid;place-items:center;font-size:14px}
+
+.input-parcela{width:88px;padding:5px 7px;font-size:12px}
+
+.cal-semana{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+
+.cal-semana span{text-align:center;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-3)}
+
+.cal-grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+
+.cal-vazio{min-height:46px}
+
+.cal-dia{min-height:46px;border:1px solid var(--borda);background:var(--branco);border-radius:9px;padding:4px;display:flex;flex-direction:column;gap:2px;cursor:pointer;font:inherit;color:var(--tinta);text-align:left}
+
+.cal-dia:hover{border-color:var(--verde-borda)}
+
+.cal-dia.hoje{border-color:var(--verde);border-width:1.5px}
+
+.cal-dia.sel{background:var(--verde-claro);border-color:var(--verde)}
+
+.cal-dia.alerta{border-color:#F3C3C3;background:#FFF9F9}
+
+.cal-num{font-size:11px;font-weight:800;line-height:1}
+
+.cal-pontos{display:flex;gap:3px;flex-wrap:wrap}
+
+.cal-ponto{width:6px;height:6px;border-radius:50%;display:inline-block}
+
+.cal-ponto.saida{background:var(--vermelho)}
+
+.cal-ponto.entrada{background:var(--verde)}
+
+.cal-ponto.talvez{background:transparent;border:1px solid var(--verde)}
+
+.cal-totais{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+
+@media (max-width:760px){
+
+  .cenarios{grid-template-columns:1fr 1fr}
+
+  .cenarios .cenario.dif{grid-column:1 / -1}
+
+  .fatura-totais{grid-template-columns:1fr 1fr}
+
+  .fatura-totais .total{grid-column:1 / -1}
+
+  .cal-dia{min-height:42px;padding:3px}
+
+  .cal-num{font-size:10px}
+
+}
+
+.explica{display:flex;flex-direction:column;gap:5px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--borda)}
+
+.explica p{margin:0;font-size:11.8px;line-height:1.5;color:var(--tinta-2);font-weight:600}
+
+.explica b{color:var(--tinta)}
+
+.marca-acoes{margin-left:auto;display:flex;gap:2px}
+
+.so-mobile{display:none}
+
+@media (max-width:980px){
+
+  .so-mobile{display:flex}
+
+}
+
 `;
 
 
@@ -1568,6 +1746,22 @@ function dividirParcelas(valor, n) {
 
 }
 
+function valoresParcelas(t) {
+
+  const base = dividirParcelas(t.valor, t.parcelas);
+
+  const ajustes = t.parcelasAjustes || {};
+
+  return base.map((v, i) => typeof ajustes[i] === "number" ? round2(ajustes[i]) : v);
+
+}
+
+function parcelaPaga(t, i) {
+
+  return !!(t.parcelasPagas && t.parcelasPagas.indexOf(i) >= 0);
+
+}
+
 function emojiCategoria(tipo, nome) {
 
   const achou = (CATEGORIAS[tipo] || []).find(c => c.nome === nome);
@@ -1616,201 +1810,33 @@ function ajustarCor(hex, f) {
 
 
 
-/* ---------- dados iniciais (plano de dezembro) ---------- */
+/* ---------- dados iniciais: começa VAZIA (nada embutido) ---------- */
 
 function dadosIniciais() {
 
   return {
 
-    cards: [{
+    cards: [],
 
-      id: "card-nubank",
-
-      nome: "Nubank",
-
-      bandeira: "Mastercard",
-
-      limite: 2200,
-
-      cor: "#8B3FC1"
-
-    }, {
-
-      id: "card-inter",
-
-      nome: "Inter",
-
-      bandeira: "Mastercard",
-
-      limite: 1600,
-
-      cor: "#F97316"
-
-    }, {
-
-      id: "card-infinite",
-
-      nome: "Infinite Pay",
-
-      bandeira: "Visa",
-
-      limite: 1200,
-
-      cor: "#2563EB"
-
-    }],
-
-    transactions: [{
-
-      id: "t01",
-
-      tipo: "receita",
-
-      forma: "avista",
-
-      descricao: "Saldo em conta",
-
-      valor: 180.26,
-
-      categoria: "Saldo inicial",
-
-      data: "2026-12-01"
-
-    }, {
-
-      id: "t02",
-
-      tipo: "receita",
-
-      forma: "avista",
-
-      descricao: "Entrada certa",
-
-      valor: 440,
-
-      categoria: "Salário",
-
-      data: "2026-12-25"
-
-    }, {
-
-      id: "t03",
-
-      tipo: "receita",
-
-      forma: "avista",
-
-      descricao: "Entrada extra",
-
-      valor: 110,
-
-      categoria: "Freelance",
-
-      data: "2026-12-23"
-
-    }, {
-
-      id: "t04",
-
-      tipo: "receita",
-
-      forma: "avista",
-
-      descricao: "Entrada extra",
-
-      valor: 110,
-
-      categoria: "Freelance",
-
-      data: "2026-12-24"
-
-    }, {
-
-      id: "t05",
-
-      tipo: "gasto",
-
-      forma: "avista",
-
-      descricao: "Nubank",
-
-      valor: 165,
-
-      categoria: "Contas",
-
-      data: "2026-12-08"
-
-    }, {
-
-      id: "t06",
-
-      tipo: "gasto",
-
-      forma: "avista",
-
-      descricao: "Inter",
-
-      valor: 118,
-
-      categoria: "Contas",
-
-      data: "2026-12-25"
-
-    }, {
-
-      id: "t07",
-
-      tipo: "gasto",
-
-      forma: "avista",
-
-      descricao: "Infinite Pay",
-
-      valor: 171,
-
-      categoria: "Contas",
-
-      data: "2026-12-10"
-
-    }, {
-
-      id: "t08",
-
-      tipo: "gasto",
-
-      forma: "avista",
-
-      descricao: "Banco Mais",
-
-      valor: 150,
-
-      categoria: "Contas",
-
-      data: "2026-12-15"
-
-    }, {
-
-      id: "t09",
-
-      tipo: "gasto",
-
-      forma: "avista",
-
-      descricao: "Kaio",
-
-      valor: 65,
-
-      categoria: "Outros",
-
-      data: "2026-12-18"
-
-    }],
+    transactions: [],
 
     meta: {
 
-      objetivo: 1000,
+      objetivo: 0,
 
-      guardado: 180.26
+      guardado: 0
+
+    },
+
+    fechamento: {
+
+      saldoAtual: 0,
+
+      reserva: 0,
+
+      entradas: [],
+
+      contas: []
 
     }
 
@@ -2060,19 +2086,25 @@ function parcelasDoMes(dados, mes) {
 
   dados.transactions.forEach(t => {
 
-    if (t.forma !== "cartao") return;
+    if (t.forma !== "cartao" || t.naBase) return;
 
-    const idx = diffMeses(t.data.slice(0, 7), mes);
+    const card = dados.cards.find(c => c.id === t.cartaoId);
+
+    const idx = diffMeses(mesFaturaDaCompra(t, card), mes);
 
     if (idx < 0 || idx >= t.parcelas) return;
 
-    const vals = dividirParcelas(t.valor, t.parcelas);
+    const vals = valoresParcelas(t);
 
     out.push(Object.assign({}, t, {
 
       numero: idx + 1,
 
-      valorParcela: vals[idx]
+      valorParcela: vals[idx],
+
+      paga: parcelaPaga(t, idx),
+
+      indice: idx
 
     }));
 
@@ -2220,31 +2252,19 @@ function compromissosProximos(dados, mes, n) {
 
 function usoCartao(dados, cartaoId) {
 
-  const atual = mesKeyDe(new Date());
-
   let usado = 0,
 
     emAberto = 0;
 
-  dados.transactions.forEach(t => {
+  mesesDoCartao(dados, cartaoId).forEach(m => {
 
-    if (t.forma !== "cartao" || t.cartaoId !== cartaoId) return;
+    const f = faturaDoMes(dados, cartaoId, m);
 
-    const vals = dividirParcelas(t.valor, t.parcelas);
+    if (f.paga) return;
 
-    const inicio = t.data.slice(0, 7);
+    usado += f.pendente;
 
-    for (let i = 0; i < t.parcelas; i++) {
-
-      if (diffMeses(addMeses(inicio, i), atual) >= 0) {
-
-        usado += vals[i];
-
-        emAberto++;
-
-      }
-
-    }
+    emAberto += f.itens.filter(i => !i.paga).length;
 
   });
 
@@ -3408,7 +3428,7 @@ function ItemTransacao({
 
 /* =========================================================
 
-   PLANEJAMENTO DO MÊS - fechamento, entradas, contas e migração
+   PLANEJAMENTO DO MÊS - modelo, migração, cenários e status
 
    (mantém os dados antigos: nada é apagado na atualização)
 
@@ -3416,9 +3436,41 @@ function ItemTransacao({
 
 
 
+const VERSAO_DADOS = 2;
+
 function normalizarFechamento(d) {
 
   const f = d && d.fechamento || {};
+
+  const contas = (Array.isArray(f.contas) ? f.contas : []).map(c => Object.assign({
+
+    tipo: "avulsa",
+
+    excecoes: {},
+
+    paga: false,
+
+    dataPagamento: null
+
+  }, c, {
+
+    mes: c.mes || String(c.vencimento || hojeISO()).slice(0, 7)
+
+  }));
+
+  const entradas = (Array.isArray(f.entradas) ? f.entradas : []).map(e => Object.assign({
+
+    tipo: e.certa === false ? "talvez" : "avulso",
+
+    excecoes: {},
+
+    marcada: false
+
+  }, e, {
+
+    mes: e.mes || String(e.data || hojeISO()).slice(0, 7)
+
+  }));
 
   return {
 
@@ -3426,9 +3478,9 @@ function normalizarFechamento(d) {
 
     reserva: Number(f.reserva) || 0,
 
-    entradas: Array.isArray(f.entradas) ? f.entradas : [],
+    entradas,
 
-    contas: Array.isArray(f.contas) ? f.contas : []
+    contas
 
   };
 
@@ -3464,9 +3516,7 @@ function migrarDados(d) {
 
       return Object.assign({}, c, {
 
-        pagamentos,
-
-        vencimento: c.vencimento || 10
+        pagamentos
 
       });
 
@@ -3496,111 +3546,521 @@ function migrarDados(d) {
 
   }
 
+  if (!novo.versaoDados) {
+
+    /* uma única vez: a base da fatura assume os valores mensais que já existiam
+
+       e os lançamentos antigos são marcados como já representados nessa base */
+
+    novo.cards = (novo.cards || []).map(c => Object.assign({}, c, {
+
+      baseFaturas: c.baseFaturas || c.pagamentos || {}
+
+    }));
+
+    novo.transactions = (novo.transactions || []).map(t => t.forma === "cartao" ? Object.assign({}, t, {
+
+      naBase: t.naBase !== undefined ? t.naBase : true,
+
+      mesFaturaInicial: t.mesFaturaInicial || String(t.data || "").slice(0, 7)
+
+    }) : t);
+
+    novo.versaoDados = VERSAO_DADOS;
+
+  }
+
   novo.fechamento = normalizarFechamento(novo);
 
   novo.cards = (novo.cards || []).map(c => Object.assign({}, c, {
 
+    vencimento: Number(c.vencimento) || 10,
+
+    fechamento: Number(c.fechamento) || 31,
+
     pagamentos: c.pagamentos || {},
 
-    vencimento: c.vencimento || 10
+    baseFaturas: c.baseFaturas || {},
+
+    faturasPagas: c.faturasPagas || {}
 
   }));
+
+  novo.transactions = (novo.transactions || []).map(t => t.forma === "cartao" ? Object.assign({}, t, {
+
+    mesFaturaInicial: t.mesFaturaInicial || String(t.data || "").slice(0, 7)
+
+  }) : t);
 
   return novo;
 
 }
 
-function resumoFechamento(dados) {
+
+
+/* ---------- itens fixos / avulsos / talvez por mês ---------- */
+
+function excecaoDe(item, mes) {
+
+  return (item.excecoes || {})[mes] || {};
+
+}
+
+function valeNoMes(item, mes) {
+
+  if (item.ativa === false) return false;
+
+  if (item.inicio && mes < item.inicio) return false;
+
+  if (item.fim && mes > item.fim) return false;
+
+  const t = item.tipo;
+
+  if (t === "avulsa" || t === "avulso" || t === "parcela") {
+
+    return (item.mes || String(item.vencimento || item.data || "").slice(0, 7)) === mes;
+
+  }
+
+  return true;
+
+}
+
+function valorNoMes(item, mes) {
+
+  const ex = excecaoDe(item, mes);
+
+  return typeof ex.valor === "number" ? round2(ex.valor) : round2(item.valor);
+
+}
+
+function pagoNoMes(item, mes) {
+
+  const ex = excecaoDe(item, mes);
+
+  if (typeof ex.paga === "boolean") return ex.paga;
+
+  return item.tipo === "avulsa" || item.tipo === "parcela" ? !!item.paga : false;
+
+}
+
+function dataPagamentoNoMes(item, mes) {
+
+  const ex = excecaoDe(item, mes);
+
+  if (ex.dataPagamento) return ex.dataPagamento;
+
+  return item.tipo === "avulsa" || item.tipo === "parcela" ? item.dataPagamento || null : null;
+
+}
+
+function dataDoItemNoMes(item, mes, base) {
+
+  const b = base || item.vencimento || item.data || hojeISO();
+
+  if (item.tipo === "avulsa" || item.tipo === "avulso" || item.tipo === "parcela") return b;
+
+  const dia = Math.min(28, Number(String(b).slice(8, 10)) || 1);
+
+  return mes + "-" + String(dia).padStart(2, "0");
+
+}
+
+function contasDoMes(dados, mes) {
 
   const f = normalizarFechamento(dados);
 
-  const entradasContadas = round2(f.entradas.filter(e => e.certa || e.marcada).reduce((s, e) => s + (Number(e.valor) || 0), 0));
+  return f.contas.filter(c => valeNoMes(c, mes)).map(c => Object.assign({}, c, {
 
-  const contasRestantes = round2(f.contas.filter(c => !c.paga).reduce((s, c) => s + (Number(c.valor) || 0), 0));
+    valorMes: valorNoMes(c, mes),
 
-  const previsto = round2(f.saldoAtual + entradasContadas - contasRestantes);
+    pagaMes: pagoNoMes(c, mes),
+
+    dataPagamentoMes: dataPagamentoNoMes(c, mes),
+
+    vencimentoMes: dataDoItemNoMes(c, mes, c.vencimento)
+
+  })).sort((a, b) => String(a.vencimentoMes).localeCompare(String(b.vencimentoMes)));
+
+}
+
+function entradasDoMes(dados, mes) {
+
+  const f = normalizarFechamento(dados);
+
+  return f.entradas.filter(e => valeNoMes(e, mes)).map(e => {
+
+    const ex = excecaoDe(e, mes);
+
+    const confirmada = e.tipo === "talvez" ? typeof ex.confirmado === "boolean" ? ex.confirmado : !!e.marcada : true;
+
+    return Object.assign({}, e, {
+
+      valorMes: valorNoMes(e, mes),
+
+      confirmada,
+
+      recebida: !!ex.recebida,
+
+      dataMes: dataDoItemNoMes(e, mes, e.data)
+
+    });
+
+  }).sort((a, b) => String(a.dataMes).localeCompare(String(b.dataMes)));
+
+}
+
+
+
+/* ---------- cenários do mês: só o certo x com tudo ---------- */
+
+function resumoFechamento(dados, mes) {
+
+  const f = normalizarFechamento(dados);
+
+  const contas = contasDoMes(dados, mes).filter(c => !c.pagaMes);
+
+  const entradas = entradasDoMes(dados, mes);
+
+  const contasRestantes = round2(contas.reduce((s, c) => s + c.valorMes, 0));
+
+  const recebCerto = round2(entradas.filter(e => e.confirmada && !e.recebida).reduce((s, e) => s + e.valorMes, 0));
+
+  const recebTalvez = round2(entradas.filter(e => e.tipo === "talvez" && !e.confirmada && !e.recebida).reduce((s, e) => s + e.valorMes, 0));
+
+  const certo = round2(f.saldoAtual + recebCerto - contasRestantes);
+
+  const tudo = round2(certo + recebTalvez);
 
   return {
 
-    entradasContadas,
+    mes,
+
+    saldoAtual: f.saldoAtual,
 
     contasRestantes,
 
-    previsto,
+    recebCerto,
 
-    sobra: previsto >= 0,
+    recebTalvez,
 
-    falta: previsto < 0 ? Math.abs(previsto) : 0
+    certo,
+
+    tudo,
+
+    diferenca: round2(tudo - certo),
+
+    sobraCerto: certo >= 0,
+
+    sobraTudo: tudo >= 0,
+
+    faltaCerto: certo < 0 ? Math.abs(certo) : 0
 
   };
 
 }
 
-function pagamentoCartaoNoMes(card, mes) {
 
-  return round2((card && card.pagamentos || {})[mes] || 0);
 
-}
+/* ---------- status e cobertura das contas ---------- */
 
-function totalCartoesNoMes(dados, mes) {
+function diasAte(iso) {
 
-  return round2((dados.cards || []).reduce((s, c) => s + pagamentoCartaoNoMes(c, mes), 0));
+  const h = new Date(hojeISO() + "T00:00:00");
 
-}
+  const d = new Date(String(iso) + "T00:00:00");
 
-function mesesDoCartao(card) {
-
-  const p = card && card.pagamentos || {};
-
-  return Object.keys(p).filter(m => p[m] > 0).sort();
+  return Math.round((d - h) / 86400000);
 
 }
 
-function itensDoMes(dados, mes) {
+function statusConta(conta) {
+
+  const venc = conta.vencimentoMes || conta.vencimento;
+
+  if (conta.pagaMes) {
+
+    const dp = conta.dataPagamentoMes || venc;
+
+    return dp > venc ? {
+
+      id: "atraso",
+
+      nome: "PAGA COM ATRASO"
+
+    } : {
+
+      id: "paga",
+
+      nome: "PAGA EM DIA"
+
+    };
+
+  }
+
+  const dias = diasAte(venc);
+
+  if (dias === 0) return {
+
+    id: "hoje",
+
+    nome: "VENCE HOJE",
+
+    dias
+
+  };
+
+  if (dias < 0) return {
+
+    id: "atrasada",
+
+    nome: "ATRASADA",
+
+    dias: -dias
+
+  };
+
+  if (dias <= 3) return {
+
+    id: "breve",
+
+    nome: "VENCE EM BREVE",
+
+    dias
+
+  };
+
+  return {
+
+    id: "emdia",
+
+    nome: "EM DIA",
+
+    dias
+
+  };
+
+}
+
+function coberturaConta(dados, conta) {
 
   const f = normalizarFechamento(dados);
 
-  const itens = [];
+  const venc = conta.vencimentoMes || conta.vencimento;
 
-  f.contas.forEach(c => {
+  let certo = f.saldoAtual;
 
-    if (String(c.vencimento || "").slice(0, 7) !== mes) return;
+  let talvez = 0;
 
-    itens.push({
+  f.entradas.forEach(e => {
 
-      tipo: "saida",
+    if (String(e.data || "") > venc) return;
 
-      id: c.id,
+    const m = String(e.data || "").slice(0, 7);
 
-      nome: c.nome,
+    const v = valorNoMes(e, m);
 
-      valor: Number(c.valor) || 0,
+    const ex = excecaoDe(e, m);
 
-      data: c.vencimento,
+    if (e.tipo === "talvez") {
 
-      paga: !!c.paga
+      if (ex.confirmado || e.marcada) certo += v;else talvez += v;
+
+    } else {
+
+      certo += v;
+
+    }
+
+  });
+
+  const valor = conta.valorMes !== undefined ? conta.valorMes : Number(conta.valor) || 0;
+
+  return {
+
+    valor,
+
+    certo: round2(certo - valor),
+
+    tudo: round2(certo + talvez - valor)
+
+  };
+
+}
+
+function destaquesDoMes(dados, mes) {
+
+  const contas = contasDoMes(dados, mes).filter(c => !c.pagaMes);
+
+  return {
+
+    atrasadas: contas.filter(c => statusConta(c).id === "atrasada"),
+
+    breves: contas.filter(c => ["breve", "hoje"].indexOf(statusConta(c).id) >= 0)
+
+  };
+
+}
+
+
+
+/* ---------- cartões: fatura = base + lançamentos ---------- */
+
+function mesFaturaDaCompra(t, card) {
+
+  if (t.mesFaturaInicial) return t.mesFaturaInicial;
+
+  const m = String(t.data || "").slice(0, 7);
+
+  const dia = Number(String(t.data || "").slice(8, 10));
+
+  const fech = Number(card && card.fechamento) || 31;
+
+  return dia > fech ? addMeses(m, 1) : m;
+
+}
+
+function parcelasNaFatura(dados, cartaoId, mes) {
+
+  const card = dados.cards.find(c => c.id === cartaoId);
+
+  const out = [];
+
+  dados.transactions.forEach(t => {
+
+    if (t.forma !== "cartao" || t.cartaoId !== cartaoId || t.naBase) return;
+
+    const idx = diffMeses(mesFaturaDaCompra(t, card), mes);
+
+    if (idx < 0 || idx >= t.parcelas) return;
+
+    const vals = valoresParcelas(t);
+
+    out.push({
+
+      transacao: t,
+
+      numero: idx + 1,
+
+      indice: idx,
+
+      valor: vals[idx],
+
+      paga: parcelaPaga(t, idx)
 
     });
 
   });
 
-  f.entradas.forEach(e => {
+  return out.sort((a, b) => String(a.transacao.data).localeCompare(String(b.transacao.data)) || a.numero - b.numero);
 
-    if (String(e.data || "").slice(0, 7) !== mes) return;
+}
+
+function faturaDoMes(dados, cartaoId, mes) {
+
+  const card = dados.cards.find(c => c.id === cartaoId) || {};
+
+  const base = round2((card.baseFaturas || {})[mes] || 0);
+
+  const itens = parcelasNaFatura(dados, cartaoId, mes);
+
+  const lancamentos = round2(itens.reduce((s, i) => s + i.valor, 0));
+
+  const pagos = round2(itens.filter(i => i.paga).reduce((s, i) => s + i.valor, 0));
+
+  const total = round2(base + lancamentos);
+
+  return {
+
+    base,
+
+    itens,
+
+    lancamentos,
+
+    total,
+
+    pagos,
+
+    pendente: round2(total - pagos),
+
+    paga: !!(card.faturasPagas || {})[mes]
+
+  };
+
+}
+
+function mesesDoCartao(dados, cartaoId) {
+
+  const card = dados.cards.find(c => c.id === cartaoId) || {};
+
+  const set = new Set(Object.keys(card.baseFaturas || {}));
+
+  dados.transactions.forEach(t => {
+
+    if (t.forma !== "cartao" || t.cartaoId !== cartaoId || t.naBase) return;
+
+    const inicio = mesFaturaDaCompra(t, card);
+
+    for (let i = 0; i < t.parcelas; i++) set.add(addMeses(inicio, i));
+
+  });
+
+  Object.keys(card.faturasPagas || {}).forEach(m => set.add(m));
+
+  return Array.from(set).sort();
+
+}
+
+
+
+/* ---------- itens do calendário ---------- */
+
+function itensDoMes(dados, mes) {
+
+  const itens = [];
+
+  contasDoMes(dados, mes).forEach(c => {
+
+    itens.push({
+
+      tipo: "saida",
+
+      id: "c-" + c.id,
+
+      nome: c.nome,
+
+      valor: c.valorMes,
+
+      data: c.vencimentoMes,
+
+      paga: c.pagaMes,
+
+      status: statusConta(c),
+
+      origem: c.origem
+
+    });
+
+  });
+
+  entradasDoMes(dados, mes).forEach(e => {
 
     itens.push({
 
       tipo: "entrada",
 
-      id: e.id,
+      id: "e-" + e.id,
 
       nome: e.nome,
 
-      valor: Number(e.valor) || 0,
+      valor: e.valorMes,
 
-      data: e.data,
+      data: e.dataMes,
 
-      conta: !!(e.certa || e.marcada)
+      talvez: e.tipo === "talvez" && !e.confirmada,
+
+      confirmada: e.confirmada
 
     });
 
@@ -3614,7 +4074,7 @@ function itensDoMes(dados, mes) {
 
 /* =========================================================
 
-   ABA: CALENDÁRIO - tudo o que vence e o que entra no mês
+   ABA: CALENDÁRIO - vencimentos, dívidas e entradas do mês
 
    ========================================================= */
 
@@ -3660,9 +4120,11 @@ function TelaCalendario({
 
   const [diaSel, setDiaSel] = useState(ehMesAtual ? hoje.getDate() : null);
 
-  const entradasMes = round2(itens.filter(i => i.tipo === "entrada").reduce((s, i) => s + i.valor, 0));
+  const saidas = round2(itens.filter(i => i.tipo === "saida" && !i.paga).reduce((s, i) => s + i.valor, 0));
 
-  const saidasMes = round2(itens.filter(i => i.tipo === "saida").reduce((s, i) => s + i.valor, 0));
+  const entradas = round2(itens.filter(i => i.tipo === "entrada" && !i.talvez).reduce((s, i) => s + i.valor, 0));
+
+  const pagos = round2(itens.filter(i => i.tipo === "saida" && i.paga).reduce((s, i) => s + i.valor, 0));
 
   const sel = diaSel ? porDia[diaSel] || [] : [];
 
@@ -3756,9 +4218,13 @@ function TelaCalendario({
 
     const doDia = porDia[dia] || [];
 
-    const temSaida = doDia.some(x => x.tipo === "saida");
+    const temSaida = doDia.some(x => x.tipo === "saida" && !x.paga);
 
-    const temEntrada = doDia.some(x => x.tipo === "entrada");
+    const temEntrada = doDia.some(x => x.tipo === "entrada" && !x.talvez);
+
+    const temTalvez = doDia.some(x => x.talvez);
+
+    const alerta = doDia.some(x => x.status && !x.paga && ["atrasada", "breve", "hoje"].indexOf(x.status.id) >= 0);
 
     const ehHoje = ehMesAtual && dia === hoje.getDate();
 
@@ -3766,7 +4232,7 @@ function TelaCalendario({
 
       key: dia,
 
-      className: "cal-dia" + (ehHoje ? " hoje" : "") + (diaSel === dia ? " sel" : ""),
+      className: "cal-dia" + (ehHoje ? " hoje" : "") + (diaSel === dia ? " sel" : "") + (alerta ? " alerta" : ""),
 
       onClick: () => setDiaSel(diaSel === dia ? null : dia),
 
@@ -3776,7 +4242,7 @@ function TelaCalendario({
 
       className: "cal-num"
 
-    }, dia), doDia.length > 0 && /*#__PURE__*/React.createElement("span", {
+    }, dia, alerta ? " ⚠" : ""), doDia.length > 0 && /*#__PURE__*/React.createElement("span", {
 
       className: "cal-pontos"
 
@@ -3788,6 +4254,10 @@ function TelaCalendario({
 
       className: "cal-ponto entrada"
 
+    }), temTalvez && /*#__PURE__*/React.createElement("i", {
+
+      className: "cal-ponto talvez"
+
     })));
 
   })), /*#__PURE__*/React.createElement("div", {
@@ -3796,17 +4266,17 @@ function TelaCalendario({
 
   }, /*#__PURE__*/React.createElement("span", {
 
-    className: "etiqueta et-verde"
-
-  }, "Entradas: ", brl(entradasMes)), /*#__PURE__*/React.createElement("span", {
-
     className: "etiqueta et-vermelha"
 
-  }, "Sa\xEDdas: ", brl(saidasMes)), /*#__PURE__*/React.createElement("span", {
+  }, "A pagar: ", brl(saidas)), /*#__PURE__*/React.createElement("span", {
+
+    className: "etiqueta et-verde"
+
+  }, "A receber: ", brl(entradas)), /*#__PURE__*/React.createElement("span", {
 
     className: "etiqueta et-cinza"
 
-  }, "Saldo dos itens: ", brl(round2(entradasMes - saidasMes))))), /*#__PURE__*/React.createElement("div", {
+  }, "Pago: ", brl(pagos)))), /*#__PURE__*/React.createElement("div", {
 
     className: "cartao"
 
@@ -3850,19 +4320,27 @@ function TelaCalendario({
 
   }, sel.map(i => /*#__PURE__*/React.createElement("div", {
 
-    className: "linha-item",
+    className: "linha-item" + (i.talvez ? " talvez" : ""),
 
     key: i.tipo + i.id
 
   }, /*#__PURE__*/React.createElement("span", {
 
-    className: "linha-bolinha " + i.tipo
+    className: "linha-bolinha " + (i.tipo === "saida" ? i.paga ? "pago" : "saida" : "entrada")
 
   }), /*#__PURE__*/React.createElement("div", {
 
     className: "linha-info"
 
-  }, /*#__PURE__*/React.createElement("b", null, i.nome), /*#__PURE__*/React.createElement("span", null, i.tipo === "saida" ? i.paga ? "Pago" : "A pagar" : i.conta ? "A receber (contando)" : "A receber (incerta)", " \xB7 ", dataCompleta(i.data))), /*#__PURE__*/React.createElement("b", {
+  }, /*#__PURE__*/React.createElement("b", null, i.nome), /*#__PURE__*/React.createElement("span", null, i.tipo === "saida" ? /*#__PURE__*/React.createElement(Etiqueta, {
+
+    cor: i.paga ? "verde" : i.status.id === "atrasada" ? "vermelha" : i.status.id === "breve" || i.status.id === "hoje" ? "amarela" : "cinza"
+
+  }, i.paga ? "PAGA" : i.status.nome, !i.paga && i.status.id === "atrasada" ? " (" + i.status.dias + "d)" : "") : /*#__PURE__*/React.createElement(Etiqueta, {
+
+    cor: i.talvez ? "amarela" : "verde"
+
+  }, i.talvez ? "TALVEZ" : "A RECEBER"), i.origem === "cartao" ? " fatura do cartão" : "")), /*#__PURE__*/React.createElement("b", {
 
     className: i.tipo === "saida" ? "texto-vermelho" : "texto-verde"
 
@@ -3874,11 +4352,25 @@ function TelaCalendario({
 
 /* =========================================================
 
-   ABA: VISÃO GERAL - fechamento do mês (vai sobrar ou faltar?)
+   ABA: VISÃO GERAL - cenários do mês, contas e recebimentos
 
    ========================================================= */
 
 
+
+function statusCor(st) {
+
+  if (st.id === "paga") return "verde";
+
+  if (st.id === "atraso") return "amarela";
+
+  if (st.id === "atrasada") return "vermelha";
+
+  if (st.id === "hoje" || st.id === "breve") return "amarela";
+
+  return "cinza";
+
+}
 
 function TelaGeral({
 
@@ -3892,21 +4384,31 @@ function TelaGeral({
 
   removerEntrada,
 
-  alternarEntrada,
-
   adicionarConta,
 
   removerConta,
 
   marcarContaPaga,
 
-  novoMes
+  novoMes,
+
+  alterarExcecao,
+
+  editarItemFixo,
+
+  marcarEntradaRecebida
 
 }) {
 
   const f = normalizarFechamento(dados);
 
-  const r = resumoFechamento(dados);
+  const res = resumoFechamento(dados, mes);
+
+  const contas = contasDoMes(dados, mes);
+
+  const entradas = entradasDoMes(dados, mes);
+
+  const destaques = destaquesDoMes(dados, mes);
 
   const [saldo, setSaldo] = useState(String(f.saldoAtual).replace(".", ","));
 
@@ -3920,7 +4422,7 @@ function TelaGeral({
 
     data: hojeISO(),
 
-    certa: true
+    tipo: "avulso"
 
   });
 
@@ -3930,9 +4432,13 @@ function TelaGeral({
 
     valor: "",
 
-    vencimento: hojeISO()
+    vencimento: hojeISO(),
+
+    tipo: "avulsa"
 
   });
+
+  const [editando, setEditando] = useState(null);
 
   useEffect(() => {
 
@@ -3984,9 +4490,15 @@ function TelaGeral({
 
       data: ne.data || hojeISO(),
 
-      certa: ne.certa,
+      tipo: ne.tipo,
 
-      marcada: false
+      certa: ne.tipo !== "talvez",
+
+      marcada: false,
+
+      inicio: ne.tipo === "avulso" ? null : mes,
+
+      mes: ne.tipo === "avulso" ? (ne.data || hojeISO()).slice(0, 7) : null
 
     });
 
@@ -4012,7 +4524,13 @@ function TelaGeral({
 
       valor: v,
 
-      vencimento: nc.vencimento || hojeISO()
+      vencimento: nc.vencimento || hojeISO(),
+
+      tipo: nc.tipo,
+
+      inicio: nc.tipo === "fixa" ? mes : null,
+
+      mes: nc.tipo === "avulsa" ? (nc.vencimento || hojeISO()).slice(0, 7) : null
 
     });
 
@@ -4026,15 +4544,51 @@ function TelaGeral({
 
   }
 
-  const frase = r.sobra ? "No fim do mês vai sobrar " + brl(r.previsto) + ". 🐾" : f.reserva >= r.falta ? "Vai faltar " + brl(r.falta) + " - mas a reserva de emergência cobre. 🛟" : "Vai faltar " + brl(r.falta) + " - e a reserva não cobre tudo: faltariam " + brl(round2(r.falta - f.reserva)) + ".";
+  function salvarValor(grupo, item) {
+
+    const v = parseValor(editando && editando.valor);
+
+    if (Number.isFinite(v)) alterarExcecao(grupo, item.id, mes, {
+
+      valor: v
+
+    });
+
+    setEditando(null);
+
+  }
+
+  const frase = res.certo >= 0 ? "Só com o que é certo, vai sobrar " + brl(res.certo) + ". 🐾" : "Só com o que é certo, vai faltar " + brl(res.faltaCerto) + (f.reserva >= res.faltaCerto ? " - mas a reserva cobre. 🛟" : " - a reserva não cobre tudo.");
+
+  const certas = entradas.filter(e => e.tipo !== "talvez" && !e.recebida);
+
+  const talvezes = entradas.filter(e => e.tipo === "talvez" && !e.confirmada && !e.recebida);
+
+  const listaTxt = lista => lista.length ? lista.map(e => e.nome + " (" + brl(e.valorMes) + ", dia " + String(e.dataMes).slice(8, 10) + ")").join(", ") : "nada previsto";
 
   return /*#__PURE__*/React.createElement("div", {
 
     className: "coluna"
 
-  }, /*#__PURE__*/React.createElement("div", {
+  }, (destaques.atrasadas.length > 0 || destaques.breves.length > 0) && /*#__PURE__*/React.createElement("div", {
 
-    className: "cartao fechamento " + (r.sobra ? "fech-ok" : "fech-ruim")
+    className: "cartao destaques"
+
+  }, destaques.atrasadas.map(c => /*#__PURE__*/React.createElement("span", {
+
+    className: "etiqueta et-vermelha",
+
+    key: c.id
+
+  }, "\u26A0 ", c.nome, " \xB7 atrasada ", statusConta(c).dias, "d")), destaques.breves.map(c => /*#__PURE__*/React.createElement("span", {
+
+    className: "etiqueta et-amarela",
+
+    key: c.id
+
+  }, "\u23F0 ", c.nome, " \xB7 ", statusConta(c).nome.toLowerCase()))), /*#__PURE__*/React.createElement("div", {
+
+    className: "cartao fechamento " + (res.certo >= 0 ? "fech-ok" : "fech-ruim")
 
   }, /*#__PURE__*/React.createElement("div", {
 
@@ -4044,15 +4598,27 @@ function TelaGeral({
 
     className: "mini-rotulo"
 
-  }, "Fechamento do m\xEAs"), /*#__PURE__*/React.createElement(Etiqueta, {
+  }, "Resumo de ", rotuloMes(mes)), /*#__PURE__*/React.createElement(Etiqueta, {
 
-    cor: r.sobra ? "verde" : "vermelha"
+    cor: res.certo >= 0 ? "verde" : "vermelha"
 
-  }, r.sobra ? "vai sobrar" : "vai faltar")), /*#__PURE__*/React.createElement("div", {
+  }, res.certo >= 0 ? "vai sobrar" : "vai faltar")), /*#__PURE__*/React.createElement("div", {
 
-    className: "fech-numero"
+    className: "cenarios"
 
-  }, brl(r.previsto)), /*#__PURE__*/React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "cenario " + (res.certo >= 0 ? "ok" : "ruim")
+
+  }, /*#__PURE__*/React.createElement("span", null, "S\xD3 O CERTO"), /*#__PURE__*/React.createElement("b", null, brl(res.certo))), /*#__PURE__*/React.createElement("div", {
+
+    className: "cenario " + (res.tudo >= 0 ? "ok" : "ruim")
+
+  }, /*#__PURE__*/React.createElement("span", null, "COM TUDO"), /*#__PURE__*/React.createElement("b", null, brl(res.tudo))), /*#__PURE__*/React.createElement("div", {
+
+    className: "cenario dif"
+
+  }, /*#__PURE__*/React.createElement("span", null, "DIFEREN\xC7A"), /*#__PURE__*/React.createElement("b", null, brl(res.diferenca)))), /*#__PURE__*/React.createElement("p", {
 
     className: "fech-frase"
 
@@ -4060,15 +4626,43 @@ function TelaGeral({
 
     className: "fech-contas"
 
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Saldo atual"), /*#__PURE__*/React.createElement("b", null, brl(f.saldoAtual))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "+ Entradas"), /*#__PURE__*/React.createElement("b", {
-
-    className: "texto-verde"
-
-  }, brl(r.entradasContadas))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "\u2212 Contas a pagar"), /*#__PURE__*/React.createElement("b", {
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Saldo atual"), /*#__PURE__*/React.createElement("b", null, brl(f.saldoAtual))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "\u2212 Contas a pagar"), /*#__PURE__*/React.createElement("b", {
 
     className: "texto-vermelho"
 
-  }, brl(r.contasRestantes))))), /*#__PURE__*/React.createElement("div", {
+  }, brl(res.contasRestantes))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "+ Recebimentos"), /*#__PURE__*/React.createElement("b", {
+
+    className: "texto-verde"
+
+  }, brl(res.recebCerto)))), entradas.filter(e => e.tipo === "talvez").map(e => {
+
+    const valor = round2(res.certo + e.valorMes);
+
+    return /*#__PURE__*/React.createElement("div", {
+
+      className: "cenario-talvez",
+
+      key: e.id
+
+    }, "se entrar ", /*#__PURE__*/React.createElement("b", null, e.nome), ": ", /*#__PURE__*/React.createElement("span", {
+
+      className: valor >= 0 ? "texto-verde" : "texto-vermelho"
+
+    }, valor >= 0 ? "sobra " : "falta ", brl(Math.abs(valor))));
+
+  }), /*#__PURE__*/React.createElement("div", {
+
+    className: "explica"
+
+  }, /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "Voc\xEA tem hoje:"), " ", brl(f.saldoAtual)), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "Se receber"), " ", listaTxt(certas), ", ", /*#__PURE__*/React.createElement("b", null, "ter\xE1"), " ", brl(round2(f.saldoAtual + res.recebCerto)), "."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "Se tamb\xE9m receber"), " ", listaTxt(talvezes), ", ", /*#__PURE__*/React.createElement("b", null, "ter\xE1"), " ", brl(round2(f.saldoAtual + res.recebCerto + res.recebTalvez)), "."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "Voc\xEA precisa pagar:"), " ", brl(res.contasRestantes), " neste m\xEAs."), /*#__PURE__*/React.createElement("p", null, "Depois de pagar tudo:", " ", /*#__PURE__*/React.createElement("b", {
+
+    className: res.certo >= 0 ? "texto-verde" : "texto-vermelho"
+
+  }, res.certo >= 0 ? "sobra " : "falta ", brl(Math.abs(res.certo))), " (s\xF3 o certo) \xB7", " ", /*#__PURE__*/React.createElement("b", {
+
+    className: res.tudo >= 0 ? "texto-verde" : "texto-vermelho"
+
+  }, res.tudo >= 0 ? "sobra " : "falta ", brl(Math.abs(res.tudo))), " (com tudo)"))), /*#__PURE__*/React.createElement("div", {
 
     className: "cartao"
 
@@ -4086,7 +4680,7 @@ function TelaGeral({
 
     className: "sub"
 
-  }, "O saldo atual entra na conta; a reserva s\xF3 responde se cobriria a falta"))), /*#__PURE__*/React.createElement("div", {
+  }, "A reserva n\xE3o entra na conta - s\xF3 responde se cobriria a falta"))), /*#__PURE__*/React.createElement("div", {
 
     className: "linha-campos"
 
@@ -4108,9 +4702,7 @@ function TelaGeral({
 
   })), /*#__PURE__*/React.createElement(Campo, {
 
-    label: "Reserva de emerg\xEAncia (R$)",
-
-    hint: "Fica separada: n\xE3o entra na conta do m\xEAs"
+    label: "Reserva de emerg\xEAncia (R$)"
 
   }, /*#__PURE__*/React.createElement("input", {
 
@@ -4158,43 +4750,47 @@ function TelaGeral({
 
     tamanho: 15
 
-  }), " Entradas"), /*#__PURE__*/React.createElement("p", {
+  }), " Recebimentos do m\xEAs"), /*#__PURE__*/React.createElement("p", {
 
     className: "sub"
 
-  }, "Certa sempre conta; incerta s\xF3 conta se voc\xEA marcar")), /*#__PURE__*/React.createElement(Etiqueta, {
+  }, "FIXO repete todo m\xEAs \xB7 TALVEZ s\xF3 conta se confirmado \xB7 AVULSO s\xF3 este m\xEAs")), /*#__PURE__*/React.createElement(Etiqueta, {
 
     cor: "verde"
 
-  }, brl(round2(f.entradas.reduce((s, e) => s + (Number(e.valor) || 0), 0))))), f.entradas.length === 0 ? /*#__PURE__*/React.createElement(Vazio, {
+  }, brl(round2(entradas.reduce((s, e) => s + (e.tipo === "talvez" && !e.confirmada ? 0 : e.valorMes), 0))))), entradas.length === 0 ? /*#__PURE__*/React.createElement(Vazio, {
 
     emoji: "\uD83D\uDCB5",
 
-    titulo: "Nenhuma entrada",
+    titulo: "Nenhum recebimento neste m\xEAs",
 
-    texto: "Cadastre o sal\xE1rio e o que voc\xEA tem para receber."
+    texto: "Cadastre o sal\xE1rio (fixo) e o que mais espera receber."
 
   }) : /*#__PURE__*/React.createElement("div", {
 
     className: "lista-limpa"
 
-  }, f.entradas.map(e => /*#__PURE__*/React.createElement("div", {
+  }, entradas.map(e => /*#__PURE__*/React.createElement("div", {
 
-    className: "linha-item" + (e.certa || e.marcada ? "" : " apagado"),
+    className: "linha-item" + (e.tipo === "talvez" && !e.confirmada ? " talvez" : ""),
 
     key: e.id
 
   }, /*#__PURE__*/React.createElement("button", {
 
-    className: "caixa-check" + (e.certa || e.marcada ? " on" : ""),
+    className: "caixa-check" + (e.tipo === "talvez" ? e.confirmada ? " on" : "" : e.recebida ? " on" : ""),
 
-    onClick: () => !e.certa && alternarEntrada(e.id),
+    onClick: () => e.tipo === "talvez" ? alterarExcecao("entradas", e.id, mes, {
 
-    "aria-label": (e.certa ? "Entrada certa" : "Contar esta entrada incerta") + ": " + e.nome,
+      confirmado: !e.confirmada
 
-    title: e.certa ? "Entrada certa (sempre conta)" : "Contar esta entrada incerta"
+    }) : marcarEntradaRecebida(e.id, mes),
 
-  }, (e.certa || e.marcada) && /*#__PURE__*/React.createElement(Icone, {
+    "aria-label": (e.tipo === "talvez" ? "Contar no cenário: " : "Recebida: ") + e.nome,
+
+    title: e.tipo === "talvez" ? e.confirmada ? "Não contar no cenário" : "Contar no cenário" : e.recebida ? "Desfazer recebimento" : "Marcar como recebida"
+
+  }, (e.tipo === "talvez" ? e.confirmada : e.recebida) && /*#__PURE__*/React.createElement(Icone, {
 
     nome: "ok",
 
@@ -4204,19 +4800,133 @@ function TelaGeral({
 
     className: "linha-info"
 
-  }, /*#__PURE__*/React.createElement("b", null, e.nome), /*#__PURE__*/React.createElement("span", null, dataCompleta(e.data), " \xB7 ", /*#__PURE__*/React.createElement(Etiqueta, {
+  }, /*#__PURE__*/React.createElement("b", null, e.nome), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement(Etiqueta, {
 
-    cor: e.certa ? "verde" : "amarela"
+    cor: e.tipo === "talvez" ? "amarela" : "verde"
 
-  }, e.certa ? "CERTA" : "INCERTA"))), /*#__PURE__*/React.createElement("b", {
+  }, e.tipo.toUpperCase()), dataCompleta(e.dataMes), e.recebida ? " · recebida" : "", e.tipo !== "avulso" && /*#__PURE__*/React.createElement(React.Fragment, null, " · ", /*#__PURE__*/React.createElement("button", {
 
-    className: "texto-verde"
+    className: "btn-link-mini",
 
-  }, "+ ", brl(e.valor)), /*#__PURE__*/React.createElement("button", {
+    onClick: () => editarItemFixo("entradas", e.id, {
+
+      ativa: e.ativa === false
+
+    })
+
+  }, e.ativa === false ? "retomar" : "pausar"), " · ", /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-link-mini",
+
+    onClick: () => editarItemFixo("entradas", e.id, {
+
+      fim: mes
+
+    })
+
+  }, "encerrar")))), editando && editando.id === e.id && editando.grupo === "entradas" ? /*#__PURE__*/React.createElement("span", {
+
+    className: "linha-flex",
+
+    style: {
+
+      gap: 4
+
+    }
+
+  }, /*#__PURE__*/React.createElement("input", {
+
+    className: "input input-parcela",
+
+    inputMode: "decimal",
+
+    "aria-label": "Valor de " + e.nome,
+
+    value: editando.valor,
+
+    onChange: ev => setEditando(Object.assign({}, editando, {
+
+      valor: ev.target.value
+
+    })),
+
+    autoFocus: true
+
+  }), /*#__PURE__*/React.createElement("button", {
 
     className: "btn-icone btn-icone-pequeno",
 
-    title: "Excluir entrada",
+    title: "Salvar",
+
+    onClick: () => salvarValor("entradas", e)
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "ok",
+
+    tamanho: 13
+
+  })), /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-icone btn-icone-pequeno",
+
+    title: "Cancelar",
+
+    onClick: () => setEditando(null)
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "fechar",
+
+    tamanho: 13
+
+  }))) : /*#__PURE__*/React.createElement("span", {
+
+    className: "linha-flex",
+
+    style: {
+
+      gap: 4
+
+    }
+
+  }, /*#__PURE__*/React.createElement("b", {
+
+    className: "texto-verde",
+
+    style: {
+
+      fontSize: 12
+
+    }
+
+  }, "+ ", brl(e.valorMes)), /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-icone btn-icone-pequeno",
+
+    title: "Editar valor deste m\xEAs",
+
+    onClick: () => setEditando({
+
+      grupo: "entradas",
+
+      id: e.id,
+
+      valor: String(e.valorMes).replace(".", ",")
+
+    })
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "lapis",
+
+    tamanho: 12
+
+  })), /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-icone btn-icone-pequeno",
+
+    title: "Excluir",
 
     onClick: () => removerEntrada(e.id)
 
@@ -4224,9 +4934,9 @@ function TelaGeral({
 
     nome: "lixo",
 
-    tamanho: 13
+    tamanho: 12
 
-  }))))), /*#__PURE__*/React.createElement("div", {
+  })))))), /*#__PURE__*/React.createElement("div", {
 
     className: "mini-form"
 
@@ -4274,23 +4984,31 @@ function TelaGeral({
 
     }))
 
-  }), /*#__PURE__*/React.createElement("label", {
+  }), /*#__PURE__*/React.createElement("select", {
 
-    className: "mini-check"
+    className: "input input-tipo",
 
-  }, /*#__PURE__*/React.createElement("input", {
-
-    type: "checkbox",
-
-    checked: ne.certa,
+    value: ne.tipo,
 
     onChange: e => setNe(Object.assign({}, ne, {
 
-      certa: e.target.checked
+      tipo: e.target.value
 
     }))
 
-  }), " certa"), /*#__PURE__*/React.createElement(Botao, {
+  }, /*#__PURE__*/React.createElement("option", {
+
+    value: "fixo"
+
+  }, "FIXO"), /*#__PURE__*/React.createElement("option", {
+
+    value: "talvez"
+
+  }, "TALVEZ"), /*#__PURE__*/React.createElement("option", {
+
+    value: "avulso"
+
+  }, "AVULSO")), /*#__PURE__*/React.createElement(Botao, {
 
     variante: "verde",
 
@@ -4318,75 +5036,245 @@ function TelaGeral({
 
     tamanho: 15
 
-  }), " Contas a pagar"), /*#__PURE__*/React.createElement("p", {
+  }), " Contas do m\xEAs"), /*#__PURE__*/React.createElement("p", {
 
     className: "sub"
 
-  }, "Ao marcar como paga, ela fica riscada e o saldo desce sozinho")), /*#__PURE__*/React.createElement(Etiqueta, {
+  }, "FIXA repete todo m\xEAs \xB7 AVULSA s\xF3 este m\xEAs \xB7 PARCELA vem do cart\xE3o")), /*#__PURE__*/React.createElement(Etiqueta, {
 
     cor: "vermelha"
 
-  }, brl(round2(f.contas.filter(c => !c.paga).reduce((s, c) => s + (Number(c.valor) || 0), 0))))), f.contas.length === 0 ? /*#__PURE__*/React.createElement(Vazio, {
+  }, brl(round2(contas.filter(c => !c.pagaMes).reduce((s, c) => s + c.valorMes, 0))))), contas.length === 0 ? /*#__PURE__*/React.createElement(Vazio, {
 
     emoji: "\uD83E\uDDFE",
 
-    titulo: "Nenhuma conta",
+    titulo: "Nenhuma conta neste m\xEAs",
 
-    texto: "Anote aluguel, luz, faturas... e veja quanto falta pagar."
+    texto: "Anote aluguel, luz, faturas... fixas ou avulsas."
 
   }) : /*#__PURE__*/React.createElement("div", {
 
     className: "lista-limpa"
 
-  }, f.contas.slice().sort((a, b) => String(a.vencimento).localeCompare(String(b.vencimento))).map(c => /*#__PURE__*/React.createElement("div", {
+  }, contas.map(c => {
 
-    className: "linha-item" + (c.paga ? " apagado" : ""),
+    const st = statusConta(c);
 
-    key: c.id
+    const cob = c.pagaMes ? null : coberturaConta(dados, c);
 
-  }, /*#__PURE__*/React.createElement("button", {
+    return /*#__PURE__*/React.createElement("div", {
 
-    className: "caixa-check" + (c.paga ? " on" : ""),
+      className: "linha-item" + (c.pagaMes ? " apagado" : ""),
 
-    onClick: () => marcarContaPaga(c.id),
+      key: c.id
 
-    "aria-label": (c.paga ? "Desmarcar paga" : "Marcar paga") + ": " + c.nome,
+    }, /*#__PURE__*/React.createElement("button", {
 
-    title: c.paga ? "Desmarcar como paga" : "Marcar como paga"
+      className: "caixa-check" + (c.pagaMes ? " on" : ""),
 
-  }, c.paga && /*#__PURE__*/React.createElement(Icone, {
+      onClick: () => marcarContaPaga(c.id, mes),
 
-    nome: "ok",
+      "aria-label": "Pagar " + c.nome,
 
-    tamanho: 11
+      title: c.pagaMes ? "Desmarcar" : "Marcar como paga"
+
+    }, c.pagaMes && /*#__PURE__*/React.createElement(Icone, {
+
+      nome: "ok",
+
+      tamanho: 11
+
+    })), /*#__PURE__*/React.createElement("div", {
+
+      className: "linha-info"
+
+    }, /*#__PURE__*/React.createElement("b", {
+
+      className: c.pagaMes ? "riscado" : ""
+
+    }, c.nome), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement(Etiqueta, {
+
+      cor: c.tipo === "parcela" ? "amarela" : "vermelha"
+
+    }, c.tipo.toUpperCase()), "vence ", dataCompleta(c.vencimentoMes), /*#__PURE__*/React.createElement(Etiqueta, {
+
+      cor: statusCor(st)
+
+    }, st.nome, st.id === "atrasada" ? " (" + st.dias + "d)" : ""), c.ativa === false && " · pausada"), c.pagaMes ? /*#__PURE__*/React.createElement("span", {
+
+      className: "linha-flex",
+
+      style: {
+
+        gap: 5
+
+      }
+
+    }, "pago em", /*#__PURE__*/React.createElement("input", {
+
+      className: "input input-data",
+
+      type: "date",
+
+      value: c.dataPagamentoMes || "",
+
+      onChange: ev => alterarExcecao("contas", c.id, mes, {
+
+        dataPagamento: ev.target.value
+
+      }),
+
+      "aria-label": "Data do pagamento de " + c.nome
+
+    })) : /*#__PURE__*/React.createElement("span", {
+
+      className: "cobertura " + (cob.certo >= 0 ? "ok" : "ruim")
+
+    }, "certo: ", cob.certo >= 0 ? "dá para pagar" : "falta " + brl(-cob.certo), " \xB7 com tudo: ", cob.tudo >= 0 ? "dá" : "falta " + brl(-cob.tudo)), c.tipo !== "parcela" && /*#__PURE__*/React.createElement("span", {
+
+      className: "linha-flex",
+
+      style: {
+
+        gap: 6
+
+      }
+
+    }, /*#__PURE__*/React.createElement("button", {
+
+      className: "btn-link-mini",
+
+      onClick: () => editarItemFixo("contas", c.id, {
+
+        ativa: c.ativa === false
+
+      })
+
+    }, c.ativa === false ? "retomar" : "pausar"), /*#__PURE__*/React.createElement("button", {
+
+      className: "btn-link-mini",
+
+      onClick: () => editarItemFixo("contas", c.id, {
+
+        fim: mes
+
+      })
+
+    }, "encerrar"))), editando && editando.id === c.id && editando.grupo === "contas" ? /*#__PURE__*/React.createElement("span", {
+
+      className: "linha-flex",
+
+      style: {
+
+        gap: 4
+
+      }
+
+    }, /*#__PURE__*/React.createElement("input", {
+
+      className: "input input-parcela",
+
+      inputMode: "decimal",
+
+      "aria-label": "Valor de " + c.nome,
+
+      value: editando.valor,
+
+      onChange: ev => setEditando(Object.assign({}, editando, {
+
+        valor: ev.target.value
+
+      })),
+
+      autoFocus: true
+
+    }), /*#__PURE__*/React.createElement("button", {
+
+      className: "btn-icone btn-icone-pequeno",
+
+      title: "Salvar",
+
+      onClick: () => salvarValor("contas", c)
+
+    }, /*#__PURE__*/React.createElement(Icone, {
+
+      nome: "ok",
+
+      tamanho: 13
+
+    })), /*#__PURE__*/React.createElement("button", {
+
+      className: "btn-icone btn-icone-pequeno",
+
+      title: "Cancelar",
+
+      onClick: () => setEditando(null)
+
+    }, /*#__PURE__*/React.createElement(Icone, {
+
+      nome: "fechar",
+
+      tamanho: 13
+
+    }))) : /*#__PURE__*/React.createElement("span", {
+
+      className: "linha-flex",
+
+      style: {
+
+        gap: 4
+
+      }
+
+    }, /*#__PURE__*/React.createElement("b", {
+
+      className: "texto-vermelho",
+
+      style: {
+
+        fontSize: 12
+
+      }
+
+    }, "\u2212 ", brl(c.valorMes)), /*#__PURE__*/React.createElement("button", {
+
+      className: "btn-icone btn-icone-pequeno",
+
+      title: "Editar valor deste m\xEAs",
+
+      onClick: () => setEditando({
+
+        grupo: "contas",
+
+        id: c.id,
+
+        valor: String(c.valorMes).replace(".", ",")
+
+      })
+
+    }, /*#__PURE__*/React.createElement(Icone, {
+
+      nome: "lapis",
+
+      tamanho: 12
+
+    })), /*#__PURE__*/React.createElement("button", {
+
+      className: "btn-icone btn-icone-pequeno",
+
+      title: "Excluir",
+
+      onClick: () => removerConta(c.id)
+
+    }, /*#__PURE__*/React.createElement(Icone, {
+
+      nome: "lixo",
+
+      tamanho: 12
+
+    }))));
 
   })), /*#__PURE__*/React.createElement("div", {
-
-    className: "linha-info"
-
-  }, /*#__PURE__*/React.createElement("b", {
-
-    className: c.paga ? "riscado" : ""
-
-  }, c.nome), /*#__PURE__*/React.createElement("span", null, "Vence ", dataCompleta(c.vencimento), c.origem === "cartao" ? " · fatura do cartão" : "")), /*#__PURE__*/React.createElement("b", {
-
-    className: "texto-vermelho"
-
-  }, "\u2212 ", brl(c.valor)), /*#__PURE__*/React.createElement("button", {
-
-    className: "btn-icone btn-icone-pequeno",
-
-    title: "Excluir conta",
-
-    onClick: () => removerConta(c.id)
-
-  }, /*#__PURE__*/React.createElement(Icone, {
-
-    nome: "lixo",
-
-    tamanho: 13
-
-  }))))), /*#__PURE__*/React.createElement("div", {
 
     className: "mini-form"
 
@@ -4394,7 +5282,7 @@ function TelaGeral({
 
     className: "input",
 
-    placeholder: "Nome da conta (ex.: aluguel)",
+    placeholder: "Nome da conta (ex.: telefone)",
 
     value: nc.nome,
 
@@ -4434,7 +5322,27 @@ function TelaGeral({
 
     }))
 
-  }), /*#__PURE__*/React.createElement(Botao, {
+  }), /*#__PURE__*/React.createElement("select", {
+
+    className: "input input-tipo",
+
+    value: nc.tipo,
+
+    onChange: e => setNc(Object.assign({}, nc, {
+
+      tipo: e.target.value
+
+    }))
+
+  }, /*#__PURE__*/React.createElement("option", {
+
+    value: "fixa"
+
+  }, "FIXA"), /*#__PURE__*/React.createElement("option", {
+
+    value: "avulsa"
+
+  }, "AVULSA")), /*#__PURE__*/React.createElement(Botao, {
 
     variante: "verde",
 
@@ -4686,7 +5594,7 @@ function TelaLancar({
 
 /* =========================================================
 
-   ABA: CARTÕES - nome, limite e quanto pagar em cada mês
+   ABA: CARTÕES - nome, limite, vencimento e quanto pagar por mês
 
    ========================================================= */
 
@@ -4702,9 +5610,9 @@ function TelaCartoes({
 
   removerCartao,
 
-  salvarPagamentoCartao,
+  editarCartao,
 
-  removerPagamentoCartao
+  salvarBaseFatura
 
 }) {
 
@@ -4712,7 +5620,13 @@ function TelaCartoes({
 
   const [limite, setLimite] = useState("");
 
-  const [diaVenc, setDiaVenc] = useState("10");
+  const [vencimento, setVencimento] = useState("10");
+
+  const [cor, setCor] = useState(PALETA_CARTOES[0]);
+
+  const [editandoId, setEditandoId] = useState(null);
+
+  const [ed, setEd] = useState({});
 
   const [cartaoSel, setCartaoSel] = useState(dados.cards.length ? dados.cards[0].id : "");
 
@@ -4732,7 +5646,7 @@ function TelaCartoes({
 
   }, [dados.cards]);
 
-  function criarCartao(e) {
+  function criar(e) {
 
     e.preventDefault();
 
@@ -4748,11 +5662,9 @@ function TelaCartoes({
 
       limite: lim,
 
-      cor: PALETA_CARTOES[dados.cards.length % PALETA_CARTOES.length],
+      cor,
 
-      pagamentos: {},
-
-      vencimento: Math.min(28, Math.max(1, Math.round(parseValor(diaVenc) || 10)))
+      vencimento: Math.min(28, Math.max(1, Math.round(parseValor(vencimento) || 10)))
 
     });
 
@@ -4760,15 +5672,53 @@ function TelaCartoes({
 
     setLimite("");
 
+    setCor(PALETA_CARTOES[(dados.cards.length + 1) % PALETA_CARTOES.length]);
+
   }
 
-  function registrarFatura() {
+  function abrirEdicao(card) {
+
+    setEditandoId(card.id);
+
+    setEd(Object.assign({}, {
+
+      nome: card.nome,
+
+      limite: String(card.limite).replace(".", ","),
+
+      vencimento: String(card.vencimento || 10)
+
+    }));
+
+  }
+
+  function salvarEdicao(card) {
+
+    const lim = parseValor(ed.limite);
+
+    if (!(lim > 0)) return;
+
+    editarCartao(card.id, {
+
+      nome: ed.nome.trim() || card.nome,
+
+      limite: lim,
+
+      vencimento: Math.min(28, Math.max(1, Math.round(parseValor(ed.vencimento) || 10)))
+
+    });
+
+    setEditandoId(null);
+
+  }
+
+  function registrar() {
 
     const v = parseValor(valorFatura);
 
     if (!cartaoSel || !(v > 0)) return;
 
-    salvarPagamentoCartao(cartaoSel, mesFatura, v);
+    salvarBaseFatura(cartaoSel, mesFatura, v);
 
     setValorFatura("");
 
@@ -4780,7 +5730,13 @@ function TelaCartoes({
 
   }, (_, i) => addMeses(mes, i));
 
-  const totalPendente = round2(dados.cards.reduce((s, c) => s + Object.keys(c.pagamentos || {}).reduce((t, m) => t + (Number(c.pagamentos[m]) || 0), 0), 0));
+  const mesesMostra = Array.from({
+
+    length: 6
+
+  }, (_, i) => addMeses(mes, i));
+
+  const totalGeral = round2(dados.cards.reduce((s, c) => s + Object.keys(c.baseFaturas || {}).reduce((t, m) => t + (Number(c.baseFaturas[m]) || 0), 0), 0));
 
   return /*#__PURE__*/React.createElement("div", {
 
@@ -4810,9 +5766,11 @@ function TelaCartoes({
 
   })) : dados.cards.map(card => {
 
-    const meses = mesesDoCartao(card);
+    const editando = editandoId === card.id;
 
-    const total = round2(meses.reduce((s, m) => s + (Number(card.pagamentos[m]) || 0), 0));
+    const pagamentos = card.baseFaturas || {};
+
+    const total = round2(Object.keys(pagamentos).reduce((s, m) => s + (Number(pagamentos[m]) || 0), 0));
 
     return /*#__PURE__*/React.createElement("div", {
 
@@ -4854,7 +5812,7 @@ function TelaCartoes({
 
       style: {
 
-        gap: 6
+        gap: 4
 
       }
 
@@ -4862,7 +5820,21 @@ function TelaCartoes({
 
       cor: "amarela"
 
-    }, "Total ", brl(total)), /*#__PURE__*/React.createElement("button", {
+    }, "Pendente ", brl(total)), /*#__PURE__*/React.createElement("button", {
+
+      className: "btn-icone btn-icone-pequeno",
+
+      title: editando ? "Fechar" : "Editar cartão",
+
+      onClick: () => editando ? setEditandoId(null) : abrirEdicao(card)
+
+    }, /*#__PURE__*/React.createElement(Icone, {
+
+      nome: editando ? "fechar" : "lapis",
+
+      tamanho: 14
+
+    })), /*#__PURE__*/React.createElement("button", {
 
       className: "btn-icone btn-icone-pequeno",
 
@@ -4876,35 +5848,137 @@ function TelaCartoes({
 
       tamanho: 14
 
-    })))), meses.length === 0 ? /*#__PURE__*/React.createElement("p", {
+    })))), editando && /*#__PURE__*/React.createElement("div", {
 
-      className: "texto-fraco",
+      className: "cc-edicao"
 
-      style: {
+    }, /*#__PURE__*/React.createElement("div", {
 
-        fontSize: 11.5,
+      className: "linha-campos tres"
 
-        margin: 0
+    }, /*#__PURE__*/React.createElement(Campo, {
 
-      }
+      label: "Nome"
 
-    }, "Nenhum valor definido. Use o formul\xE1rio ao lado para registrar a fatura de cada m\xEAs.") : /*#__PURE__*/React.createElement("div", {
+    }, /*#__PURE__*/React.createElement("input", {
+
+      className: "input",
+
+      value: ed.nome,
+
+      onChange: e => setEd(Object.assign({}, ed, {
+
+        nome: e.target.value
+
+      }))
+
+    })), /*#__PURE__*/React.createElement(Campo, {
+
+      label: "Limite (R$)"
+
+    }, /*#__PURE__*/React.createElement("input", {
+
+      className: "input",
+
+      inputMode: "decimal",
+
+      value: ed.limite,
+
+      onChange: e => setEd(Object.assign({}, ed, {
+
+        limite: e.target.value
+
+      }))
+
+    })), /*#__PURE__*/React.createElement(Campo, {
+
+      label: "Vence no dia"
+
+    }, /*#__PURE__*/React.createElement("input", {
+
+      className: "input",
+
+      inputMode: "numeric",
+
+      value: ed.vencimento,
+
+      onChange: e => setEd(Object.assign({}, ed, {
+
+        vencimento: e.target.value
+
+      }))
+
+    }))), /*#__PURE__*/React.createElement("div", {
+
+      className: "linha-flex"
+
+    }, /*#__PURE__*/React.createElement(Botao, {
+
+      variante: "verde",
+
+      className: "btn-mini",
+
+      onClick: () => salvarEdicao(card)
+
+    }, /*#__PURE__*/React.createElement(Icone, {
+
+      nome: "ok",
+
+      tamanho: 13
+
+    }), " Salvar"), /*#__PURE__*/React.createElement(Botao, {
+
+      variante: "ghost",
+
+      className: "btn-mini",
+
+      onClick: () => setEditandoId(null)
+
+    }, "Cancelar"))), /*#__PURE__*/React.createElement("div", {
+
+      className: "tl-titulo"
+
+    }, /*#__PURE__*/React.createElement(Icone, {
+
+      nome: "historico",
+
+      tamanho: 12
+
+    }), " Quanto pagar em cada m\xEAs"), /*#__PURE__*/React.createElement("div", {
 
       className: "faturas"
 
-    }, meses.map(m => /*#__PURE__*/React.createElement("div", {
+    }, mesesMostra.map(m => /*#__PURE__*/React.createElement("div", {
 
       className: "fatura" + (m === mes ? " atual" : ""),
 
       key: m
 
-    }, /*#__PURE__*/React.createElement("span", null, rotuloMes(m, true)), /*#__PURE__*/React.createElement("b", null, brl(card.pagamentos[m])), /*#__PURE__*/React.createElement("button", {
+    }, /*#__PURE__*/React.createElement("span", null, rotuloMes(m, true)), /*#__PURE__*/React.createElement("b", null, pagamentos[m] ? brl(pagamentos[m]) : "—")))), Object.keys(pagamentos).filter(m => mesesMostra.indexOf(m) < 0 && Number(pagamentos[m]) > 0).map(m => /*#__PURE__*/React.createElement("div", {
+
+      className: "linha-item",
+
+      key: m
+
+    }, /*#__PURE__*/React.createElement("span", {
+
+      className: "linha-bolinha saida"
+
+    }), /*#__PURE__*/React.createElement("div", {
+
+      className: "linha-info"
+
+    }, /*#__PURE__*/React.createElement("b", null, rotuloMes(m)), /*#__PURE__*/React.createElement("span", null, "valor definido")), /*#__PURE__*/React.createElement("b", {
+
+      className: "texto-vermelho"
+
+    }, "\u2212 ", brl(pagamentos[m])), /*#__PURE__*/React.createElement("button", {
 
       className: "btn-icone btn-icone-pequeno",
 
-      title: "Remover este m\xEAs",
+      title: "Remover",
 
-      onClick: () => removerPagamentoCartao(card.id, m)
+      onClick: () => salvarBaseFatura(card.id, m, 0)
 
     }, /*#__PURE__*/React.createElement(Icone, {
 
@@ -4912,33 +5986,7 @@ function TelaCartoes({
 
       tamanho: 11
 
-    }))))), /*#__PURE__*/React.createElement("div", {
-
-      className: "divisor"
-
-    }), /*#__PURE__*/React.createElement("div", {
-
-      className: "linha-flex",
-
-      style: {
-
-        justifyContent: "space-between",
-
-        fontSize: 11.5,
-
-        fontWeight: 800
-
-      }
-
-    }, /*#__PURE__*/React.createElement("span", {
-
-      className: "texto-fraco"
-
-    }, "Este m\xEAs (", rotuloMes(mes, true), ")"), /*#__PURE__*/React.createElement("span", {
-
-      className: "texto-vermelho"
-
-    }, brl(pagamentoCartaoNoMes(card, mes)))));
+    })))));
 
   }), dados.cards.length > 0 && /*#__PURE__*/React.createElement("div", {
 
@@ -4966,7 +6014,7 @@ function TelaCartoes({
 
     className: "texto-vermelho"
 
-  }, brl(totalPendente))))), /*#__PURE__*/React.createElement("div", {
+  }, brl(totalGeral))))), /*#__PURE__*/React.createElement("div", {
 
     className: "coluna"
 
@@ -4980,17 +6028,17 @@ function TelaCartoes({
 
     }), " Novo cart\xE3o"),
 
-    sub: "S\xF3 o nome, o limite e o dia do vencimento"
+    sub: "Nome, limite e dia de vencimento"
 
   }, /*#__PURE__*/React.createElement("form", {
 
     className: "formulario",
 
-    onSubmit: criarCartao
+    onSubmit: criar
 
   }, /*#__PURE__*/React.createElement(Campo, {
 
-    label: "Nome do cart\xE3o ou conta"
+    label: "Nome do cart\xE3o"
 
   }, /*#__PURE__*/React.createElement("input", {
 
@@ -5032,11 +6080,37 @@ function TelaCartoes({
 
     inputMode: "numeric",
 
-    value: diaVenc,
+    value: vencimento,
 
-    onChange: e => setDiaVenc(e.target.value)
+    onChange: e => setVencimento(e.target.value)
 
-  }))), /*#__PURE__*/React.createElement(Botao, {
+  }))), /*#__PURE__*/React.createElement(Campo, {
+
+    label: "Cor do cart\xE3o"
+
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "paleta"
+
+  }, PALETA_CARTOES.map(c => /*#__PURE__*/React.createElement("button", {
+
+    type: "button",
+
+    key: c,
+
+    className: cor === c ? "sel" : "",
+
+    style: {
+
+      background: c
+
+    },
+
+    onClick: () => setCor(c),
+
+    "aria-label": "Cor " + c
+
+  })))), /*#__PURE__*/React.createElement(Botao, {
 
     variante: "verde",
 
@@ -5060,7 +6134,7 @@ function TelaCartoes({
 
     }), " Quanto pagar"),
 
-    sub: "A fatura entra como conta a pagar do m\xEAs escolhido"
+    sub: "Entra como conta a pagar do m\xEAs escolhido"
 
   }, dados.cards.length === 0 ? /*#__PURE__*/React.createElement("p", {
 
@@ -5102,7 +6176,7 @@ function TelaCartoes({
 
   }, /*#__PURE__*/React.createElement(Campo, {
 
-    label: "M\xEAs da fatura"
+    label: "M\xEAs"
 
   }, /*#__PURE__*/React.createElement("select", {
 
@@ -5138,7 +6212,7 @@ function TelaCartoes({
 
     variante: "verde",
 
-    onClick: registrarFatura,
+    onClick: registrar,
 
     disabled: !(parseValor(valorFatura) > 0)
 
@@ -5148,7 +6222,21 @@ function TelaCartoes({
 
     tamanho: 14
 
-  }), " Salvar fatura")))));
+  }), " Salvar valor"))), /*#__PURE__*/React.createElement(Cartao, {
+
+    titulo: "\uD83D\uDC3E Dica do Snoopy"
+
+  }, /*#__PURE__*/React.createElement("p", {
+
+    className: "dica-texto",
+
+    style: {
+
+      marginBottom: 0
+
+    }
+
+  }, "O limite n\xE3o \xE9 dinheiro extra. Digite o valor de cada m\xEAs como aparece no app do banco - ele j\xE1 entra nas contas a pagar."))));
 
 }
 
@@ -5230,7 +6318,7 @@ function TelaHistorico({
 
     className: "resumo-item"
 
-  }, /*#__PURE__*/React.createElement("span", null, "Saldo dos itens"), /*#__PURE__*/React.createElement("b", null, brl(round2(recebidas - pagas))))), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("span", null, "Entradas \u2212 contas pagas do m\xEAs"), /*#__PURE__*/React.createElement("b", null, brl(round2(recebidas - pagas))))), /*#__PURE__*/React.createElement("div", {
 
     className: "cartao"
 
@@ -6222,7 +7310,7 @@ function App() {
 
   }
 
-  function alternarEntrada(id) {
+  function alterarExcecao(grupo, id, mesItem, mudanca) {
 
     setDados(d => {
 
@@ -6232,11 +7320,85 @@ function App() {
 
         fechamento: Object.assign({}, f, {
 
-          entradas: f.entradas.map(e => e.id === id ? Object.assign({}, e, {
+          [grupo]: f[grupo].map(i => {
 
-            marcada: !e.marcada
+            if (i.id !== id) return i;
 
-          }) : e)
+            const ex = Object.assign({}, (i.excecoes || {})[mesItem], mudanca);
+
+            return Object.assign({}, i, {
+
+              excecoes: Object.assign({}, i.excecoes, {
+
+                [mesItem]: ex
+
+              })
+
+            });
+
+          })
+
+        })
+
+      });
+
+    });
+
+  }
+
+  function editarItemFixo(grupo, id, mudancas) {
+
+    setDados(d => {
+
+      const f = normalizarFechamento(d);
+
+      return Object.assign({}, d, {
+
+        fechamento: Object.assign({}, f, {
+
+          [grupo]: f[grupo].map(i => i.id === id ? Object.assign({}, i, mudancas) : i)
+
+        })
+
+      });
+
+    });
+
+  }
+
+  function marcarEntradaRecebida(id, mesEntrada) {
+
+    setDados(d => {
+
+      const f = normalizarFechamento(d);
+
+      const e = f.entradas.find(x => x.id === id);
+
+      if (!e) return d;
+
+      const ex = Object.assign({}, (e.excecoes || {})[mesEntrada]);
+
+      const recebida = !ex.recebida;
+
+      ex.recebida = recebida;
+
+      const v = valorNoMes(e, mesEntrada);
+
+      return Object.assign({}, d, {
+
+        fechamento: Object.assign({}, f, {
+
+          saldoAtual: round2(f.saldoAtual + (recebida ? v : -v)),
+
+          entradas: f.entradas.map(x => x.id === id ? Object.assign({}, x, {
+
+            excecoes: Object.assign({}, x.excecoes, {
+
+              [mesEntrada]: ex
+
+            })
+
+          }) : x)
 
         })
 
@@ -6294,7 +7456,7 @@ function App() {
 
   }
 
-  function marcarContaPaga(id) {
+  function marcarContaPaga(id, mesConta) {
 
     setDados(d => {
 
@@ -6304,17 +7466,31 @@ function App() {
 
       if (!conta) return d;
 
-      const paga = !conta.paga;
+      const pago = pagoNoMes(conta, mesConta);
+
+      const valor = valorNoMes(conta, mesConta);
+
+      const ex = Object.assign({}, (conta.excecoes || {})[mesConta], {
+
+        paga: !pago,
+
+        dataPagamento: !pago ? hojeISO() : null
+
+      });
 
       return Object.assign({}, d, {
 
         fechamento: Object.assign({}, f, {
 
-          saldoAtual: round2(f.saldoAtual - (paga ? conta.valor : -conta.valor)),
+          saldoAtual: round2(f.saldoAtual - (!pago ? valor : -valor)),
 
           contas: f.contas.map(c => c.id === id ? Object.assign({}, c, {
 
-            paga
+            excecoes: Object.assign({}, c.excecoes, {
+
+              [mesConta]: ex
+
+            })
 
           }) : c)
 
@@ -6328,31 +7504,21 @@ function App() {
 
   function novoMes(manter) {
 
-    const msg = manter ? "Começar um novo mês? As listas continuam e as contas manuais voltam a ficar em aberto." : "Começar do zero? Entradas e contas manuais serão apagadas (os cartões continuam).";
+    if (manter) {
 
-    if (!window.confirm(msg)) return;
+      setMes(m => addMeses(m, 1));
+
+      notify("Novo mês! Os itens fixos já aparecem sozinhos. 🐾");
+
+      return;
+
+    }
+
+    if (!window.confirm("Começar do zero? Entradas e contas manuais serão apagadas (os cartões continuam).")) return;
 
     setDados(d => {
 
       const f = normalizarFechamento(d);
-
-      if (manter) {
-
-        return Object.assign({}, d, {
-
-          fechamento: Object.assign({}, f, {
-
-            contas: f.contas.map(c => c.origem === "cartao" ? c : Object.assign({}, c, {
-
-              paga: false
-
-            }))
-
-          })
-
-        });
-
-      }
 
       return Object.assign({}, d, {
 
@@ -6368,123 +7534,241 @@ function App() {
 
     });
 
-    notify(manter ? "Novo mês! Contas em aberto de novo. 🐾" : "Tudo zerado. Bora começar de novo! 🐾");
+    notify("Tudo zerado. Bora começar de novo! 🐾");
 
   }
 
-  function salvarPagamentoCartao(cartaoId, mesFatura, valor) {
+  function editarCartao(id, mudancas) {
+
+    setDados(d => Object.assign({}, d, {
+
+      cards: d.cards.map(c => c.id === id ? Object.assign({}, c, mudancas) : c)
+
+    }));
+
+    notify("Cartão atualizado! 💳");
+
+  }
+
+  function sincronizarFatura(d, cartaoId, mesFatura) {
+
+    const card = d.cards.find(c => c.id === cartaoId);
+
+    if (!card) return d;
+
+    const fat = faturaDoMes(d, cartaoId, mesFatura);
+
+    const f = normalizarFechamento(d);
+
+    const existente = f.contas.find(c => c.origem === "cartao" && c.cartaoId === cartaoId && c.mes === mesFatura);
+
+    const dia = String(Math.min(28, Math.max(1, Number(card.vencimento) || 10))).padStart(2, "0");
+
+    const venc = mesFatura + "-" + dia;
+
+    let contas;
+
+    if (existente) {
+
+      contas = f.contas.map(c => c.id === existente.id ? Object.assign({}, c, {
+
+        valor: fat.total,
+
+        vencimento: venc,
+
+        nome: "Fatura " + card.nome
+
+      }) : c);
+
+    } else if (fat.total > 0) {
+
+      contas = f.contas.concat([{
+
+        id: uid(),
+
+        nome: "Fatura " + card.nome,
+
+        valor: fat.total,
+
+        vencimento: venc,
+
+        paga: false,
+
+        tipo: "parcela",
+
+        mes: mesFatura,
+
+        origem: "cartao",
+
+        cartaoId,
+
+        excecoes: {}
+
+      }]);
+
+    } else {
+
+      contas = f.contas;
+
+    }
+
+    return Object.assign({}, d, {
+
+      fechamento: Object.assign({}, f, {
+
+        contas
+
+      })
+
+    });
+
+  }
+
+  function salvarBaseFatura(cartaoId, mesFatura, valor) {
 
     setDados(d => {
 
-      const v = round2(valor);
-
-      const card = d.cards.find(c => c.id === cartaoId);
-
       const cards = d.cards.map(c => c.id !== cartaoId ? c : Object.assign({}, c, {
 
-        pagamentos: Object.assign({}, c.pagamentos, {
+        baseFaturas: Object.assign({}, c.baseFaturas, {
 
-          [mesFatura]: v
+          [mesFatura]: round2(valor)
 
         })
 
       }));
 
-      const f = normalizarFechamento(d);
+      return sincronizarFatura(Object.assign({}, d, {
 
-      const existente = f.contas.find(c => c.origem === "cartao" && c.cartaoId === cartaoId && c.mes === mesFatura);
+        cards
 
-      let contas;
-
-      if (existente) {
-
-        contas = f.contas.map(c => c.id === existente.id ? Object.assign({}, c, {
-
-          valor: v,
-
-          nome: "Fatura " + (card ? card.nome : "cartão")
-
-        }) : c);
-
-      } else {
-
-        const dia = String(Math.min(28, Math.max(1, card && card.vencimento || 10))).padStart(2, "0");
-
-        contas = f.contas.concat([{
-
-          id: uid(),
-
-          nome: "Fatura " + (card ? card.nome : "cartão"),
-
-          valor: v,
-
-          vencimento: mesFatura + "-" + dia,
-
-          paga: false,
-
-          origem: "cartao",
-
-          cartaoId,
-
-          mes: mesFatura
-
-        }]);
-
-      }
-
-      return Object.assign({}, d, {
-
-        cards,
-
-        fechamento: Object.assign({}, f, {
-
-          contas
-
-        })
-
-      });
+      }), cartaoId, mesFatura);
 
     });
 
-    notify("Fatura salva! 💳");
+    notify("Base da fatura salva.");
 
   }
 
-  function removerPagamentoCartao(cartaoId, mesFatura) {
+  function ajustarParcela(transacaoId, indice, mudancas) {
 
     setDados(d => {
 
-      const cards = d.cards.map(c => {
+      const transactions = d.transactions.map(t => {
 
-        if (c.id !== cartaoId) return c;
+        if (t.id !== transacaoId) return t;
 
-        const pag = Object.assign({}, c.pagamentos);
+        const novo = Object.assign({}, t);
 
-        delete pag[mesFatura];
+        if (typeof mudancas.valor === "number") novo.parcelasAjustes = Object.assign({}, t.parcelasAjustes, {
 
-        return Object.assign({}, c, {
-
-          pagamentos: pag
+          [indice]: mudancas.valor
 
         });
 
+        if (typeof mudancas.paga === "boolean") {
+
+          const pagas = new Set(t.parcelasPagas || []);
+
+          if (mudancas.paga) pagas.add(indice);else pagas.delete(indice);
+
+          novo.parcelasPagas = Array.from(pagas).sort((a, b) => a - b);
+
+        }
+
+        return novo;
+
       });
 
-      const f = normalizarFechamento(d);
+      const nd = Object.assign({}, d, {
 
-      return Object.assign({}, d, {
+        transactions
 
-        cards,
+      });
+
+      const t = nd.transactions.find(x => x.id === transacaoId);
+
+      if (!t) return nd;
+
+      const card = nd.cards.find(c => c.id === t.cartaoId);
+
+      return sincronizarFatura(nd, t.cartaoId, addMeses(mesFaturaDaCompra(t, card), indice));
+
+    });
+
+    notify(typeof mudancas.paga === "boolean" ? mudancas.paga ? "Parcela marcada como paga. ✅" : "Parcela marcada como pendente." : "Valor da parcela atualizado.");
+
+  }
+
+  function alternarFaturaPaga(cartaoId, mesFatura) {
+
+    setDados(d => {
+
+      const nd = sincronizarFatura(d, cartaoId, mesFatura);
+
+      const f = normalizarFechamento(nd);
+
+      const conta = f.contas.find(c => c.origem === "cartao" && c.cartaoId === cartaoId && c.mes === mesFatura);
+
+      if (!conta) return nd;
+
+      const paga = !conta.paga;
+
+      const ex = Object.assign({}, (conta.excecoes || {})[mesFatura], {
+
+        paga,
+
+        dataPagamento: paga ? hojeISO() : null
+
+      });
+
+      return Object.assign({}, nd, {
+
+        cards: nd.cards.map(c => c.id !== cartaoId ? c : Object.assign({}, c, {
+
+          faturasPagas: Object.assign({}, c.faturasPagas, {
+
+            [mesFatura]: paga
+
+          })
+
+        })),
 
         fechamento: Object.assign({}, f, {
 
-          contas: f.contas.filter(c => !(c.origem === "cartao" && c.cartaoId === cartaoId && c.mes === mesFatura && !c.paga))
+          saldoAtual: round2(f.saldoAtual - (paga ? conta.valor : -conta.valor)),
+
+          contas: f.contas.map(c => c.id === conta.id ? Object.assign({}, c, {
+
+            paga,
+
+            dataPagamento: paga ? hojeISO() : null,
+
+            excecoes: Object.assign({}, c.excecoes, {
+
+              [mesFatura]: ex
+
+            })
+
+          }) : c)
 
         })
 
       });
 
     });
+
+  }
+
+  function editarCompra(id, mudancas) {
+
+    setDados(d => Object.assign({}, d, {
+
+      transactions: d.transactions.map(t => t.id === id ? Object.assign({}, t, mudancas) : t)
+
+    }));
+
+    notify("Compra atualizada.");
 
   }
 
@@ -6624,7 +7908,43 @@ function App() {
 
     alt: "Snoopy"
 
-  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, "Snoopy Finan\xE7as"), /*#__PURE__*/React.createElement("span", null, "controle financeiro"))), /*#__PURE__*/React.createElement("nav", {
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, "Snoopy Finan\xE7as"), /*#__PURE__*/React.createElement("span", null, "controle financeiro"))), /*#__PURE__*/React.createElement("div", {
+
+    className: "marca-acoes so-mobile"
+
+  }, /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-icone",
+
+    onClick: exportarDados,
+
+    title: "Exportar backup",
+
+    "aria-label": "Exportar backup"
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "guardar",
+
+    tamanho: 16
+
+  })), /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-icone",
+
+    onClick: () => arquivoRef.current && arquivoRef.current.click(),
+
+    title: "Importar backup",
+
+    "aria-label": "Importar backup"
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "subir",
+
+    tamanho: 16
+
+  }))), /*#__PURE__*/React.createElement("nav", {
 
     className: "nav",
 
@@ -6764,15 +8084,19 @@ function App() {
 
     removerEntrada: removerEntrada,
 
-    alternarEntrada: alternarEntrada,
-
     adicionarConta: adicionarConta,
 
     removerConta: removerConta,
 
     marcarContaPaga: marcarContaPaga,
 
-    novoMes: novoMes
+    novoMes: novoMes,
+
+    alterarExcecao: alterarExcecao,
+
+    editarItemFixo: editarItemFixo,
+
+    marcarEntradaRecebida: marcarEntradaRecebida
 
   }), aba === "lancar" && /*#__PURE__*/React.createElement(TelaLancar, {
 
@@ -6796,9 +8120,17 @@ function App() {
 
     removerCartao: removerCartao,
 
-    salvarPagamentoCartao: salvarPagamentoCartao,
+    editarCartao: editarCartao,
 
-    removerPagamentoCartao: removerPagamentoCartao
+    ajustarParcela: ajustarParcela,
+
+    salvarBaseFatura: salvarBaseFatura,
+
+    alternarFaturaPaga: alternarFaturaPaga,
+
+    editarCompra: editarCompra,
+
+    removerTransacao: removerTransacao
 
   }), aba === "calendario" && /*#__PURE__*/React.createElement(TelaCalendario, {
 

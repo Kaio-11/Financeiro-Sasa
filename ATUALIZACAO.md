@@ -1,0 +1,37 @@
+# 🔄 ATUALIZAÇÃO - Snoopy Finanças
+
+**Data:** 10/12/2026
+**O que é:** atualização do app que já está publicado. **Não é uma publicação nova** - o endereço continua o mesmo.
+
+## O que subir no GitHub (só isso)
+| Arquivo | Obrigatório | Por quê |
+|---|---|---|
+| `index.html` | ✅ Sim | é o app atualizado |
+| `sw.js` | ✅ Sim | atualiza o cache offline (sem ele o celular fica na versão antiga) |
+| `manifest.webmanifest` | Opcional | é o mesmo de antes |
+| ícones `.png` | Só se faltarem | não mudaram |
+
+**NÃO suba:** o ZIP, a pasta `snoopy-financas` (código-fonte) nem `ATUALIZACAO.md` se não quiser.
+
+## Passo a passo
+1. Abra o repositório no GitHub (logado).
+2. **Add file → Upload files**.
+3. Arraste `index.html` e `sw.js` (da pasta `snoopy-pwa`).
+4. **Commit directly to the main branch** → **Commit changes**.
+5. Espere 1-2 minutos (aba **Actions** deve ficar verde).
+6. No celular: abra o app instalado **com internet** uma vez.
+
+## O que mudou nesta versão
+- App começa **vazio** (sem dados de exemplo) e lê o que já está guardado no aparelho.
+- Layout de celular: cabeçalho fixo no topo e menu fixo embaixo.
+- Visão geral explicada em frases: saldo atual, cenários "só o certo" e "com tudo", contas a pagar em ordem de vencimento.
+- Cartões resumidos: nome, limite, vencimento e valor por mês.
+- Calendário com contas, faturas, dívidas e recebimentos por dia.
+- Status das contas (paga em dia, atrasada, vence hoje...) e destaque das atrasadas.
+- Exportar/Importar backup também no celular.
+- Histórico: "Saldo dos itens" virou "Entradas − contas pagas do mês".
+
+## Seus dados
+Nada é apagado. O app usa as mesmas chaves de armazenamento do aparelho
+(`snoopy-financas-v1` e `snoopy-financas-db`) e a migração só acrescenta campos.
+Recomendado: antes de atualizar, toque em **Exportar backup** e guarde o arquivo.
