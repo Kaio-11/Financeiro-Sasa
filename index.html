@@ -1432,6 +1432,8 @@ button.cc:hover{transform:translateY(-2px);box-shadow:0 22px 38px rgba(20,45,30,
 
 .alerta-erro{background:var(--vermelho-claro);border-color:#F3C3C3;color:var(--vermelho)}
 
+.versao-app{display:inline-block;font-size:9.5px;font-weight:800;color:var(--tinta-3);margin-top:2px;letter-spacing:.04em}
+
 @media (max-width:980px){
 
   .so-mobile{display:flex}
@@ -1926,17 +1928,55 @@ function carregarDados() {
 
   if (!p) return migrarDados(dadosIniciais());
 
-  if (!p.dados.fechamento) {
+  let dados = p.dados;
+
+  if (!dados.fechamento) {
 
     try {
 
-      localStorage.setItem("snoopy-financas-legado-v1", JSON.stringify(p.dados));
+      localStorage.setItem("snoopy-financas-legado-v1", JSON.stringify(dados));
 
     } catch (e) {/* sem localStorage */}
 
   }
 
-  return migrarDados(p.dados);
+  /* recupera só o que faltar, a partir do backup - nunca sobrescreve o que existe */
+
+  const b = lerBackup();
+
+  if (b) {
+
+    if (!dados.fechamento && b.fechamento) dados = Object.assign({}, dados, {
+
+      fechamento: b.fechamento
+
+    });
+
+    if (Array.isArray(b.cards)) {
+
+      dados = Object.assign({}, dados, {
+
+        cards: (dados.cards || []).map(c => {
+
+          const bc = b.cards.find(x => x && x.id === c.id);
+
+          return bc ? Object.assign({}, bc, c, {
+
+            baseFaturas: Object.assign({}, bc.baseFaturas, c.baseFaturas),
+
+            faturasPagas: Object.assign({}, bc.faturasPagas, c.faturasPagas)
+
+          }) : c;
+
+        })
+
+      });
+
+    }
+
+  }
+
+  return migrarDados(dados);
 
 }
 
@@ -2044,6 +2084,8 @@ function carregarDoBanco() {
 
 }
 
+const CHAVE_BACKUP = "snoopy-financas-backup-v1";
+
 function salvarDados(d) {
 
   const pacote = JSON.stringify({
@@ -2056,11 +2098,31 @@ function salvarDados(d) {
 
   });
 
+  /* cópia de segurança dos campos novos (pequena): se uma versão antiga do app
+
+     regravar o pacote sem eles, dá para recuperar sem apagar nada */
+
+  try {
+
+    localStorage.setItem(CHAVE_BACKUP, JSON.stringify({
+
+      em: Date.now(),
+
+      fechamento: d.fechamento,
+
+      cards: d.cards
+
+    }));
+
+  } catch (e) {/* sem localStorage */}
+
   let ok = true;
 
   try {
 
     localStorage.setItem(CHAVE_STORAGE, pacote);
+
+    if (localStorage.getItem(CHAVE_STORAGE) !== pacote) ok = false; /* confirma relendo */
 
   } catch (e) {
 
@@ -2079,6 +2141,22 @@ function pacoteLocalBruto() {
   try {
 
     return localStorage.getItem(CHAVE_STORAGE);
+
+  } catch (e) {
+
+    return null;
+
+  }
+
+}
+
+function lerBackup() {
+
+  try {
+
+    const cru = localStorage.getItem(CHAVE_BACKUP);
+
+    return cru ? JSON.parse(cru) : null;
 
   } catch (e) {
 
@@ -7592,6 +7670,8 @@ function TelaDicas() {
 
 
 
+const VERSAO_APP = "2026-12-11";
+
 const ABAS = [{
 
   id: "geral",
@@ -7850,23 +7930,9 @@ function App() {
 
       const local = carregarPacoteLocal();
 
-      if (p && (!local || p.em > local.em)) {
+      if (!local && pacoteLocalBruto()) setAvisoSalvar(true); /* dado salvo ilegível: preserva e avisa */
 
-        setDados(migrarDados(p.dados));
-
-        return;
-
-      }
-
-      if (!local && pacoteLocalBruto()) {
-
-        setAvisoSalvar(true);
-
-        return;
-
-      } /* dado salvo ilegível: preserva e avisa */
-
-      salvarDados(dados); /* grava a migração na abertura, sem perder nada */
+      if (p && (!local || p.em > local.em)) setDados(migrarDados(p.dados));
 
     });
 
@@ -8866,7 +8932,11 @@ function App() {
 
     className: "sub"
 
-  }, abaAtual.sub)), /*#__PURE__*/React.createElement(SeletorMes, {
+  }, abaAtual.sub), /*#__PURE__*/React.createElement("span", {
+
+    className: "versao-app"
+
+  }, "vers\xE3o ", VERSAO_APP)), /*#__PURE__*/React.createElement(SeletorMes, {
 
     mes: mes,
 
@@ -9034,7 +9104,7 @@ ReactDOM.flushSync(function () {
 
 <script>
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-  navigator.serviceWorker.register("sw.js").catch(function () {});
+  navigator.serviceWorker.register("sw.js").then(function (reg) { reg.update(); }).catch(function () {});
 }
 </script>
 </body>

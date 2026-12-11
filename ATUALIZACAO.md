@@ -1,7 +1,14 @@
 # 🔄 ATUALIZAÇÃO - Snoopy Finanças
 
-**Data:** 10/12/2026
+**Data:** 11/12/2026 (inclui a correção do salvamento)
+**Versão do app:** 2026-12-11 (aparece embaixo do título de cada aba)
 **O que é:** atualização do app que já está publicado. **Não é uma publicação nova** - o endereço continua o mesmo.
+
+## Correção desta versão
+- O salvamento agora é confirmado relendo o que foi gravado; se falhar, aparece um aviso vermelho na tela (antes falhava em silêncio).
+- Abrir o site **nunca grava** nada: ele só lê o que já está no aparelho.
+- Se uma versão antiga do app (cache) regravar o arquivo sem os campos novos, uma cópia de segurança interna recupera só o que faltou - sem apagar nenhum dado.
+- O service worker é atualizado ao abrir, então o celular troca o código antigo pelo novo.
 
 ## O que subir no GitHub (só isso)
 | Arquivo | Obrigatório | Por quê |
