@@ -1500,6 +1500,10 @@ button.cc:hover{transform:translateY(-2px);box-shadow:0 22px 38px rgba(20,45,30,
 
 }
 
+.reserva-total{font-size:24px;font-weight:800;letter-spacing:-1px;margin-bottom:2px}
+
+.reserva-total span{font-size:10.5px;font-weight:800;color:var(--tinta-3);text-transform:uppercase;letter-spacing:.06em;margin-left:6px}
+
 `;
 
 
@@ -3648,6 +3652,30 @@ function normalizarFechamento(d) {
 
     reserva: Number(f.reserva) || 0,
 
+    reservaMov: Array.isArray(f.reservaMov) ? f.reservaMov : [],
+
+    reservaFontes: (Array.isArray(f.reservaFontes) ? f.reservaFontes : (() => {
+
+      const total = round2((Number(f.reserva) || 0) + (Array.isArray(f.reservaMov) ? f.reservaMov.reduce((s, m) => s + efeitoFonte(m), 0) : 0));
+
+      return total !== 0 ? [{
+
+        id: "fonte-atual",
+
+        nome: "Reserva atual (sem detalhe)",
+
+        valor: total,
+
+        tipo: "guardado"
+
+      }] : [];
+
+    })()).map(x => Object.assign({
+
+      tipo: "guardado"
+
+    }, x)),
+
     entradas,
 
     contas
@@ -4577,6 +4605,78 @@ function analisarDesejo(desejo, dados, mes, margem) {
     cabeParcelado
 
   };
+
+}
+
+
+
+/* ---------- reserva de emergência (por fontes) ---------- */
+
+function efeitoFonte(m) {
+
+  if (!m) return 0;
+
+  const v = Number(m.valor) || 0;
+
+  if (m.tipo === "guardar" || m.tipo === "devolvi") return v;
+
+  if (m.tipo === "retirar" || m.tipo === "usei") return -v;
+
+  return v; /* ajuste manual: diferença assinada */
+
+}
+
+function efeitoSaldoDoMov(m) {
+
+  if (!m || m.origem !== "debito" || !m.saldoAplicado) return 0;
+
+  const v = Number(m.valor) || 0;
+
+  if (m.tipo === "guardar" || m.tipo === "devolvi") return -v;
+
+  if (m.tipo === "retirar" || m.tipo === "usei") return v;
+
+  return 0;
+
+}
+
+function reservaAtual(dados) {
+
+  const f = normalizarFechamento(dados);
+
+  return round2(f.reservaFontes.reduce((s, x) => s + (Number(x.valor) || 0), 0));
+
+}
+
+function totalGuardado(dados) {
+
+  const f = normalizarFechamento(dados);
+
+  return round2(f.reservaFontes.filter(x => x.tipo !== "limite").reduce((s, x) => s + (Number(x.valor) || 0), 0));
+
+}
+
+function fontesParaCobrir(dados, falta) {
+
+  const f = normalizarFechamento(dados);
+
+  const ordenadas = f.reservaFontes.slice().sort((a, b) => (Number(b.valor) || 0) - (Number(a.valor) || 0));
+
+  let soma = 0;
+
+  const nomes = [];
+
+  for (let i = 0; i < ordenadas.length && soma < falta; i++) {
+
+    if ((Number(ordenadas[i].valor) || 0) <= 0) continue;
+
+    soma = round2(soma + (Number(ordenadas[i].valor) || 0));
+
+    nomes.push(ordenadas[i].nome);
+
+  }
+
+  return nomes;
 
 }
 
@@ -5774,7 +5874,19 @@ function TelaGeral({
 
   editarItemFixo,
 
-  marcarEntradaRecebida
+  marcarEntradaRecebida,
+
+  salvarMovReserva,
+
+  excluirMovReserva,
+
+  ajustarReservaManual,
+
+  criarFonteReserva,
+
+  apagarFonteReserva,
+
+  ajustarFonteReserva
 
 }) {
 
@@ -5790,7 +5902,7 @@ function TelaGeral({
 
   const [saldo, setSaldo] = useState(String(f.saldoAtual).replace(".", ","));
 
-  const [reserva, setReserva] = useState(String(f.reserva).replace(".", ","));
+  const [reserva, setReserva] = useState(String(reservaAtual(dados)).replace(".", ","));
 
   const [ne, setNe] = useState({
 
@@ -5820,6 +5932,20 @@ function TelaGeral({
 
   const [pagando, setPagando] = useState(null);
 
+  const [editandoReserva, setEditandoReserva] = useState(null);
+
+  const [novaFonte, setNovaFonte] = useState({
+
+    nome: "",
+
+    valor: "",
+
+    tipo: "guardado",
+
+    tirarDe: "fonte-atual"
+
+  });
+
   const [recebendo, setRecebendo] = useState(null);
 
   useEffect(() => {
@@ -5830,9 +5956,9 @@ function TelaGeral({
 
   useEffect(() => {
 
-    setReserva(String(f.reserva).replace(".", ","));
+    setReserva(String(reservaAtual(dados)).replace(".", ","));
 
-  }, [f.reserva]);
+  }, [dados]);
 
   function salvarSaldo() {
 
@@ -5850,11 +5976,7 @@ function TelaGeral({
 
     const v = parseValor(reserva);
 
-    if (Number.isFinite(v)) atualizarFechamento({
-
-      reserva: v
-
-    });
+    if (Number.isFinite(v)) ajustarReservaManual(v);
 
   }
 
@@ -5950,7 +6072,7 @@ function TelaGeral({
 
   }
 
-  const frase = res.certo >= 0 ? "Só com o que é certo, vai sobrar " + brl(res.certo) + ". 🐾" : "Só com o que é certo, vai faltar " + brl(res.faltaCerto) + (f.reserva >= res.faltaCerto ? " - mas a reserva cobre. 🛟" : " - a reserva não cobre tudo.");
+  const frase = res.certo >= 0 ? "Só com o que é certo, vai sobrar " + brl(res.certo) + ". 🐾" : "Só com o que é certo, vai faltar " + brl(res.faltaCerto) + (reservaAtual(dados) >= res.faltaCerto ? " - mas a reserva cobre. 🛟" : " - a reserva não cobre tudo.");
 
   const certas = entradas.filter(e => e.tipo !== "talvez" && !e.recebida);
 
@@ -6147,6 +6269,402 @@ function TelaGeral({
     onClick: () => novoMes(false)
 
   }, "Come\xE7ar do zero"))), /*#__PURE__*/React.createElement("div", {
+
+    className: "cartao"
+
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "cartao-topo"
+
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", null, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "cofre",
+
+    tamanho: 16
+
+  }), " Reserva de emerg\xEAncia"), /*#__PURE__*/React.createElement("p", {
+
+    className: "sub"
+
+  }, "Guardado para imprevistos \xB7 fica fora da conta do m\xEAs")), /*#__PURE__*/React.createElement(Etiqueta, {
+
+    cor: "azul"
+
+  }, brl(reservaAtual(dados)))), /*#__PURE__*/React.createElement("div", {
+
+    className: "reserva-total"
+
+  }, brl(reservaAtual(dados)), /*#__PURE__*/React.createElement("span", null, "dispon\xEDvel")), /*#__PURE__*/React.createElement("div", {
+
+    className: "fontes-reserva"
+
+  }, f.reservaFontes.filter(x => !(x.id === "fonte-atual" && (Number(x.valor) || 0) === 0)).map(x => /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-item",
+
+    key: x.id
+
+  }, /*#__PURE__*/React.createElement("span", {
+
+    className: "linha-bolinha",
+
+    style: {
+
+      background: x.tipo === "limite" ? "var(--amarelo)" : "var(--verde)"
+
+    }
+
+  }), /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-info"
+
+  }, /*#__PURE__*/React.createElement("b", null, x.nome), /*#__PURE__*/React.createElement("span", null, x.tipo === "limite" ? "Limite de crédito" : "Dinheiro guardado", " \xB7 ", reservaAtual(dados) ? Math.round((Number(x.valor) || 0) / reservaAtual(dados) * 100) : 0, "% do total")), /*#__PURE__*/React.createElement("b", {
+
+    style: {
+
+      fontSize: 12
+
+    }
+
+  }, brl(x.valor)), /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-icone btn-icone-pequeno",
+
+    title: "Editar valor da fonte",
+
+    onClick: () => {
+
+      const v = window.prompt("Valor da fonte " + x.nome, String(x.valor).replace(".", ","));
+
+      if (v !== null) ajustarFonteReserva(x.id, parseValor(v) || 0);
+
+    }
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "lapis",
+
+    tamanho: 12
+
+  })), /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-icone btn-icone-pequeno",
+
+    title: "Excluir fonte",
+
+    onClick: () => apagarFonteReserva(x.id)
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "lixo",
+
+    tamanho: 12
+
+  })))), /*#__PURE__*/React.createElement("div", {
+
+    className: "mini-form"
+
+  }, /*#__PURE__*/React.createElement("input", {
+
+    className: "input",
+
+    placeholder: "Nova fonte (ex.: Pix cr\xE9dito Inter)",
+
+    value: novaFonte.nome,
+
+    onChange: e => setNovaFonte(Object.assign({}, novaFonte, {
+
+      nome: e.target.value
+
+    }))
+
+  }), /*#__PURE__*/React.createElement("input", {
+
+    className: "input input-valor",
+
+    inputMode: "decimal",
+
+    placeholder: "R$",
+
+    value: novaFonte.valor,
+
+    onChange: e => setNovaFonte(Object.assign({}, novaFonte, {
+
+      valor: e.target.value
+
+    }))
+
+  }), /*#__PURE__*/React.createElement("select", {
+
+    className: "input input-tipo",
+
+    value: novaFonte.tipo,
+
+    onChange: e => setNovaFonte(Object.assign({}, novaFonte, {
+
+      tipo: e.target.value
+
+    })),
+
+    "aria-label": "Tipo da fonte"
+
+  }, /*#__PURE__*/React.createElement("option", {
+
+    value: "guardado"
+
+  }, "Guardado"), /*#__PURE__*/React.createElement("option", {
+
+    value: "limite"
+
+  }, "Limite")), /*#__PURE__*/React.createElement("select", {
+
+    className: "input input-tipo",
+
+    value: novaFonte.tirarDe,
+
+    onChange: e => setNovaFonte(Object.assign({}, novaFonte, {
+
+      tirarDe: e.target.value
+
+    })),
+
+    "aria-label": "Tirar valor de"
+
+  }, f.reservaFontes.map(x => /*#__PURE__*/React.createElement("option", {
+
+    key: x.id,
+
+    value: x.id
+
+  }, "Tirar de: ", x.nome))), /*#__PURE__*/React.createElement(Botao, {
+
+    variante: "verde",
+
+    className: "btn-mini",
+
+    onClick: () => {
+
+      criarFonteReserva({
+
+        nome: novaFonte.nome,
+
+        valor: parseValor(novaFonte.valor) || 0,
+
+        tipo: novaFonte.tipo,
+
+        tirarDe: novaFonte.tirarDe
+
+      });
+
+      setNovaFonte(Object.assign({}, novaFonte, {
+
+        nome: "",
+
+        valor: ""
+
+      }));
+
+    }
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "mais",
+
+    tamanho: 13
+
+  }), " Add"))), /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-flex",
+
+    style: {
+
+      gap: 12,
+
+      fontSize: 11,
+
+      fontWeight: 700,
+
+      color: "var(--tinta-2)",
+
+      marginBottom: 6
+
+    }
+
+  }, /*#__PURE__*/React.createElement("span", null, "Total guardado: ", /*#__PURE__*/React.createElement("b", {
+
+    className: "texto-verde"
+
+  }, brl(totalGuardado(dados)))), /*#__PURE__*/React.createElement("span", null, f.reservaMov.length, " movimento(s)")), f.reservaMov.length === 0 ? /*#__PURE__*/React.createElement("p", {
+
+    className: "texto-fraco",
+
+    style: {
+
+      fontSize: 11.5,
+
+      margin: 0
+
+    }
+
+  }, "Nenhum movimento ainda. Use a aba Lan\xE7ar \u2192 Reserva de emerg\xEAncia.") : /*#__PURE__*/React.createElement("div", {
+
+    className: "lista-limpa"
+
+  }, f.reservaMov.slice().sort((a, b) => String(b.data).localeCompare(String(a.data))).map(m => /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-item",
+
+    key: m.id
+
+  }, /*#__PURE__*/React.createElement("span", {
+
+    className: "linha-bolinha " + (m.tipo === "retirar" ? "saida" : m.tipo === "guardar" ? "entrada" : "pago")
+
+  }), /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-info"
+
+  }, /*#__PURE__*/React.createElement("b", null, m.tipo === "guardar" ? "Guardou" : m.tipo === "retirar" ? "Retirou" : m.tipo === "usei" ? "Usei o limite" : m.tipo === "devolvi" ? "Devolvi ao limite" : "Ajuste", " ", brl(Math.abs(m.valor))), /*#__PURE__*/React.createElement("span", null, dataCompleta(m.data), " \xB7 ", m.origem === "debito" ? m.tipo === "retirar" ? "para o débito" : "do débito" : "outro", m.obs ? " · " + m.obs : "")), editandoReserva && editandoReserva.id === m.id ? /*#__PURE__*/React.createElement("span", {
+
+    className: "linha-flex",
+
+    style: {
+
+      gap: 4
+
+    }
+
+  }, /*#__PURE__*/React.createElement("input", {
+
+    className: "input input-parcela",
+
+    inputMode: "decimal",
+
+    "aria-label": "Valor do movimento",
+
+    value: editandoReserva.valor,
+
+    onChange: ev => setEditandoReserva(Object.assign({}, editandoReserva, {
+
+      valor: ev.target.value
+
+    }))
+
+  }), /*#__PURE__*/React.createElement("input", {
+
+    className: "input input-data",
+
+    type: "date",
+
+    "aria-label": "Data do movimento",
+
+    value: editandoReserva.data,
+
+    onChange: ev => setEditandoReserva(Object.assign({}, editandoReserva, {
+
+      data: ev.target.value
+
+    }))
+
+  }), /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-icone btn-icone-pequeno",
+
+    title: "Salvar",
+
+    onClick: () => {
+
+      const v = parseValor(editandoReserva.valor);
+
+      if (Number.isFinite(v) && v !== 0) salvarMovReserva(m.id, {
+
+        valor: v,
+
+        data: editandoReserva.data
+
+      });
+
+      setEditandoReserva(null);
+
+    }
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "ok",
+
+    tamanho: 13
+
+  })), /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-icone btn-icone-pequeno",
+
+    title: "Cancelar",
+
+    onClick: () => setEditandoReserva(null)
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "fechar",
+
+    tamanho: 13
+
+  }))) : /*#__PURE__*/React.createElement("span", {
+
+    className: "linha-flex",
+
+    style: {
+
+      gap: 4
+
+    }
+
+  }, /*#__PURE__*/React.createElement("b", {
+
+    className: m.tipo === "retirar" ? "texto-vermelho" : "texto-verde",
+
+    style: {
+
+      fontSize: 12
+
+    }
+
+  }, m.tipo === "retirar" || m.tipo === "usei" ? "− " : "+ ", brl(Math.abs(m.valor))), /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-icone btn-icone-pequeno",
+
+    title: "Editar movimento",
+
+    onClick: () => setEditandoReserva({
+
+      id: m.id,
+
+      valor: String(m.tipo === "ajuste" ? m.valor : Math.abs(m.valor)).replace(".", ","),
+
+      data: m.data
+
+    })
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "lapis",
+
+    tamanho: 12
+
+  })), /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-icone btn-icone-pequeno",
+
+    title: "Excluir movimento",
+
+    onClick: () => excluirMovReserva(m.id)
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "lixo",
+
+    tamanho: 12
+
+  }))))))), /*#__PURE__*/React.createElement("div", {
 
     className: "cartao"
 
@@ -6956,7 +7474,7 @@ function TelaGeral({
 
 /* =========================================================
 
-   ABA: LANÇAR - registro rápido de entrada ou conta
+   ABA: LANÇAR - registro rápido de entrada, conta ou reserva
 
    ========================================================= */
 
@@ -6971,6 +7489,8 @@ function TelaLancar({
   adicionarEntrada,
 
   adicionarConta,
+
+  adicionarMovReserva,
 
   notify,
 
@@ -7051,6 +7571,78 @@ function TelaLancar({
     setOrigem("");
 
   }
+
+
+
+  /* ---------- reserva ---------- */
+
+  const fontes = normalizarFechamento(dados).reservaFontes;
+
+  const [fonteId, setFonteId] = useState(fontes.length ? fontes[0].id : "");
+
+  const fonteSel = fontes.find(x => x.id === fonteId) || fontes[0] || null;
+
+  const ehLimite = !!(fonteSel && fonteSel.tipo === "limite");
+
+  const [acaoReserva, setAcaoReserva] = useState("guardar");
+
+  const [valorReserva, setValorReserva] = useState("");
+
+  const [dataReserva, setDataReserva] = useState(hojeISO());
+
+  const [obsReserva, setObsReserva] = useState("");
+
+  const [origemReserva, setOrigemReserva] = useState("debito");
+
+  const [criarConta, setCriarConta] = useState(false);
+
+  const [vencConta, setVencConta] = useState(hojeISO());
+
+  useEffect(() => {
+
+    setAcaoReserva(ehLimite ? "usei" : "guardar");
+
+  }, [fonteId, ehLimite]);
+
+  function enviarReserva(ev) {
+
+    ev.preventDefault();
+
+    const v = parseValor(valorReserva);
+
+    if (!fonteSel) return notify("Crie uma fonte na reserva primeiro");
+
+    if (!(v > 0)) return notify("Informe um valor maior que zero");
+
+    adicionarMovReserva({
+
+      fonteId: fonteSel.id,
+
+      tipo: acaoReserva,
+
+      valor: v,
+
+      data: dataReserva || hojeISO(),
+
+      obs: obsReserva.trim(),
+
+      origem: origemReserva,
+
+      criarConta: ehLimite && acaoReserva === "usei" && criarConta,
+
+      vencimento: vencConta
+
+    });
+
+    setValorReserva("");
+
+    setObsReserva("");
+
+  }
+
+  const acoes = ehLimite ? [["usei", "Usei"], ["devolvi", "Devolvi"]] : [["guardar", "Guardar"], ["retirar", "Retirar"]];
+
+  const rotuloOrigem = ehLimite ? acaoReserva === "usei" ? "Para onde foi?" : "De onde saiu?" : acaoReserva === "guardar" ? "De onde sai?" : "Para onde vai?";
 
   return /*#__PURE__*/React.createElement("div", {
 
@@ -7218,7 +7810,213 @@ function TelaLancar({
 
     tamanho: 15
 
-  }), " ", modo === "entrada" ? "Adicionar entrada" : "Adicionar conta"))), /*#__PURE__*/React.createElement("div", {
+  }), " ", modo === "entrada" ? "Adicionar entrada" : "Adicionar conta"))), /*#__PURE__*/React.createElement(Cartao, {
+
+    titulo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Icone, {
+
+      nome: "cofre",
+
+      tamanho: 16
+
+    }), " Reserva de emerg\xEAncia"),
+
+    sub: "Transfer\xEAncia entre as fontes - n\xE3o \xE9 gasto nem entrada"
+
+  }, /*#__PURE__*/React.createElement("form", {
+
+    className: "formulario",
+
+    onSubmit: enviarReserva
+
+  }, fontes.length === 0 ? /*#__PURE__*/React.createElement("p", {
+
+    className: "texto-fraco",
+
+    style: {
+
+      fontSize: 12,
+
+      margin: 0
+
+    }
+
+  }, "Nenhuma fonte ainda. Crie uma na Vis\xE3o geral \u2192 Reserva de emerg\xEAncia.") : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Campo, {
+
+    label: "Fonte"
+
+  }, /*#__PURE__*/React.createElement("select", {
+
+    className: "input",
+
+    value: fonteSel ? fonteSel.id : "",
+
+    onChange: e => setFonteId(e.target.value)
+
+  }, fontes.map(x => /*#__PURE__*/React.createElement("option", {
+
+    key: x.id,
+
+    value: x.id
+
+  }, x.nome, " \xB7 ", brl(x.valor))))), /*#__PURE__*/React.createElement("div", {
+
+    className: "toggle-tipo",
+
+    role: "tablist",
+
+    "aria-label": "A\xE7\xE3o da reserva"
+
+  }, acoes.map(([id, nomeAcao]) => /*#__PURE__*/React.createElement("button", {
+
+    key: id,
+
+    type: "button",
+
+    className: acaoReserva === id ? id === "retirar" || id === "usei" ? "ativo-gasto" : "ativo-receita" : "",
+
+    onClick: () => setAcaoReserva(id)
+
+  }, nomeAcao))), /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-campos"
+
+  }, /*#__PURE__*/React.createElement(Campo, {
+
+    label: "Valor (R$)"
+
+  }, /*#__PURE__*/React.createElement("input", {
+
+    className: "input",
+
+    inputMode: "decimal",
+
+    placeholder: "0,00",
+
+    value: valorReserva,
+
+    onChange: e => setValorReserva(e.target.value)
+
+  })), /*#__PURE__*/React.createElement(Campo, {
+
+    label: "Data"
+
+  }, /*#__PURE__*/React.createElement("input", {
+
+    className: "input",
+
+    type: "date",
+
+    value: dataReserva,
+
+    onChange: e => setDataReserva(e.target.value)
+
+  }))), /*#__PURE__*/React.createElement(Campo, {
+
+    label: "Observa\xE7\xE3o (opcional)"
+
+  }, /*#__PURE__*/React.createElement("input", {
+
+    className: "input",
+
+    placeholder: "Ex.: imprevisto, meta...",
+
+    value: obsReserva,
+
+    onChange: e => setObsReserva(e.target.value)
+
+  })), /*#__PURE__*/React.createElement(Campo, {
+
+    label: rotuloOrigem
+
+  }, /*#__PURE__*/React.createElement("select", {
+
+    className: "input",
+
+    value: origemReserva,
+
+    onChange: e => setOrigemReserva(e.target.value)
+
+  }, /*#__PURE__*/React.createElement("option", {
+
+    value: "debito"
+
+  }, "Saldo no d\xE9bito (", acaoReserva === "guardar" || acaoReserva === "devolvi" ? "desconta" : "soma", ")"), /*#__PURE__*/React.createElement("option", {
+
+    value: "outro"
+
+  }, "Outro (n\xE3o mexe no saldo)"))), ehLimite && acaoReserva === "usei" && /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-flex",
+
+    style: {
+
+      gap: 8
+
+    }
+
+  }, /*#__PURE__*/React.createElement("label", {
+
+    className: "mini-check"
+
+  }, /*#__PURE__*/React.createElement("input", {
+
+    type: "checkbox",
+
+    checked: criarConta,
+
+    onChange: e => setCriarConta(e.target.checked)
+
+  }), " Criar conta a pagar"), criarConta && /*#__PURE__*/React.createElement("input", {
+
+    className: "input input-data",
+
+    type: "date",
+
+    value: vencConta,
+
+    onChange: e => setVencConta(e.target.value),
+
+    "aria-label": "Vencimento da conta"
+
+  })), /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-flex",
+
+    style: {
+
+      justifyContent: "space-between",
+
+      gap: 8
+
+    }
+
+  }, /*#__PURE__*/React.createElement("span", {
+
+    className: "texto-fraco",
+
+    style: {
+
+      fontSize: 11,
+
+      fontWeight: 700
+
+    }
+
+  }, "Dispon\xEDvel nesta fonte: ", brl(fonteSel ? fonteSel.valor : 0)), /*#__PURE__*/React.createElement(Botao, {
+
+    variante: "verde",
+
+    type: "submit",
+
+    disabled: !(parseValor(valorReserva) > 0)
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "cofre",
+
+    tamanho: 14
+
+  }), " ", (acoes.find(([id]) => id === acaoReserva) || acoes[0])[1]))))), /*#__PURE__*/React.createElement("div", {
 
     className: "alerta-snoopy"
 
@@ -9438,6 +10236,176 @@ function App() {
 
   }
 
+  function adicionarMovReserva(mov) {
+
+    const atual = reservaAtual(dados);
+
+    if (mov.tipo === "retirar" && mov.valor > atual) {
+
+      notify("Você só tem " + brl(atual) + " na reserva. Nada foi retirado.");
+
+      return;
+
+    }
+
+    setDados(d => {
+
+      const m = Object.assign({
+
+        id: uid(),
+
+        data: hojeISO(),
+
+        obs: "",
+
+        origem: "outro",
+
+        saldoAplicado: false
+
+      }, mov);
+
+      let nd = d;
+
+      if (m.origem === "debito") {
+
+        nd = ajustarSaldo(d, m.tipo === "retirar" ? m.valor : -m.valor);
+
+        m.saldoAplicado = true;
+
+      }
+
+      const f = normalizarFechamento(nd);
+
+      return Object.assign({}, nd, {
+
+        fechamento: Object.assign({}, f, {
+
+          reservaMov: f.reservaMov.concat([m])
+
+        })
+
+      });
+
+    });
+
+    notify(mov.tipo === "retirar" ? "Retirado da reserva." : "Guardado na reserva! 🐾");
+
+  }
+
+  function salvarMovReserva(id, mudancas) {
+
+    setDados(d => {
+
+      const f = normalizarFechamento(d);
+
+      const antigo = f.reservaMov.find(m => m.id === id);
+
+      if (!antigo) return d;
+
+      let base = d;
+
+      if (antigo.saldoAplicado && antigo.origem === "debito") base = ajustarSaldo(d, antigo.tipo === "retirar" ? -antigo.valor : antigo.valor);
+
+      const f2 = normalizarFechamento(base);
+
+      const outros = f2.reservaMov.filter(m => m.id !== id);
+
+      const reservaSem = round2(f2.reserva + outros.reduce((s, m) => s + efeitoReserva(m), 0));
+
+      const novo = Object.assign({}, antigo, mudancas);
+
+      if (novo.tipo === "retirar" && novo.valor > reservaSem) {
+
+        notify("Você só tem " + brl(reservaSem) + " na reserva. Nada foi alterado.");
+
+        return d;
+
+      }
+
+      let nd = base;
+
+      if (novo.origem === "debito") {
+
+        nd = ajustarSaldo(nd, novo.tipo === "retirar" ? novo.valor : -novo.valor);
+
+        novo.saldoAplicado = true;
+
+      } else {
+
+        novo.saldoAplicado = false;
+
+      }
+
+      const f3 = normalizarFechamento(nd);
+
+      return Object.assign({}, nd, {
+
+        fechamento: Object.assign({}, f3, {
+
+          reservaMov: f3.reservaMov.map(m => m.id === id ? novo : m)
+
+        })
+
+      });
+
+    });
+
+    notify("Movimento atualizado.");
+
+  }
+
+  function excluirMovReserva(id) {
+
+    setDados(d => {
+
+      const f = normalizarFechamento(d);
+
+      const m = f.reservaMov.find(x => x.id === id);
+
+      if (!m) return d;
+
+      let nd = d;
+
+      if (m.saldoAplicado && m.origem === "debito") nd = ajustarSaldo(d, m.tipo === "retirar" ? -m.valor : m.valor);
+
+      const f2 = normalizarFechamento(nd);
+
+      return Object.assign({}, nd, {
+
+        fechamento: Object.assign({}, f2, {
+
+          reservaMov: f2.reservaMov.filter(x => x.id !== id)
+
+        })
+
+      });
+
+    });
+
+    notify("Movimento excluído.");
+
+  }
+
+  function ajustarReservaManual(novoValor) {
+
+    const diff = round2(novoValor - reservaAtual(dados));
+
+    if (Math.abs(diff) < 0.005) return;
+
+    adicionarMovReserva({
+
+      tipo: "ajuste",
+
+      valor: diff,
+
+      obs: "Ajuste manual",
+
+      origem: "outro"
+
+    });
+
+  }
+
   function adicionarEntrada(e) {
 
     setDados(d => {
@@ -10198,6 +11166,392 @@ function App() {
 
   }
 
+  /* ---------- reserva por fontes (nova estrutura, chave nova) ---------- */
+
+  function aplicarMovNoEstado(d, m) {
+
+    const f = normalizarFechamento(d);
+
+    const fontes = f.reservaFontes.map(x => x.id === m.fonteId ? Object.assign({}, x, {
+
+      valor: round2((Number(x.valor) || 0) + efeitoFonte(m))
+
+    }) : x);
+
+    let nd = Object.assign({}, d, {
+
+      fechamento: Object.assign({}, f, {
+
+        reservaFontes: fontes,
+
+        reservaMov: f.reservaMov.concat([m])
+
+      })
+
+    });
+
+    if (m.saldoAplicado) nd = ajustarSaldo(nd, efeitoSaldoDoMov(m));
+
+    return nd;
+
+  }
+
+  function adicionarMovReserva(mov) {
+
+    const f = normalizarFechamento(dados);
+
+    const fonte = f.reservaFontes.find(x => x.id === mov.fonteId);
+
+    if (!fonte) {
+
+      notify("Escolha uma fonte da reserva.");
+
+      return;
+
+    }
+
+    if ((mov.tipo === "retirar" || mov.tipo === "usei") && mov.valor > (Number(fonte.valor) || 0)) {
+
+      notify("Essa fonte só tem " + brl(fonte.valor) + ". Nada foi lançado.");
+
+      return;
+
+    }
+
+    if (mov.tipo === "ajuste" && (Number(fonte.valor) || 0) + mov.valor < 0) {
+
+      notify("A fonte não pode ficar negativa.");
+
+      return;
+
+    }
+
+    setDados(d => {
+
+      const m = Object.assign({
+
+        id: uid(),
+
+        data: hojeISO(),
+
+        obs: "",
+
+        origem: "outro",
+
+        saldoAplicado: false
+
+      }, mov);
+
+      if (m.origem === "debito") m.saldoAplicado = true;
+
+      let nd = aplicarMovNoEstado(d, m);
+
+      if (m.criarConta && m.tipo === "usei") {
+
+        const f2 = normalizarFechamento(nd);
+
+        const conta = {
+
+          id: uid(),
+
+          nome: "Reserva: " + (fonte.nome || "uso do limite"),
+
+          valor: m.valor,
+
+          vencimento: m.vencimento || hojeISO(),
+
+          tipo: "avulsa",
+
+          mes: String(m.vencimento || hojeISO()).slice(0, 7),
+
+          paga: false,
+
+          excecoes: {},
+
+          origemMov: m.id
+
+        };
+
+        nd = Object.assign({}, nd, {
+
+          fechamento: Object.assign({}, f2, {
+
+            contas: f2.contas.concat([conta])
+
+          })
+
+        });
+
+      }
+
+      return nd;
+
+    });
+
+    notify("Reserva atualizada.");
+
+  }
+
+  function salvarMovReserva(id, mudancas) {
+
+    setDados(d => {
+
+      const f = normalizarFechamento(d);
+
+      const antigo = f.reservaMov.find(m => m.id === id);
+
+      if (!antigo) return d;
+
+      const fontes = f.reservaFontes.map(x => x.id === antigo.fonteId ? Object.assign({}, x, {
+
+        valor: round2((Number(x.valor) || 0) - efeitoFonte(antigo))
+
+      }) : x);
+
+      let base = Object.assign({}, d, {
+
+        fechamento: Object.assign({}, f, {
+
+          reservaFontes: fontes,
+
+          reservaMov: f.reservaMov.filter(m => m.id !== id)
+
+        })
+
+      });
+
+      if (antigo.saldoAplicado) base = ajustarSaldo(base, -efeitoSaldoDoMov(antigo));
+
+      const f2 = normalizarFechamento(base);
+
+      const novo = Object.assign({}, antigo, mudancas);
+
+      const fonte = f2.reservaFontes.find(x => x.id === novo.fonteId);
+
+      if (!fonte) return d;
+
+      if ((novo.tipo === "retirar" || novo.tipo === "usei") && novo.valor > (Number(fonte.valor) || 0)) {
+
+        notify("Essa fonte não tem esse valor. Nada foi alterado.");
+
+        return d;
+
+      }
+
+      novo.saldoAplicado = novo.origem === "debito";
+
+      return aplicarMovNoEstado(base, novo);
+
+    });
+
+    notify("Movimento atualizado.");
+
+  }
+
+  function excluirMovReserva(id) {
+
+    setDados(d => {
+
+      const f = normalizarFechamento(d);
+
+      const m = f.reservaMov.find(x => x.id === id);
+
+      if (!m) return d;
+
+      const fontes = f.reservaFontes.map(x => x.id === m.fonteId ? Object.assign({}, x, {
+
+        valor: round2((Number(x.valor) || 0) - efeitoFonte(m))
+
+      }) : x);
+
+      let nd = Object.assign({}, d, {
+
+        fechamento: Object.assign({}, f, {
+
+          reservaFontes: fontes,
+
+          reservaMov: f.reservaMov.filter(x => x.id !== id)
+
+        })
+
+      });
+
+      if (m.saldoAplicado) nd = ajustarSaldo(nd, -efeitoSaldoDoMov(m));
+
+      return nd;
+
+    });
+
+    notify("Movimento excluído.");
+
+  }
+
+  function criarFonteReserva(nova) {
+
+    const f = normalizarFechamento(dados);
+
+    const v = round2(nova.valor || 0);
+
+    const origem = f.reservaFontes.find(x => x.id === nova.tirarDe) || f.reservaFontes[0];
+
+    if (v > 0 && (!origem || (Number(origem.valor) || 0) < v)) {
+
+      notify("A fonte escolhida não tem esse valor.");
+
+      return;
+
+    }
+
+    setDados(d => {
+
+      const f2 = normalizarFechamento(d);
+
+      const fonte = {
+
+        id: uid(),
+
+        nome: (nova.nome || "").trim() || "Nova fonte",
+
+        valor: v,
+
+        tipo: nova.tipo || "guardado"
+
+      };
+
+      let fontes = f2.reservaFontes.concat([fonte]);
+
+      let movs = f2.reservaMov;
+
+      if (v > 0 && origem) {
+
+        fontes = fontes.map(x => x.id === origem.id ? Object.assign({}, x, {
+
+          valor: round2((Number(x.valor) || 0) - v)
+
+        }) : x);
+
+        movs = movs.concat([{
+
+          id: uid(),
+
+          fonteId: origem.id,
+
+          tipo: "ajuste",
+
+          valor: -v,
+
+          data: hojeISO(),
+
+          obs: "Transferido para " + fonte.nome,
+
+          origem: "outro",
+
+          saldoAplicado: false
+
+        }]);
+
+      }
+
+      return Object.assign({}, d, {
+
+        fechamento: Object.assign({}, f2, {
+
+          reservaFontes: fontes,
+
+          reservaMov: movs
+
+        })
+
+      });
+
+    });
+
+    notify("Fonte criada.");
+
+  }
+
+  function ajustarFonteReserva(id, novoValor) {
+
+    const f = normalizarFechamento(dados);
+
+    const fonte = f.reservaFontes.find(x => x.id === id);
+
+    if (!fonte) return;
+
+    const diff = round2(novoValor - (Number(fonte.valor) || 0));
+
+    if (Math.abs(diff) < 0.005) return;
+
+    adicionarMovReserva({
+
+      fonteId: id,
+
+      tipo: "ajuste",
+
+      valor: diff,
+
+      obs: "Ajuste manual",
+
+      origem: "outro"
+
+    });
+
+  }
+
+  function apagarFonteReserva(id) {
+
+    const f = normalizarFechamento(dados);
+
+    const fonte = f.reservaFontes.find(x => x.id === id);
+
+    if (!fonte) return;
+
+    if ((Number(fonte.valor) || 0) !== 0) {
+
+      notify("Mova o valor dessa fonte para outra antes de excluir.");
+
+      return;
+
+    }
+
+    if (!window.confirm("Excluir a fonte \"" + fonte.nome + "\"?")) return;
+
+    setDados(d => {
+
+      const f2 = normalizarFechamento(d);
+
+      return Object.assign({}, d, {
+
+        fechamento: Object.assign({}, f2, {
+
+          reservaFontes: f2.reservaFontes.filter(x => x.id !== id)
+
+        })
+
+      });
+
+    });
+
+  }
+
+  function ajustarReservaManual(novoValor) {
+
+    const f = normalizarFechamento(dados);
+
+    const maior = f.reservaFontes.slice().sort((a, b) => (Number(b.valor) || 0) - (Number(a.valor) || 0))[0];
+
+    if (!maior) {
+
+      notify("Crie uma fonte primeiro.");
+
+      return;
+
+    }
+
+    ajustarFonteReserva(maior.id, round2((Number(maior.valor) || 0) + (novoValor - reservaAtual(dados))));
+
+  }
+
   function zerarDados() {
 
     if (!window.confirm("Apagar todos os dados do app? Isso não pode ser desfeito.")) return;
@@ -10538,7 +11892,19 @@ function App() {
 
     editarItemFixo: editarItemFixo,
 
-    marcarEntradaRecebida: marcarEntradaRecebida
+    marcarEntradaRecebida: marcarEntradaRecebida,
+
+    salvarMovReserva: salvarMovReserva,
+
+    excluirMovReserva: excluirMovReserva,
+
+    ajustarReservaManual: ajustarReservaManual,
+
+    criarFonteReserva: criarFonteReserva,
+
+    apagarFonteReserva: apagarFonteReserva,
+
+    ajustarFonteReserva: ajustarFonteReserva
 
   }), aba === "lancar" && /*#__PURE__*/React.createElement(TelaLancar, {
 
@@ -10549,6 +11915,8 @@ function App() {
     adicionarEntrada: adicionarEntrada,
 
     adicionarConta: adicionarConta,
+
+    adicionarMovReserva: adicionarMovReserva,
 
     notify: notify,
 
