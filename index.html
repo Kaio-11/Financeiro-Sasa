@@ -1440,6 +1440,66 @@ button.cc:hover{transform:translateY(-2px);box-shadow:0 22px 38px rgba(20,45,30,
 
 }
 
+
+
+/* ---------- planejar ---------- */
+
+.prio-num{width:22px;height:22px;flex:0 0 22px;border-radius:50%;background:var(--superficie-3);display:grid;place-items:center;font-size:10.5px;font-weight:800;color:var(--tinta-2)}
+
+.linha-item.prio-1 .prio-num{background:var(--vermelho-claro);color:var(--vermelho)}
+
+.linha-item.prio-2 .prio-num{background:var(--amarelo-claro);color:var(--amarelo-texto)}
+
+.linha-item.prio-3 .prio-num{background:var(--azul-claro);color:var(--azul)}
+
+.marca-mini{width:22px;height:22px;border-radius:6px;border:1px solid var(--borda);background:var(--branco);font-size:9px;font-weight:800;color:var(--tinta-3);cursor:pointer;padding:0}
+
+.marca-mini.on{background:var(--verde-claro);border-color:var(--verde-borda);color:var(--verde-escuro)}
+
+.marca-mini.on.multa{background:var(--vermelho-claro);border-color:#F3C3C3;color:var(--vermelho)}
+
+.primeiro-item{border:1px solid var(--borda);border-radius:12px;padding:10px 12px;background:var(--superficie-2);display:flex;flex-direction:column;gap:3px}
+
+.primeiro-item > b{font-size:14px}
+
+.primeiro-porque{margin:2px 0 0;font-size:11.5px;font-weight:700;color:var(--tinta-2)}
+
+.desejos-lista{display:flex;flex-direction:column;gap:8px}
+
+.desejo{border:1px solid var(--borda);border-radius:12px;padding:10px 12px;background:var(--branco);display:flex;flex-direction:column;gap:6px}
+
+.desejo-topo{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+.desejo-topo b{font-size:12.5px}
+
+.desejo-valor{margin-left:auto;font-weight:800;font-size:12.5px}
+
+.desejo-status{font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:8px;background:var(--superficie-3);color:var(--tinta-2)}
+
+.desejo-status.st-agora{background:var(--verde-claro);color:var(--verde-escuro)}
+
+.desejo-status.st-esperar{background:var(--amarelo-claro);color:var(--amarelo-texto)}
+
+.desejo-status.st-parcelado{background:var(--azul-claro);color:var(--azul)}
+
+.desejo-status.st-talvez{background:var(--violeta-claro);color:var(--violeta)}
+
+.desejo-status.st-nada{background:var(--vermelho-claro);color:var(--vermelho)}
+
+.desejo-porque{margin:0;font-size:11px;line-height:1.5;color:var(--tinta-2);font-weight:600}
+
+.aviso-discreto{margin:10px 0 0;font-size:10px;color:var(--tinta-3);font-weight:600}
+
+.resumo-desejos{margin:8px 0 0;font-size:11.5px;font-weight:700;color:var(--tinta-2)}
+
+.resumo-desejos b{color:var(--verde-escuro)}
+
+@media (max-width:980px){
+
+  .nav-item{min-width:44px;font-size:8.5px}
+
+}
+
 `;
 
 
@@ -3702,6 +3762,10 @@ function migrarDados(d) {
 
   }) : t);
 
+  novo.desejos = normalizarDesejos(novo); /* campo novo: [] por padrão */
+
+  novo.config = normalizarConfig(novo);
+
   return novo;
 
 }
@@ -4184,6 +4248,340 @@ function itensDoMes(dados, mes) {
 
 /* =========================================================
 
+   PLANEJAMENTO - pague primeiro e lista de desejos
+
+   (cálculos locais; nada é gravado no saldo)
+
+   ========================================================= */
+
+
+
+function normalizarDesejos(d) {
+
+  const lista = d && Array.isArray(d.desejos) ? d.desejos : [];
+
+  return lista.map(x => Object.assign({
+
+    parcelas: 0,
+
+    valorParcela: 0,
+
+    mes: "",
+
+    prioridade: "Média",
+
+    comprado: false
+
+  }, x));
+
+}
+
+function normalizarConfig(d) {
+
+  const c = d && d.config || {};
+
+  return {
+
+    margemDesejo: typeof c.margemDesejo === "number" ? c.margemDesejo : 10
+
+  };
+
+}
+
+function projecaoMeses(dados, mes, n) {
+
+  const f = normalizarFechamento(dados);
+
+  let saldo = f.saldoAtual;
+
+  let saldoTalvez = f.saldoAtual;
+
+  const out = [];
+
+  for (let i = 0; i < n; i++) {
+
+    const m = addMeses(mes, i);
+
+    const entradas = entradasDoMes(dados, m);
+
+    const certas = round2(entradas.filter(e => e.tipo !== "talvez" && !e.recebida).reduce((s, e) => s + e.valorMes, 0));
+
+    const talvez = round2(entradas.filter(e => e.tipo === "talvez" && !e.confirmada && !e.recebida).reduce((s, e) => s + e.valorMes, 0));
+
+    const contas = round2(contasDoMes(dados, m).filter(c => !c.pagaMes).reduce((s, c) => s + c.valorMes, 0));
+
+    saldo = round2(saldo + certas - contas);
+
+    saldoTalvez = round2(saldoTalvez + certas + talvez - contas);
+
+    out.push({
+
+      mes: m,
+
+      entradas: certas,
+
+      talvez,
+
+      contas,
+
+      saldoFim: saldo,
+
+      saldoFimTalvez: saldoTalvez
+
+    });
+
+  }
+
+  return out;
+
+}
+
+function prioridadeConta(c) {
+
+  const dias = diasAte(c.vencimentoMes || c.vencimento);
+
+  if (dias < 0) return {
+
+    grupo: 1,
+
+    motivo: "está atrasada há " + -dias + " dia(s)"
+
+  };
+
+  if (c.multa || c.essencial) return {
+
+    grupo: 2,
+
+    motivo: c.multa ? "tem multa/juros se atrasar" : "é essencial (moradia, luz, água...)"
+
+  };
+
+  if (c.origem === "cartao") return {
+
+    grupo: 3,
+
+    motivo: "é fatura de cartão (evita o rotativo)"
+
+  };
+
+  if (dias <= 7) return {
+
+    grupo: 4,
+
+    motivo: "vence em " + dias + " dia(s)"
+
+  };
+
+  return {
+
+    grupo: 5,
+
+    motivo: "é a próxima da lista"
+
+  };
+
+}
+
+function paguePrimeiro(dados, mes) {
+
+  const f = normalizarFechamento(dados);
+
+  const entradas = entradasDoMes(dados, mes).filter(e => !e.recebida);
+
+  const contas = contasDoMes(dados, mes).filter(c => !c.pagaMes);
+
+  const eventos = [];
+
+  entradas.filter(e => e.tipo !== "talvez").forEach(e => eventos.push({
+
+    data: e.dataMes,
+
+    tipo: "entrada",
+
+    valor: e.valorMes
+
+  }));
+
+  contas.forEach(c => eventos.push({
+
+    data: c.vencimentoMes,
+
+    tipo: "conta",
+
+    conta: c
+
+  }));
+
+  eventos.sort((a, b) => String(a.data).localeCompare(String(b.data)) || (a.tipo === "entrada" ? -1 : 1));
+
+  let saldo = f.saldoAtual;
+
+  const cobertura = {};
+
+  eventos.forEach(ev => {
+
+    if (ev.tipo === "entrada") saldo = round2(saldo + ev.valor);else {
+
+      cobertura[ev.conta.id] = {
+
+        disponivel: saldo,
+
+        falta: Math.max(0, round2(ev.conta.valorMes - saldo))
+
+      };
+
+      saldo = round2(saldo - ev.conta.valorMes);
+
+    }
+
+  });
+
+  return contas.map(c => {
+
+    const prio = prioridadeConta(c);
+
+    const cob = cobertura[c.id] || {
+
+      disponivel: 0,
+
+      falta: c.valorMes
+
+    };
+
+    const antes = entradas.filter(e => e.tipo !== "talvez" && String(e.dataMes) <= c.vencimentoMes);
+
+    const entradaSugerida = antes.length ? antes[antes.length - 1] : null;
+
+    const talvezAte = round2(entradas.filter(e => e.tipo === "talvez" && String(e.dataMes) <= c.vencimentoMes).reduce((s, e) => s + e.valorMes, 0));
+
+    return Object.assign({}, c, {
+
+      prio,
+
+      disponivel: cob.disponivel,
+
+      falta: cob.falta,
+
+      entradaSugerida,
+
+      talvezCobre: round2(cob.falta - talvezAte) <= 0
+
+    });
+
+  }).sort((a, b) => a.prio.grupo - b.prio.grupo || String(a.vencimentoMes).localeCompare(String(b.vencimentoMes)));
+
+}
+
+function analisarDesejo(desejo, dados, mes, margem) {
+
+  const proj = projecaoMeses(dados, mes, 6);
+
+  const alvo = round2(desejo.valor + desejo.valor * (margem / 100));
+
+  const cabeAgora = proj[0].saldoFim >= alvo;
+
+  const primeiroQueCabe = proj.find(p => p.saldoFim >= alvo) || null;
+
+  const parcelas = Math.max(0, Math.round(desejo.parcelas || 0));
+
+  const valorParcela = round2(Number(desejo.valorParcela) || (parcelas > 1 ? desejo.valor / parcelas : desejo.valor));
+
+  const totalParcelado = round2(valorParcela * Math.max(parcelas, 1));
+
+  const juros = round2(totalParcelado - desejo.valor);
+
+  const cabeParcelado = parcelas > 1 && proj.slice(0, parcelas).every(p => p.saldoFim >= valorParcela);
+
+  const cabeTalvez = proj[0].saldoFimTalvez >= alvo;
+
+  const entradas = entradasDoMes(dados, mes);
+
+  const talvezLista = entradas.filter(e => e.tipo === "talvez" && !e.confirmada);
+
+  const maiorTalvez = talvezLista.slice().sort((a, b) => b.valorMes - a.valorMes)[0] || null;
+
+  const certa = entradas.filter(e => e.tipo !== "talvez").sort((a, b) => b.valorMes - a.valorMes)[0] || null;
+
+  let statusId, titulo, porque;
+
+  if (cabeAgora) {
+
+    statusId = "agora";
+
+    titulo = "Dá para comprar agora";
+
+    porque = "Sobram " + brl(proj[0].saldoFim) + " no fim do mês (inclui a margem de " + brl(round2(desejo.valor * (margem / 100))) + ").";
+
+  } else if (cabeParcelado) {
+
+    statusId = "parcelado";
+
+    titulo = "Cabe parcelado: " + parcelas + "x de " + brl(valorParcela);
+
+    porque = "À vista não cabe agora, mas a parcela de " + brl(valorParcela) + " cabe na folga mensal dos próximos " + parcelas + " meses.";
+
+  } else if (primeiroQueCabe) {
+
+    statusId = "esperar";
+
+    titulo = "Melhor esperar até " + rotuloMes(primeiroQueCabe.mes);
+
+    porque = "Em " + rotuloMes(primeiroQueCabe.mes) + " sobram " + brl(primeiroQueCabe.saldoFim) + " depois das contas, então cabe.";
+
+  } else if (cabeTalvez) {
+
+    statusId = "talvez";
+
+    titulo = maiorTalvez ? "Só se o “" + maiorTalvez.nome + "” entrar" : "Só se os “talvez” entrarem";
+
+    porque = "Contando as entradas incertas, sobrariam " + brl(proj[0].saldoFimTalvez) + " no fim do mês.";
+
+  } else {
+
+    statusId = "nada";
+
+    titulo = "Não cabe nos próximos 6 meses";
+
+    porque = "A menor folga projetada é " + brl(Math.min.apply(null, proj.map(p => p.saldoFim))) + " e o desejo custa " + brl(alvo) + " com margem.";
+
+  }
+
+  const comparacao = juros > 0.01 ? cabeAgora ? "À vista é melhor: parcelado sai " + brl(juros) + " mais caro." : "Parcelado custa " + brl(juros) + " a mais, mas a parcela cabe." : parcelas > 1 ? "Parcelado sem juros: mesmo total de " + brl(desejo.valor) + "." : "";
+
+  const mesFonte = primeiroQueCabe ? primeiroQueCabe.mes : mes;
+
+  const entradasFonte = entradasDoMes(dados, mesFonte).filter(e => e.tipo !== "talvez");
+
+  const fonte = entradasFonte.length ? entradasFonte.sort((a, b) => b.valorMes - a.valorMes)[0] : certa;
+
+  return {
+
+    statusId,
+
+    titulo,
+
+    porque,
+
+    comparacao,
+
+    fonte: fonte ? "Pague com o " + fonte.nome + " do dia " + String(fonte.dataMes).slice(8, 10) : "",
+
+    alvo,
+
+    juros,
+
+    cabeAgora,
+
+    cabeParcelado
+
+  };
+
+}
+
+
+
+/* =========================================================
+
    ABA: CALENDÁRIO - vencimentos, dívidas e entradas do mês
 
    ========================================================= */
@@ -4462,6 +4860,872 @@ function TelaCalendario({
 
 /* =========================================================
 
+   ABA: PLANEJAR - pague primeiro e lista de desejos
+
+   ========================================================= */
+
+
+
+function desejosProntos(dados, mes) {
+
+  const margem = normalizarConfig(dados).margemDesejo;
+
+  return normalizarDesejos(dados).filter(d => !d.comprado && analisarDesejo(d, dados, mes, margem).statusId === "agora").length;
+
+}
+
+function LinhaPrioridade({
+
+  item,
+
+  indice,
+
+  dados,
+
+  editarItemFixo
+
+}) {
+
+  const dia = String(item.vencimentoMes).slice(8, 10);
+
+  return /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-item prio-" + item.prio.grupo
+
+  }, /*#__PURE__*/React.createElement("span", {
+
+    className: "prio-num"
+
+  }, indice + 1), /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-info"
+
+  }, /*#__PURE__*/React.createElement("b", null, item.nome, " ", /*#__PURE__*/React.createElement("span", {
+
+    className: "texto-vermelho"
+
+  }, "\u2212 ", brl(item.valorMes))), /*#__PURE__*/React.createElement("span", null, "vence ", dataCompleta(item.vencimentoMes), " \xB7 ", item.prio.motivo), item.falta > 0 ? /*#__PURE__*/React.createElement("span", {
+
+    className: "cobertura ruim"
+
+  }, "Falta ", brl(item.falta), " para ", item.nome, " at\xE9 o dia ", dia, ". Ajudaria: adiar um desejo, mudar a ordem ou esperar um \u201Ctalvez\u201D", item.talvezCobre ? " (ele cobriria)" : "", ".") : /*#__PURE__*/React.createElement("span", {
+
+    className: "cobertura ok"
+
+  }, "Pague com o ", item.entradaSugerida ? item.entradaSugerida.nome + " do dia " + String(item.entradaSugerida.dataMes).slice(8, 10) : "Saldo no débito", ".")), /*#__PURE__*/React.createElement("span", {
+
+    className: "linha-flex",
+
+    style: {
+
+      gap: 4
+
+    }
+
+  }, /*#__PURE__*/React.createElement("button", {
+
+    className: "marca-mini" + (item.essencial ? " on" : ""),
+
+    title: "Marcar como essencial",
+
+    onClick: () => editarItemFixo("contas", item.id, {
+
+      essencial: !item.essencial
+
+    })
+
+  }, "E"), /*#__PURE__*/React.createElement("button", {
+
+    className: "marca-mini" + (item.multa ? " on multa" : ""),
+
+    title: "Tem multa/juros",
+
+    onClick: () => editarItemFixo("contas", item.id, {
+
+      multa: !item.multa
+
+    })
+
+  }, "M")));
+
+}
+
+function CartaoPaguePrimeiro({
+
+  dados,
+
+  mes,
+
+  irPara
+
+}) {
+
+  const prioridades = paguePrimeiro(dados, mes);
+
+  if (prioridades.length === 0) return null;
+
+  const p = prioridades[0];
+
+  return /*#__PURE__*/React.createElement(Cartao, {
+
+    titulo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Icone, {
+
+      nome: "sino",
+
+      tamanho: 15
+
+    }), " Pague primeiro"),
+
+    sub: "A ordem que menos pesa no seu m\xEAs",
+
+    extra: /*#__PURE__*/React.createElement("button", {
+
+      className: "link",
+
+      onClick: () => irPara("planejar")
+
+    }, "Ver todos \u2192")
+
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "primeiro-item"
+
+  }, /*#__PURE__*/React.createElement("span", {
+
+    className: "mini-rotulo"
+
+  }, "Prioridade do m\xEAs"), /*#__PURE__*/React.createElement("b", null, p.nome), /*#__PURE__*/React.createElement("span", {
+
+    className: "texto-fraco",
+
+    style: {
+
+      fontSize: 11
+
+    }
+
+  }, "vence ", dataCompleta(p.vencimentoMes), " \xB7 R$ ", brl(p.valorMes).replace("R$ ", "")), /*#__PURE__*/React.createElement("p", {
+
+    className: "primeiro-porque"
+
+  }, "Porque ", p.prio.motivo, "."), p.falta > 0 ? /*#__PURE__*/React.createElement("p", {
+
+    className: "cobertura ruim",
+
+    style: {
+
+      margin: 0
+
+    }
+
+  }, "Falta ", brl(p.falta), " at\xE9 o vencimento. Ajudaria: adiar um desejo, mudar a ordem ou esperar um \u201Ctalvez\u201D.") : /*#__PURE__*/React.createElement("p", {
+
+    className: "cobertura ok",
+
+    style: {
+
+      margin: 0
+
+    }
+
+  }, "Pague com o ", p.entradaSugerida ? p.entradaSugerida.nome + " do dia " + String(p.entradaSugerida.dataMes).slice(8, 10) : "Saldo no débito", ".")), prioridades.slice(1, 4).map((c, i) => /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-flex",
+
+    key: c.id,
+
+    style: {
+
+      justifyContent: "space-between",
+
+      fontSize: 11.5,
+
+      fontWeight: 700,
+
+      padding: "4px 0",
+
+      borderTop: "1px dashed var(--borda)"
+
+    }
+
+  }, /*#__PURE__*/React.createElement("span", null, i + 2, ". ", c.nome), /*#__PURE__*/React.createElement("span", {
+
+    className: "texto-fraco"
+
+  }, brl(c.valorMes)))));
+
+}
+
+function TelaPlanejar({
+
+  dados,
+
+  mes,
+
+  salvarDesejos,
+
+  salvarConfig,
+
+  comprarDesejo,
+
+  editarItemFixo
+
+}) {
+
+  const prioridades = paguePrimeiro(dados, mes);
+
+  const cfg = normalizarConfig(dados);
+
+  const todos = normalizarDesejos(dados);
+
+  const abertos = todos.filter(d => !d.comprado).sort((a, b) => {
+
+    const ordem = {
+
+      Alta: 0,
+
+      "Média": 1,
+
+      Baixa: 2
+
+    };
+
+    return (ordem[a.prioridade] || 1) - (ordem[b.prioridade] || 1);
+
+  });
+
+  const comprados = todos.filter(d => d.comprado);
+
+  const [form, setForm] = useState({
+
+    id: null,
+
+    nome: "",
+
+    valor: "",
+
+    parcelas: "",
+
+    valorParcela: "",
+
+    mes: "",
+
+    prioridade: "Média"
+
+  });
+
+  const [comprando, setComprando] = useState(null);
+
+  const [margem, setMargem] = useState(String(cfg.margemDesejo));
+
+  const mesesOpcoes = Array.from({
+
+    length: 12
+
+  }, (_, i) => addMeses(mes, i));
+
+  useEffect(() => {
+
+    setMargem(String(cfg.margemDesejo));
+
+  }, [cfg.margemDesejo]);
+
+  function limpar() {
+
+    setForm({
+
+      id: null,
+
+      nome: "",
+
+      valor: "",
+
+      parcelas: "",
+
+      valorParcela: "",
+
+      mes: "",
+
+      prioridade: "Média"
+
+    });
+
+  }
+
+  function salvar() {
+
+    const v = parseValor(form.valor);
+
+    if (!form.nome.trim() || !(v > 0)) return;
+
+    const item = {
+
+      id: form.id || uid(),
+
+      nome: form.nome.trim(),
+
+      valor: v,
+
+      parcelas: Math.max(0, Math.round(parseValor(form.parcelas) || 0)),
+
+      valorParcela: parseValor(form.valorParcela) || 0,
+
+      mes: form.mes,
+
+      prioridade: form.prioridade,
+
+      comprado: false
+
+    };
+
+    const lista = form.id ? todos.map(d => d.id === form.id ? Object.assign({}, d, item) : d) : todos.concat([item]);
+
+    salvarDesejos(lista);
+
+    limpar();
+
+  }
+
+  function editar(d) {
+
+    setForm({
+
+      id: d.id,
+
+      nome: d.nome,
+
+      valor: String(d.valor).replace(".", ","),
+
+      parcelas: d.parcelas ? String(d.parcelas) : "",
+
+      valorParcela: d.valorParcela ? String(d.valorParcela).replace(".", ",") : "",
+
+      mes: d.mes || "",
+
+      prioridade: d.prioridade || "Média"
+
+    });
+
+    window.scrollTo({
+
+      top: 0,
+
+      behavior: "smooth"
+
+    });
+
+  }
+
+  function excluir(d) {
+
+    if (window.confirm("Excluir o desejo \"" + d.nome + "\"?")) salvarDesejos(todos.filter(x => x.id !== d.id));
+
+  }
+
+  function salvarMargem() {
+
+    salvarConfig({
+
+      margemDesejo: Math.max(0, parseValor(margem) || 0)
+
+    });
+
+  }
+
+  return /*#__PURE__*/React.createElement("div", {
+
+    className: "coluna"
+
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "cartao"
+
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "cartao-topo"
+
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", null, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "sino",
+
+    tamanho: 16
+
+  }), " Pague primeiro"), /*#__PURE__*/React.createElement("p", {
+
+    className: "sub"
+
+  }, "Prioridade: atrasadas \u2192 essenciais ou com multa \u2192 fatura do cart\xE3o \u2192 vencimento mais pr\xF3ximo \u2192 resto")), /*#__PURE__*/React.createElement(Etiqueta, {
+
+    cor: "vermelha"
+
+  }, prioridades.length, " em aberto")), prioridades.length === 0 ? /*#__PURE__*/React.createElement(Vazio, {
+
+    emoji: "\uD83C\uDF3F",
+
+    titulo: "Nada pendente",
+
+    texto: "Nenhuma conta em aberto neste m\xEAs. \uD83D\uDC3E"
+
+  }) : /*#__PURE__*/React.createElement("div", {
+
+    className: "lista-limpa"
+
+  }, prioridades.map((c, i) => /*#__PURE__*/React.createElement(LinhaPrioridade, {
+
+    key: c.id,
+
+    item: c,
+
+    indice: i,
+
+    dados: dados,
+
+    editarItemFixo: editarItemFixo
+
+  }))), /*#__PURE__*/React.createElement("p", {
+
+    className: "aviso-discreto"
+
+  }, "Sugest\xF5es baseadas nos valores lan\xE7ados; mantenha saldo, contas e entradas atualizados.")), /*#__PURE__*/React.createElement("div", {
+
+    className: "cartao"
+
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "cartao-topo"
+
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", null, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "cofre",
+
+    tamanho: 16
+
+  }), " Lista de desejos"), /*#__PURE__*/React.createElement("p", {
+
+    className: "sub"
+
+  }, "O app analisa os pr\xF3ximos 6 meses e diz se cabe - sem mexer no seu saldo")), /*#__PURE__*/React.createElement("span", {
+
+    className: "linha-flex",
+
+    style: {
+
+      gap: 5
+
+    }
+
+  }, /*#__PURE__*/React.createElement("span", {
+
+    className: "texto-fraco",
+
+    style: {
+
+      fontSize: 10.5,
+
+      fontWeight: 800
+
+    }
+
+  }, "Margem"), /*#__PURE__*/React.createElement("input", {
+
+    className: "input input-parcela",
+
+    inputMode: "numeric",
+
+    value: margem,
+
+    onChange: e => setMargem(e.target.value),
+
+    onBlur: salvarMargem,
+
+    "aria-label": "Margem de seguran\xE7a em %"
+
+  }), /*#__PURE__*/React.createElement("span", {
+
+    className: "texto-fraco",
+
+    style: {
+
+      fontSize: 10.5,
+
+      fontWeight: 800
+
+    }
+
+  }, "%"))), /*#__PURE__*/React.createElement("div", {
+
+    className: "formulario",
+
+    style: {
+
+      marginBottom: 12
+
+    }
+
+  }, /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-campos"
+
+  }, /*#__PURE__*/React.createElement(Campo, {
+
+    label: "Nome"
+
+  }, /*#__PURE__*/React.createElement("input", {
+
+    className: "input",
+
+    placeholder: "Ex.: celular novo",
+
+    value: form.nome,
+
+    onChange: e => setForm(Object.assign({}, form, {
+
+      nome: e.target.value
+
+    }))
+
+  })), /*#__PURE__*/React.createElement(Campo, {
+
+    label: "Valor \xE0 vista (R$)"
+
+  }, /*#__PURE__*/React.createElement("input", {
+
+    className: "input",
+
+    inputMode: "decimal",
+
+    placeholder: "0,00",
+
+    value: form.valor,
+
+    onChange: e => setForm(Object.assign({}, form, {
+
+      valor: e.target.value
+
+    }))
+
+  }))), /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-campos tres"
+
+  }, /*#__PURE__*/React.createElement(Campo, {
+
+    label: "Parcelas (opcional)"
+
+  }, /*#__PURE__*/React.createElement("input", {
+
+    className: "input",
+
+    inputMode: "numeric",
+
+    placeholder: "Ex.: 10",
+
+    value: form.parcelas,
+
+    onChange: e => setForm(Object.assign({}, form, {
+
+      parcelas: e.target.value
+
+    }))
+
+  })), /*#__PURE__*/React.createElement(Campo, {
+
+    label: "Valor da parcela (R$)"
+
+  }, /*#__PURE__*/React.createElement("input", {
+
+    className: "input",
+
+    inputMode: "decimal",
+
+    placeholder: "0,00",
+
+    value: form.valorParcela,
+
+    onChange: e => setForm(Object.assign({}, form, {
+
+      valorParcela: e.target.value
+
+    }))
+
+  })), /*#__PURE__*/React.createElement(Campo, {
+
+    label: "M\xEAs desejado"
+
+  }, /*#__PURE__*/React.createElement("select", {
+
+    className: "input",
+
+    value: form.mes,
+
+    onChange: e => setForm(Object.assign({}, form, {
+
+      mes: e.target.value
+
+    }))
+
+  }, /*#__PURE__*/React.createElement("option", {
+
+    value: ""
+
+  }, "Sem prefer\xEAncia"), mesesOpcoes.map(m => /*#__PURE__*/React.createElement("option", {
+
+    key: m,
+
+    value: m
+
+  }, rotuloMes(m)))))), /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-campos"
+
+  }, /*#__PURE__*/React.createElement(Campo, {
+
+    label: "Prioridade"
+
+  }, /*#__PURE__*/React.createElement("select", {
+
+    className: "input",
+
+    value: form.prioridade,
+
+    onChange: e => setForm(Object.assign({}, form, {
+
+      prioridade: e.target.value
+
+    }))
+
+  }, ["Alta", "Média", "Baixa"].map(p => /*#__PURE__*/React.createElement("option", {
+
+    key: p,
+
+    value: p
+
+  }, p)))), /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-flex",
+
+    style: {
+
+      alignItems: "flex-end",
+
+      gap: 6
+
+    }
+
+  }, /*#__PURE__*/React.createElement(Botao, {
+
+    variante: "verde",
+
+    className: "btn-mini",
+
+    onClick: salvar,
+
+    disabled: !form.nome.trim() || !(parseValor(form.valor) > 0)
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "mais",
+
+    tamanho: 13
+
+  }), " ", form.id ? "Salvar desejo" : "Adicionar desejo"), form.id && /*#__PURE__*/React.createElement(Botao, {
+
+    variante: "ghost",
+
+    className: "btn-mini",
+
+    onClick: limpar
+
+  }, "Cancelar")))), abertos.length === 0 ? /*#__PURE__*/React.createElement(Vazio, {
+
+    emoji: "\uD83C\uDF81",
+
+    titulo: "Nenhum desejo ainda",
+
+    texto: "Cadastre o que voc\xEA quer comprar e o app diz se j\xE1 d\xE1."
+
+  }) : /*#__PURE__*/React.createElement("div", {
+
+    className: "desejos-lista"
+
+  }, abertos.map(d => {
+
+    const an = analisarDesejo(d, dados, mes, cfg.margemDesejo);
+
+    return /*#__PURE__*/React.createElement("div", {
+
+      className: "desejo",
+
+      key: d.id
+
+    }, /*#__PURE__*/React.createElement("div", {
+
+      className: "desejo-topo"
+
+    }, /*#__PURE__*/React.createElement("b", null, d.nome), /*#__PURE__*/React.createElement(Etiqueta, {
+
+      cor: d.prioridade === "Alta" ? "vermelha" : d.prioridade === "Baixa" ? "cinza" : "amarela"
+
+    }, d.prioridade), /*#__PURE__*/React.createElement("span", {
+
+      className: "desejo-valor"
+
+    }, brl(d.valor))), /*#__PURE__*/React.createElement("div", {
+
+      className: "desejo-status st-" + an.statusId
+
+    }, an.titulo), /*#__PURE__*/React.createElement("p", {
+
+      className: "desejo-porque"
+
+    }, an.porque, an.comparacao ? " " + an.comparacao : "", an.fonte ? " " + an.fonte + "." : "", d.mes ? " (Você queria em " + rotuloMes(d.mes) + ".)" : ""), /*#__PURE__*/React.createElement("div", {
+
+      className: "linha-flex"
+
+    }, /*#__PURE__*/React.createElement(Botao, {
+
+      variante: "suave",
+
+      className: "btn-mini",
+
+      onClick: () => editar(d)
+
+    }, /*#__PURE__*/React.createElement(Icone, {
+
+      nome: "lapis",
+
+      tamanho: 12
+
+    }), " Editar"), /*#__PURE__*/React.createElement(Botao, {
+
+      variante: "ghost",
+
+      className: "btn-mini",
+
+      onClick: () => excluir(d)
+
+    }, /*#__PURE__*/React.createElement(Icone, {
+
+      nome: "lixo",
+
+      tamanho: 12
+
+    }), " Excluir"), /*#__PURE__*/React.createElement(Botao, {
+
+      variante: "verde",
+
+      className: "btn-mini",
+
+      onClick: () => setComprando(comprando === d.id ? null : d.id)
+
+    }, /*#__PURE__*/React.createElement(Icone, {
+
+      nome: "ok",
+
+      tamanho: 12
+
+    }), " Comprei")), comprando === d.id && /*#__PURE__*/React.createElement("div", {
+
+      className: "pago-com"
+
+    }, /*#__PURE__*/React.createElement("span", null, "Comprou com:"), /*#__PURE__*/React.createElement(Botao, {
+
+      variante: "verde",
+
+      className: "btn-mini",
+
+      onClick: () => {
+
+        setComprando(null);
+
+        comprarDesejo(d, "debito");
+
+      }
+
+    }, "D\xE9bito"), /*#__PURE__*/React.createElement(Botao, {
+
+      variante: "suave",
+
+      className: "btn-mini",
+
+      onClick: () => {
+
+        setComprando(null);
+
+        comprarDesejo(d, "cartao");
+
+      }
+
+    }, "Cart\xE3o de cr\xE9dito"), /*#__PURE__*/React.createElement("button", {
+
+      className: "btn-icone btn-icone-pequeno",
+
+      onClick: () => setComprando(null),
+
+      title: "Cancelar"
+
+    }, /*#__PURE__*/React.createElement(Icone, {
+
+      nome: "fechar",
+
+      tamanho: 12
+
+    }))));
+
+  })), comprados.length > 0 && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+
+    className: "tl-titulo"
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "ok",
+
+    tamanho: 12
+
+  }), " Comprados"), /*#__PURE__*/React.createElement("div", {
+
+    className: "lista-limpa"
+
+  }, comprados.map(d => /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-item apagado",
+
+    key: d.id
+
+  }, /*#__PURE__*/React.createElement("span", {
+
+    className: "linha-bolinha pago"
+
+  }), /*#__PURE__*/React.createElement("div", {
+
+    className: "linha-info"
+
+  }, /*#__PURE__*/React.createElement("b", null, d.nome), /*#__PURE__*/React.createElement("span", null, brl(d.valor), " \xB7 ", d.origemCompra === "cartao" ? "no cartão" : "no débito")), /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-icone btn-icone-pequeno",
+
+    title: "Excluir",
+
+    onClick: () => excluir(d)
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "lixo",
+
+    tamanho: 12
+
+  })))))), /*#__PURE__*/React.createElement("p", {
+
+    className: "aviso-discreto"
+
+  }, "Sugest\xF5es baseadas nos valores lan\xE7ados; mantenha saldo, contas e entradas atualizados.")));
+
+}
+
+
+
+/* =========================================================
+
    ABA: VISÃO GERAL - cenários do mês, contas e recebimentos
 
    ========================================================= */
@@ -4487,6 +5751,8 @@ function TelaGeral({
   dados,
 
   mes,
+
+  irPara,
 
   atualizarFechamento,
 
@@ -4788,7 +6054,19 @@ function TelaGeral({
 
     className: res.tudo >= 0 ? "texto-verde" : "texto-vermelho"
 
-  }, brl(res.tudo)), "."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "A diferen\xE7a entre os dois \xE9 ", brl(res.diferenca), ":"), " \xE9 exatamente a soma dos \u201Ctalvez\u201D ainda n\xE3o confirmados. N\xE3o \xE9 conta nem d\xEDvida, \xE9 s\xF3 o peso das entradas incertas."))), /*#__PURE__*/React.createElement("div", {
+  }, brl(res.tudo)), "."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "A diferen\xE7a entre os dois \xE9 ", brl(res.diferenca), ":"), " \xE9 exatamente a soma dos \u201Ctalvez\u201D ainda n\xE3o confirmados. N\xE3o \xE9 conta nem d\xEDvida, \xE9 s\xF3 o peso das entradas incertas.")), /*#__PURE__*/React.createElement("p", {
+
+    className: "resumo-desejos"
+
+  }, "Desejos que j\xE1 d\xE1 para comprar: ", /*#__PURE__*/React.createElement("b", null, desejosProntos(dados, mes)))), /*#__PURE__*/React.createElement(CartaoPaguePrimeiro, {
+
+    dados: dados,
+
+    mes: mes,
+
+    irPara: irPara
+
+  }), /*#__PURE__*/React.createElement("div", {
 
     className: "cartao"
 
@@ -5646,21 +6924,23 @@ function TelaLancar({
 
   notify,
 
-  irPara
+  irPara,
+
+  preenchimento
 
 }) {
 
   const [modo, setModo] = useState(modoInicial === "entrada" ? "entrada" : "conta");
 
-  const [nome, setNome] = useState("");
+  const [nome, setNome] = useState(preenchimento ? preenchimento.nome : "");
 
-  const [valor, setValor] = useState("");
+  const [valor, setValor] = useState(preenchimento ? preenchimento.valor : "");
 
   const [data, setData] = useState(hojeISO());
 
   const [certa, setCerta] = useState(true);
 
-  const [origem, setOrigem] = useState("");
+  const [origem, setOrigem] = useState(preenchimento ? preenchimento.origem : "");
 
   function enviar(e) {
 
@@ -7670,7 +8950,7 @@ function TelaDicas() {
 
 
 
-const VERSAO_APP = "2026-12-11";
+const VERSAO_APP = "2026-12-13";
 
 const ABAS = [{
 
@@ -7719,6 +8999,18 @@ const ABAS = [{
   titulo: "Calendário",
 
   sub: "O que vence, o que está devendo e o que entra"
+
+}, {
+
+  id: "planejar",
+
+  nome: "Planejar",
+
+  icone: "cofre",
+
+  titulo: "Planejar",
+
+  sub: "O que pagar primeiro e o que você quer comprar"
 
 }, {
 
@@ -7866,6 +9158,8 @@ function App() {
 
   const [lancarModo, setLancarModo] = useState("gasto");
 
+  const [lancarPreenchimento, setLancarPreenchimento] = useState(null);
+
   const [aviso, setAviso] = useState(null);
 
   const timerAviso = useRef(null);
@@ -7977,6 +9271,8 @@ function App() {
   function abrirLancar(modo) {
 
     setLancarModo(modo);
+
+    setLancarPreenchimento(null);
 
     irPara("lancar");
 
@@ -8664,6 +9960,60 @@ function App() {
 
   }
 
+  function salvarDesejos(lista) {
+
+    setDados(d => Object.assign({}, d, {
+
+      desejos: lista
+
+    }));
+
+  }
+
+  function salvarConfig(mudancas) {
+
+    setDados(d => Object.assign({}, d, {
+
+      config: Object.assign({}, normalizarConfig(d), mudancas)
+
+    }));
+
+  }
+
+  function comprarDesejo(desejo, origem) {
+
+    setDados(d => Object.assign({}, d, {
+
+      desejos: normalizarDesejos(d).map(x => x.id === desejo.id ? Object.assign({}, x, {
+
+        comprado: true,
+
+        origemCompra: origem
+
+      }) : x)
+
+    }));
+
+    const card = dados.cards.length ? dados.cards[0].id : null;
+
+    setLancarPreenchimento({
+
+      nome: desejo.nome,
+
+      valor: String(desejo.valor).replace(".", ","),
+
+      origem: origem === "debito" ? "debito" : card ? "cartao:" + card : ""
+
+    });
+
+    setLancarModo("conta");
+
+    irPara("lancar");
+
+    notify("Desejo marcado como comprado. Complete o lançamento. 🐾");
+
+  }
+
   function zerarDados() {
 
     if (!window.confirm("Apagar todos os dados do app? Isso não pode ser desfeito.")) return;
@@ -8984,6 +10334,8 @@ function App() {
 
     mes: mes,
 
+    irPara: irPara,
+
     atualizarFechamento: atualizarFechamento,
 
     adicionarEntrada: adicionarEntrada,
@@ -9007,6 +10359,8 @@ function App() {
   }), aba === "lancar" && /*#__PURE__*/React.createElement(TelaLancar, {
 
     dados: dados,
+
+    preenchimento: lancarPreenchimento,
 
     adicionarEntrada: adicionarEntrada,
 
@@ -9047,6 +10401,20 @@ function App() {
     mes: mes,
 
     setMes: setMes
+
+  }), aba === "planejar" && /*#__PURE__*/React.createElement(TelaPlanejar, {
+
+    dados: dados,
+
+    mes: mes,
+
+    salvarDesejos: salvarDesejos,
+
+    salvarConfig: salvarConfig,
+
+    comprarDesejo: comprarDesejo,
+
+    editarItemFixo: editarItemFixo
 
   }), aba === "historico" && /*#__PURE__*/React.createElement(TelaHistorico, {
 

@@ -1,8 +1,13 @@
 # 🔄 ATUALIZAÇÃO - Snoopy Finanças
 
-**Data:** 11/12/2026 (inclui a correção do salvamento)
-**Versão do app:** 2026-12-11 (aparece embaixo do título de cada aba)
+**Data:** 13/12/2026
+**Versão do app:** 2026-12-13 (aparece embaixo do título de cada aba)
 **O que é:** atualização do app que já está publicado. **Não é uma publicação nova** - o endereço continua o mesmo.
+
+## Novidade desta versão
+- Aba **Planejar** com **Pague primeiro** (ordem de prioridade das contas + com o que pagar cada uma) e **Lista de desejos** (o app analisa os próximos 6 meses e diz se cabe à vista, parcelado ou se só com os "talvez").
+- Card "Pague primeiro" na Visão geral e a linha "Desejos que já dá para comprar".
+- Campo opcional "essencial" e "multa/juros" em cada conta (botões E e M).
 
 ## Correção desta versão
 - O salvamento agora é confirmado relendo o que foi gravado; se falhar, aparece um aviso vermelho na tela (antes falhava em silêncio).
