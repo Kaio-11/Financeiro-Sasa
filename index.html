@@ -4234,7 +4234,9 @@ function itensDoMes(dados, mes) {
 
       talvez: e.tipo === "talvez" && !e.confirmada,
 
-      confirmada: e.confirmada
+      confirmada: e.confirmada,
+
+      recebida: !!e.recebida
 
     });
 
@@ -5818,6 +5820,8 @@ function TelaGeral({
 
   const [pagando, setPagando] = useState(null);
 
+  const [recebendo, setRecebendo] = useState(null);
+
   useEffect(() => {
 
     setSaldo(String(f.saldoAtual).replace(".", ","));
@@ -6190,7 +6194,7 @@ function TelaGeral({
 
       confirmado: !e.confirmada
 
-    }) : marcarEntradaRecebida(e.id, mes),
+    }) : e.recebida ? marcarEntradaRecebida(e.id, mes) : setRecebendo(e.id),
 
     "aria-label": (e.tipo === "talvez" ? "Contar no cenário: " : "Recebida: ") + e.nome,
 
@@ -6230,7 +6234,53 @@ function TelaGeral({
 
     })
 
-  }, "encerrar")))), editando && editando.id === e.id && editando.grupo === "entradas" ? /*#__PURE__*/React.createElement("span", {
+  }, "encerrar"))), recebendo === e.id && /*#__PURE__*/React.createElement("div", {
+
+    className: "pago-com"
+
+  }, /*#__PURE__*/React.createElement("span", null, "Entrou no d\xE9bito?"), /*#__PURE__*/React.createElement(Botao, {
+
+    variante: "verde",
+
+    className: "btn-mini",
+
+    onClick: () => {
+
+      marcarEntradaRecebida(e.id, mes, "somar");
+
+      setRecebendo(null);
+
+    }
+
+  }, "Sim, somar"), /*#__PURE__*/React.createElement(Botao, {
+
+    variante: "ghost",
+
+    className: "btn-mini",
+
+    onClick: () => {
+
+      marcarEntradaRecebida(e.id, mes);
+
+      setRecebendo(null);
+
+    }
+
+  }, "J\xE1 somei antes"), /*#__PURE__*/React.createElement("button", {
+
+    className: "btn-icone btn-icone-pequeno",
+
+    onClick: () => setRecebendo(null),
+
+    title: "Cancelar"
+
+  }, /*#__PURE__*/React.createElement(Icone, {
+
+    nome: "fechar",
+
+    tamanho: 12
+
+  })))), editando && editando.id === e.id && editando.grupo === "entradas" ? /*#__PURE__*/React.createElement("span", {
 
     className: "linha-flex",
 
@@ -6418,7 +6468,7 @@ function TelaGeral({
 
     className: "input input-tipo",
 
-    value: ne.origem || "",
+    value: ne.origem || "vou",
 
     onChange: e => setNe(Object.assign({}, ne, {
 
@@ -6430,13 +6480,13 @@ function TelaGeral({
 
   }, /*#__PURE__*/React.createElement("option", {
 
-    value: ""
+    value: "vou"
 
-  }, "N\xE3o somar"), /*#__PURE__*/React.createElement("option", {
+  }, "Vou receber"), /*#__PURE__*/React.createElement("option", {
 
     value: "debito"
 
-  }, "D\xE9bito")), /*#__PURE__*/React.createElement(Botao, {
+  }, "J\xE1 entrou no d\xE9bito")), /*#__PURE__*/React.createElement(Botao, {
 
     variante: "verde",
 
@@ -6624,13 +6674,13 @@ function TelaGeral({
 
       onClick: () => {
 
-        marcarContaPaga(c.id, mes, "nenhum");
+        marcarContaPaga(c.id, mes, "ja");
 
         setPagando(null);
 
       }
 
-    }, "N\xE3o descontar"), /*#__PURE__*/React.createElement("button", {
+    }, "J\xE1 descontei antes"), /*#__PURE__*/React.createElement("button", {
 
       className: "btn-icone btn-icone-pequeno",
 
@@ -7134,13 +7184,13 @@ function TelaLancar({
 
   }, modo === "entrada" ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("option", {
 
-    value: ""
+    value: "vou"
 
-  }, "N\xE3o somar ao saldo"), /*#__PURE__*/React.createElement("option", {
+  }, "Vou receber"), /*#__PURE__*/React.createElement("option", {
 
     value: "debito"
 
-  }, "D\xE9bito (somar ao Saldo no d\xE9bito)")) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("option", {
+  }, "J\xE1 entrou no d\xE9bito")) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("option", {
 
     value: ""
 
@@ -9412,13 +9462,35 @@ function App() {
 
       if (e.origem === "debito") {
 
+        /* já entrou: soma uma vez e marca saldoAplicado */
+
+        const mesE = String(e.data || hojeISO()).slice(0, 7);
+
         nd = ajustarSaldo(nd, entrada.valor);
 
-        nd.fechamento.entradas = nd.fechamento.entradas.map(x => x.id === entrada.id ? Object.assign({}, x, {
+        const f2 = normalizarFechamento(nd);
 
-          efeitoSaldo: entrada.valor
+        nd.fechamento = Object.assign({}, f2, {
 
-        }) : x);
+          entradas: f2.entradas.map(x => x.id === entrada.id ? Object.assign({}, x, {
+
+            excecoes: Object.assign({}, x.excecoes, {
+
+              [mesE]: Object.assign({}, (x.excecoes || {})[mesE], {
+
+                recebida: true,
+
+                dataRecebimento: hojeISO(),
+
+                saldoAplicado: true
+
+              })
+
+            })
+
+          }) : x)
+
+        });
 
       }
 
@@ -9439,6 +9511,18 @@ function App() {
       let nd = Object.assign({}, d);
 
       if (entrada && entrada.efeitoSaldo) nd = ajustarSaldo(nd, -entrada.efeitoSaldo);
+
+      if (entrada) {
+
+        Object.keys(entrada.excecoes || {}).forEach(m => {
+
+          const ex = entrada.excecoes[m] || {};
+
+          if (ex.saldoAplicado) nd = ajustarSaldo(nd, -valorNoMes(entrada, m));else if (ex.efeitoSaldo) nd = ajustarSaldo(nd, -ex.efeitoSaldo);
+
+        });
+
+      }
 
       const f2 = normalizarFechamento(nd);
 
@@ -9514,7 +9598,7 @@ function App() {
 
   }
 
-  function marcarEntradaRecebida(id, mesEntrada) {
+  function marcarEntradaRecebida(id, mesEntrada, como) {
 
     setDados(d => {
 
@@ -9526,19 +9610,49 @@ function App() {
 
       const ex = Object.assign({}, (e.excecoes || {})[mesEntrada]);
 
-      const recebida = !ex.recebida;
-
-      ex.recebida = recebida;
-
       const v = valorNoMes(e, mesEntrada);
 
-      return Object.assign({}, d, {
+      /* marcador: só reverte o que este app aplicou uma vez */
 
-        fechamento: Object.assign({}, f, {
+      const aplicado = typeof ex.saldoAplicado === "boolean" ? ex.saldoAplicado : !!ex.efeitoSaldo;
 
-          saldoAtual: round2(f.saldoAtual + (recebida ? v : -v)),
+      let nd = Object.assign({}, d);
 
-          entradas: f.entradas.map(x => x.id === id ? Object.assign({}, x, {
+      if (ex.recebida) {
+
+        if (aplicado) nd = ajustarSaldo(nd, -v);
+
+        ex.recebida = false;
+
+        ex.dataRecebimento = null;
+
+        ex.saldoAplicado = false;
+
+        delete ex.efeitoSaldo;
+
+      } else {
+
+        ex.recebida = true;
+
+        ex.dataRecebimento = ex.dataRecebimento || hojeISO();
+
+        if (como === "somar" && !aplicado && !e.efeitoSaldo) {
+
+          nd = ajustarSaldo(nd, v);
+
+          ex.saldoAplicado = true;
+
+        }
+
+      }
+
+      const f2 = normalizarFechamento(nd);
+
+      return Object.assign({}, nd, {
+
+        fechamento: Object.assign({}, f2, {
+
+          entradas: f2.entradas.map(x => x.id === id ? Object.assign({}, x, {
 
             excecoes: Object.assign({}, x.excecoes, {
 
@@ -9580,19 +9694,41 @@ function App() {
 
       });
 
+      const mesC = String(c.vencimento || hojeISO()).slice(0, 7);
+
       if (c.origem === "debito") {
+
+        /* já saiu do saldo: entra como PAGA, desconta uma vez e marca saldoAplicado */
 
         nd = ajustarSaldo(nd, -conta.valor);
 
-        nd.fechamento.contas = nd.fechamento.contas.map(x => x.id === conta.id ? Object.assign({}, x, {
+        const f2 = normalizarFechamento(nd);
 
-          efeitoSaldo: conta.valor
+        nd.fechamento = Object.assign({}, f2, {
 
-        }) : x);
+          contas: f2.contas.map(x => x.id === conta.id ? Object.assign({}, x, {
+
+            excecoes: Object.assign({}, x.excecoes, {
+
+              [mesC]: Object.assign({}, (x.excecoes || {})[mesC], {
+
+                paga: true,
+
+                dataPagamento: hojeISO(),
+
+                saldoAplicado: true
+
+              })
+
+            })
+
+          }) : x)
+
+        });
 
       } else if (c.origem === "cartao" && c.cartaoId) {
 
-        nd = somarNaFatura(nd, c.cartaoId, String(c.vencimento || hojeISO()).slice(0, 7), conta.valor);
+        nd = somarNaFatura(nd, c.cartaoId, mesC, conta.valor);
 
       }
 
@@ -9620,7 +9756,7 @@ function App() {
 
         const ex = conta.excecoes[m] || {};
 
-        if (ex.efeitoSaldo) nd = ajustarSaldo(nd, ex.efeitoSaldo);
+        if (ex.efeitoSaldo) nd = ajustarSaldo(nd, ex.efeitoSaldo);else if (ex.saldoAplicado) nd = ajustarSaldo(nd, valorNoMes(conta, m));
 
         if (ex.creditoCartao) nd = somarNaFatura(nd, ex.creditoCartao.cartaoId, ex.creditoCartao.mes, -ex.creditoCartao.valor);
 
@@ -9644,7 +9780,7 @@ function App() {
 
   }
 
-  function marcarContaPaga(id, mesConta) {
+  function marcarContaPaga(id, mesConta, como, cartaoId) {
 
     setDados(d => {
 
@@ -9658,21 +9794,69 @@ function App() {
 
       const valor = valorNoMes(conta, mesConta);
 
-      const ex = Object.assign({}, (conta.excecoes || {})[mesConta], {
+      const ex = Object.assign({}, (conta.excecoes || {})[mesConta]);
 
-        paga: !pago,
+      const aplicado = typeof ex.saldoAplicado === "boolean" ? ex.saldoAplicado : !!ex.efeitoSaldo;
 
-        dataPagamento: !pago ? hojeISO() : null
+      let nd = Object.assign({}, d);
 
-      });
+      if (pago) {
 
-      return Object.assign({}, d, {
+        if (aplicado) nd = ajustarSaldo(nd, valor); /* desfaz uma única vez */
 
-        fechamento: Object.assign({}, f, {
+        if (ex.creditoCartao) nd = somarNaFatura(nd, ex.creditoCartao.cartaoId, ex.creditoCartao.mes, -ex.creditoCartao.valor);
 
-          saldoAtual: round2(f.saldoAtual - (!pago ? valor : -valor)),
+        ex.paga = false;
 
-          contas: f.contas.map(c => c.id === id ? Object.assign({}, c, {
+        ex.dataPagamento = null;
+
+        ex.saldoAplicado = false;
+
+        delete ex.efeitoSaldo;
+
+        delete ex.creditoCartao;
+
+      } else {
+
+        ex.paga = true;
+
+        ex.dataPagamento = ex.dataPagamento || hojeISO();
+
+        if (como === "debito" && !aplicado && !conta.efeitoSaldo) {
+
+          nd = ajustarSaldo(nd, -valor); /* desconta UMA vez */
+
+          ex.saldoAplicado = true;
+
+        } else if (como === "cartao" && cartaoId) {
+
+          const m = String(conta.vencimento || mesConta + "-01").slice(0, 7);
+
+          nd = somarNaFatura(nd, cartaoId, m, valor);
+
+          ex.creditoCartao = {
+
+            cartaoId,
+
+            mes: m,
+
+            valor
+
+          };
+
+        }
+
+        /* como "ja": só marca como paga, sem mexer no saldo */
+
+      }
+
+      const f2 = normalizarFechamento(nd);
+
+      return Object.assign({}, nd, {
+
+        fechamento: Object.assign({}, f2, {
+
+          contas: f2.contas.map(c => c.id === id ? Object.assign({}, c, {
 
             excecoes: Object.assign({}, c.excecoes, {
 

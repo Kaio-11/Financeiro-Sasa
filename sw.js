@@ -1,5 +1,5 @@
 // Snoopy Finanças - service worker (funciona offline depois da 1a visita)
-const CACHE = "snoopy-financas-6244d3fbed";
+const CACHE = "snoopy-financas-d408730362";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (evento) => {
