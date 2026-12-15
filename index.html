@@ -1503,6 +1503,18 @@ button.cc:hover{transform:translateY(-2px);box-shadow:0 22px 38px rgba(20,45,30,
 
 .reserva-total span{font-size:10.5px;font-weight:800;color:var(--tinta-3);text-transform:uppercase;letter-spacing:.06em;margin-left:6px}
 
+.pix-uso{display:flex;flex-direction:column;gap:2px;border-radius:10px;padding:8px 10px;margin:6px 0 8px;font-size:11px;font-weight:700}
+
+.pix-uso b{font-size:12px}
+
+.pix-uso small{font-size:10px;font-weight:600;opacity:.8}
+
+.pix-uso.ok{background:var(--verde-claro);color:var(--verde-escuro)}
+
+.pix-uso.cobre{background:var(--amarelo-claro);color:var(--amarelo-texto)}
+
+.pix-uso.parcial{background:var(--vermelho-claro);color:var(--vermelho)}
+
 `;
 
 
@@ -6299,7 +6311,29 @@ function TelaGeral({
 
     className: "reserva-total"
 
-  }, brl(totalLimite(dados)), /*#__PURE__*/React.createElement("span", null, "dispon\xEDvel em Pix cr\xE9dito")), /*#__PURE__*/React.createElement("div", {
+  }, brl(totalLimite(dados)), /*#__PURE__*/React.createElement("span", null, "dispon\xEDvel em Pix cr\xE9dito")), (() => {
+
+    const cen = resumoFechamento(dados, mes);
+
+    const pixTotal = totalLimite(dados);
+
+    const falta = Number(cen.faltaCerto) || 0;
+
+    const precisa = falta > 0;
+
+    const classe = !precisa ? "ok" : pixTotal >= falta ? "cobre" : "parcial";
+
+    const titulo = !precisa ? "Não precisa usar este mês" : pixTotal >= falta ? "Usável se precisar" : pixTotal > 0 ? "Usável em parte" : "Sem Pix crédito disponível";
+
+    const detalhe = !precisa ? "Sobra prevista de " + brl(cen.certo) : "Falta " + brl(falta) + " no mês \xB7 Pix cr\xE9dito: " + brl(pixTotal);
+
+    return React.createElement("div", {
+
+      className: "pix-uso " + classe
+
+    }, React.createElement("b", null, titulo), React.createElement("span", null, detalhe), React.createElement("small", null, "É cr\xE9dito: use s\xF3 se precisar."));
+
+  })(), /*#__PURE__*/React.createElement("div", {
 
     className: "fontes-reserva"
 
@@ -6399,29 +6433,7 @@ function TelaGeral({
 
     }))
 
-  }), /*#__PURE__*/React.createElement("select", {
-
-    className: "input input-tipo",
-
-    value: novaFonte.tipo,
-
-    onChange: e => setNovaFonte(Object.assign({}, novaFonte, {
-
-      tipo: e.target.value
-
-    })),
-
-    "aria-label": "Tipo da fonte"
-
-  }, /*#__PURE__*/React.createElement("option", {
-
-    value: "guardado"
-
-  }, "Guardado"), /*#__PURE__*/React.createElement("option", {
-
-    value: "limite"
-
-  }, "Limite")), /*#__PURE__*/React.createElement(Botao, {
+  }), /*#__PURE__*/React.createElement(Botao, {
 
     variante: "verde",
 
