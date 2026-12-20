@@ -1381,6 +1381,10 @@ button.cc:hover{transform:translateY(-2px);box-shadow:0 22px 38px rgba(20,45,30,
 
 .cal-dia.alerta{border-color:#F3C3C3;background:#FFF9F9}
 
+.cal-dia.periodo-inicio{border-color:var(--verde);border-width:2px}
+
+.cal-dia.periodo-fim{border-color:var(--vermelho);border-width:2px}
+
 .cal-num{font-size:11px;font-weight:800;line-height:1}
 
 .cal-pontos{display:flex;gap:3px;flex-wrap:wrap}
@@ -3973,6 +3977,195 @@ function resumoFechamento(dados, mes) {
 
 }
 
+/* ---------- período de pagamento (do dia do recebimento até a véspera do próximo) ---------- */
+
+function configDiaRecebimento(d) {
+
+  const c = d && d.config || {};
+
+  const n = Math.round(Number(c.diaRecebimento));
+
+  return n >= 1 && n <= 31 ? n : 25;
+
+}
+
+function diaNoMesISO(ano, mes, dia) {
+
+  const ultimo = new Date(ano, mes, 0).getDate();
+
+  return ano + "-" + String(mes).padStart(2, "0") + "-" + String(Math.min(Math.max(1, dia), ultimo)).padStart(2, "0");
+
+}
+
+function diaAnteriorISO(iso) {
+
+  const d = new Date(iso + "T00:00:00");
+
+  d.setDate(d.getDate() - 1);
+
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+
+}
+
+function periodoDoMes(dados, mesInicio, offset) {
+
+  const dia = configDiaRecebimento(dados);
+
+  const base = addMeses(mesInicio, offset || 0);
+
+  const p1 = partesMes(base);
+
+  const p2 = partesMes(addMeses(base, 1));
+
+  const inicio = diaNoMesISO(p1.ano, p1.mes, dia);
+
+  const proximo = diaNoMesISO(p2.ano, p2.mes, dia);
+
+  return {
+    inicio,
+    fim: diaAnteriorISO(proximo),
+    proximo,
+    dia,
+    mesInicio: base
+  };
+
+}
+
+function periodoAtual(dados, offset) {
+
+  const hoje = hojeISO();
+
+  const dia = configDiaRecebimento(dados);
+
+  const mesHoje = hoje.slice(0, 7);
+
+  const p = partesMes(mesHoje);
+
+  const inicioEsteMes = diaNoMesISO(p.ano, p.mes, dia);
+
+  const mesInicio = hoje >= inicioEsteMes ? mesHoje : addMeses(mesHoje, -1);
+
+  return periodoDoMes(dados, mesInicio, offset);
+
+}
+
+function contasPendentesPeriodo(dados, periodo) {
+
+  const lista = [];
+
+  let m = addMeses(periodo.mesInicio, -12);
+
+  const mesFim = String(periodo.fim).slice(0, 7);
+
+  while (m <= mesFim) {
+
+    contasDoMes(dados, m).forEach(c => {
+
+      if (c.pagaMes) return;
+
+      if (String(c.vencimentoMes) > periodo.fim) return;
+
+      lista.push({
+        id: "c-" + c.id + "-" + m,
+        nome: c.nome,
+        valor: c.valorMes,
+        vencimento: c.vencimentoMes,
+        atrasada: String(c.vencimentoMes) < periodo.inicio,
+        origem: "conta"
+      });
+
+    });
+
+    m = addMeses(m, 1);
+
+  }
+
+  (dados.cards || []).forEach(card => {
+
+    let mm = addMeses(periodo.mesInicio, -12);
+
+    while (mm <= mesFim) {
+
+      const fat = faturaDoMes(dados, card.id, mm);
+
+      const venc = mm + "-" + String(Math.min(28, Math.max(1, Number(card.vencimento) || 10))).padStart(2, "0");
+
+      if (fat.pendente > 0 && !fat.paga && venc <= periodo.fim) {
+
+        lista.push({
+          id: "fat-" + card.id + "-" + mm,
+          nome: "Fatura " + card.nome,
+          valor: fat.pendente,
+          vencimento: venc,
+          atrasada: venc < periodo.inicio,
+          origem: "cartao"
+        });
+
+      }
+
+      mm = addMeses(mm, 1);
+
+    }
+
+  });
+
+  return lista.sort((a, b) => (a.atrasada === b.atrasada ? String(a.vencimento).localeCompare(String(b.vencimento)) : a.atrasada ? -1 : 1));
+
+}
+
+function resumoPeriodo(dados, periodo) {
+
+  const f = normalizarFechamento(dados);
+
+  const contas = contasPendentesPeriodo(dados, periodo);
+
+  const contasTotal = round2(contas.reduce((s, c) => s + c.valor, 0));
+
+  const entradas = [];
+
+  let m = periodo.mesInicio;
+
+  const mesFim = String(periodo.fim).slice(0, 7);
+
+  while (m <= mesFim) {
+
+    entradasDoMes(dados, m).forEach(e => {
+
+      if (e.recebida) return;
+
+      if (String(e.dataMes) < periodo.inicio) return;
+
+      if (String(e.dataMes) > periodo.fim) return;
+
+      entradas.push(e);
+
+    });
+
+    m = addMeses(m, 1);
+
+  }
+
+  const recebCerto = round2(entradas.filter(e => e.confirmada).reduce((s, e) => s + e.valorMes, 0));
+
+  const recebTalvez = round2(entradas.filter(e => e.tipo === "talvez" && !e.confirmada).reduce((s, e) => s + e.valorMes, 0));
+
+  const certo = round2(f.saldoAtual + recebCerto - contasTotal);
+
+  const tudo = round2(certo + recebTalvez);
+
+  return {
+    contas,
+    contasTotal,
+    recebCerto,
+    recebTalvez,
+    certo,
+    tudo,
+    diferenca: recebTalvez,
+    saldoAtual: f.saldoAtual
+  };
+
+}
+
 
 
 /* ---------- status e cobertura das contas ---------- */
@@ -4745,13 +4938,15 @@ function TelaCalendario({
 
   const hoje = new Date();
 
+  const periodo = periodoAtual(dados, 0);
+
   const ehMesAtual = hoje.getFullYear() === ano && hoje.getMonth() + 1 === m;
 
   const [diaSel, setDiaSel] = useState(ehMesAtual ? hoje.getDate() : null);
 
   const saidas = round2(itens.filter(i => i.tipo === "saida" && !i.paga).reduce((s, i) => s + i.valor, 0));
 
-  const entradas = round2(itens.filter(i => i.tipo === "entrada" && !i.talvez).reduce((s, i) => s + i.valor, 0));
+  const entradas = round2(itens.filter(i => i.tipo === "entrada" && !i.talvez && !i.recebida).reduce((s, i) => s + i.valor, 0));
 
   const pagos = round2(itens.filter(i => i.tipo === "saida" && i.paga).reduce((s, i) => s + i.valor, 0));
 
@@ -4857,11 +5052,13 @@ function TelaCalendario({
 
     const ehHoje = ehMesAtual && dia === hoje.getDate();
 
+    const isoDia = ano + "-" + String(m).padStart(2, "0") + "-" + String(dia).padStart(2, "0");
+
     return /*#__PURE__*/React.createElement("button", {
 
       key: dia,
 
-      className: "cal-dia" + (ehHoje ? " hoje" : "") + (diaSel === dia ? " sel" : "") + (alerta ? " alerta" : ""),
+      className: "cal-dia" + (ehHoje ? " hoje" : "") + (diaSel === dia ? " sel" : "") + (alerta ? " alerta" : "") + (isoDia === periodo.inicio ? " periodo-inicio" : "") + (isoDia === periodo.fim ? " periodo-fim" : ""),
 
       onClick: () => setDiaSel(diaSel === dia ? null : dia),
 
@@ -4905,7 +5102,11 @@ function TelaCalendario({
 
     className: "etiqueta et-cinza"
 
-  }, "Pago: ", brl(pagos)))), /*#__PURE__*/React.createElement("div", {
+  }, "Pago: ", brl(pagos)), /*#__PURE__*/React.createElement("span", {
+
+    className: "etiqueta et-cinza"
+
+  }, "Per\xEDodo: ", String(periodo.inicio).slice(8, 10), "/", String(periodo.inicio).slice(5, 7), " a ", String(periodo.fim).slice(8, 10), "/", String(periodo.fim).slice(5, 7)))), /*#__PURE__*/React.createElement("div", {
 
     className: "cartao"
 
@@ -5867,6 +6068,223 @@ function statusCor(st) {
 
 }
 
+function CartaoPeriodo({
+
+  dados,
+
+  salvarConfig
+
+}) {
+
+  const [offset, setOffset] = useState(0);
+
+  const diaConfig = configDiaRecebimento(dados);
+
+  const [dia, setDia] = useState(String(diaConfig));
+
+  useEffect(() => {
+
+    setDia(String(diaConfig));
+
+  }, [diaConfig]);
+
+  const periodo = periodoAtual(dados, offset);
+
+  const res = resumoPeriodo(dados, periodo);
+
+  const dd = iso => String(iso).slice(8, 10) + "/" + String(iso).slice(5, 7);
+
+  const nav = React.createElement("div", {
+
+    className: "linha-flex",
+
+    style: {
+      gap: 6,
+      alignItems: "center",
+      flexWrap: "wrap",
+      marginBottom: 8
+    }
+
+  }, React.createElement(Botao, {
+
+    variante: "ghost",
+
+    className: "btn-mini",
+
+    onClick: () => setOffset(offset - 1)
+
+  }, "\u25C0 Anterior"), React.createElement("b", {
+
+    style: {
+      fontSize: 12.5
+    }
+
+  }, dd(periodo.inicio), " a ", dd(periodo.fim)), React.createElement(Botao, {
+
+    variante: "ghost",
+
+    className: "btn-mini",
+
+    onClick: () => setOffset(offset + 1)
+
+  }, "Pr\u00F3ximo \u25B6"), offset !== 0 && React.createElement(Botao, {
+
+    variante: "suave",
+
+    className: "btn-mini",
+
+    onClick: () => setOffset(0)
+
+  }, "Atual"));
+
+  const frase = "Voc\u00EA recebeu no dia " + Number(periodo.inicio.slice(8, 10)) + ". Esse dinheiro precisa cobrir as contas at\u00E9 o dia " + Number(periodo.fim.slice(8, 10)) + ": " + brl(res.contasTotal) + ". " + (res.certo >= 0 ? "Sobra " + brl(res.certo) + "." : "Falta " + brl(-res.certo) + ".");
+
+  const cenarios = React.createElement("div", {
+
+    className: "cenarios"
+
+  }, React.createElement("div", {
+
+    className: "cenario " + (res.certo >= 0 ? "ok" : "ruim")
+
+  }, React.createElement("span", null, "S\u00F3 o certo"), React.createElement("b", null, brl(res.certo))), React.createElement("div", {
+
+    className: "cenario " + (res.tudo >= 0 ? "ok" : "ruim")
+
+  }, React.createElement("span", null, "Com tudo"), React.createElement("b", null, brl(res.tudo))), React.createElement("div", {
+
+    className: "cenario dif"
+
+  }, React.createElement("span", null, "Diferen\u00E7a (os \u201Ctalvez\u201D)"), React.createElement("b", null, brl(res.diferenca))));
+
+  const lista = React.createElement(React.Fragment, null, React.createElement("div", {
+
+    className: "tl-titulo",
+
+    style: {
+      marginTop: 12
+    }
+
+  }, React.createElement(Icone, {
+
+    nome: "descer",
+
+    tamanho: 12
+
+  }), " Voc\u00EA precisa pagar"), res.contas.length === 0 ? React.createElement("p", {
+
+    className: "cobertura ok",
+
+    style: {
+      margin: 0
+    }
+
+  }, "Nenhuma conta pendente neste per\u00EDodo.") : React.createElement("div", {
+
+    className: "lista-limpa"
+
+  }, res.contas.map(c => React.createElement("div", {
+
+    className: "linha-item",
+
+    key: c.id
+
+  }, React.createElement("div", {
+
+    className: "linha-info"
+
+  }, React.createElement("b", null, c.nome), React.createElement("span", null, "vence ", dd(c.vencimento), " \xB7 ", c.origem === "cartao" ? "fatura do cart\u00E3o" : "conta")), c.atrasada && React.createElement(Etiqueta, {
+
+    cor: "vermelha"
+
+  }, "ATRASADA"), React.createElement("b", {
+
+    className: "texto-vermelho",
+
+    style: {
+      fontSize: 12
+    }
+
+  }, "\u2212 ", brl(c.valor))))), React.createElement("div", {
+
+    className: "linha-flex",
+
+    style: {
+      justifyContent: "space-between",
+      fontWeight: 800,
+      fontSize: 12.5,
+      marginTop: 6
+    }
+
+  }, React.createElement("span", null, "Total a pagar"), React.createElement("b", {
+
+    className: "texto-vermelho"
+
+  }, brl(res.contasTotal))));
+
+  return React.createElement(Cartao, {
+
+    titulo: React.createElement(React.Fragment, null, React.createElement(Icone, {
+
+      nome: "historico",
+
+      tamanho: 15
+
+    }), " Per\u00EDodo de pagamento"),
+
+    sub: "Do dia do recebimento at\u00E9 a v\u00E9spera do pr\u00F3ximo",
+
+    extra: React.createElement("label", {
+
+      className: "linha-flex",
+
+      style: {
+        gap: 5,
+        alignItems: "center",
+        fontSize: 10.5,
+        fontWeight: 800
+      }
+
+    }, "Dia do recebimento", React.createElement("input", {
+
+      className: "input",
+
+      style: {
+        width: 64,
+        padding: "4px 6px",
+        fontSize: 12
+      },
+
+      inputMode: "numeric",
+
+      value: dia,
+
+      onChange: e => setDia(e.target.value),
+
+      onBlur: () => {
+
+        const n = Math.round(Number(dia));
+
+        if (n >= 1 && n <= 31) salvarConfig({
+
+          diaRecebimento: n
+
+        });else setDia(String(diaConfig));
+
+      },
+
+      "aria-label": "Dia do recebimento"
+
+    }))
+
+  }, nav, React.createElement("p", {
+
+    className: "fech-frase"
+
+  }, frase), cenarios, lista);
+
+}
+
 function TelaGeral({
 
   dados,
@@ -5876,6 +6294,8 @@ function TelaGeral({
   irPara,
 
   atualizarFechamento,
+
+  salvarConfig,
 
   adicionarEntrada,
 
@@ -6201,7 +6621,13 @@ function TelaGeral({
 
     className: "resumo-desejos"
 
-  }, "Desejos que j\xE1 d\xE1 para comprar: ", /*#__PURE__*/React.createElement("b", null, desejosProntos(dados, mes)))), /*#__PURE__*/React.createElement(CartaoPaguePrimeiro, {
+  }, "Desejos que j\xE1 d\xE1 para comprar: ", /*#__PURE__*/React.createElement("b", null, desejosProntos(dados, mes)))), /*#__PURE__*/React.createElement(CartaoPeriodo, {
+
+    dados: dados,
+
+    salvarConfig: salvarConfig
+
+  }), /*#__PURE__*/React.createElement(CartaoPaguePrimeiro, {
 
     dados: dados,
 
@@ -9203,15 +9629,15 @@ function TelaHistorico({
 
   const combina = texto => !termo || String(texto || "").toLowerCase().includes(termo);
 
-  const contas = f.contas.filter(c => String(c.vencimento).slice(0, 7) === mes && combina(c.nome)).sort((a, b) => String(a.vencimento).localeCompare(String(b.vencimento)));
+  const contas = contasDoMes(dados, mes).filter(c => combina(c.nome)).sort((a, b) => String(a.vencimentoMes).localeCompare(String(b.vencimentoMes)));
 
-  const entradas = f.entradas.filter(e => String(e.data).slice(0, 7) === mes && combina(e.nome)).sort((a, b) => String(a.data).localeCompare(String(b.data)));
+  const entradas = entradasDoMes(dados, mes).filter(e => combina(e.nome)).sort((a, b) => String(a.dataMes).localeCompare(String(b.dataMes)));
 
-  const pagas = round2(contas.filter(c => c.paga).reduce((s, c) => s + c.valor, 0));
+  const pagas = round2(contas.filter(c => c.pagaMes).reduce((s, c) => s + c.valorMes, 0));
 
-  const pendentes = round2(contas.filter(c => !c.paga).reduce((s, c) => s + c.valor, 0));
+  const pendentes = round2(contas.filter(c => !c.pagaMes).reduce((s, c) => s + c.valorMes, 0));
 
-  const recebidas = round2(entradas.filter(e => e.certa || e.marcada).reduce((s, e) => s + e.valor, 0));
+  const recebidas = round2(entradas.filter(e => e.recebida).reduce((s, e) => s + e.valorMes, 0));
 
   return /*#__PURE__*/React.createElement("div", {
 
@@ -9317,13 +9743,13 @@ function TelaHistorico({
 
   }, contas.map(c => /*#__PURE__*/React.createElement("div", {
 
-    className: "linha-item" + (c.paga ? " apagado" : ""),
+    className: "linha-item" + (c.pagaMes ? " apagado" : ""),
 
     key: c.id
 
   }, /*#__PURE__*/React.createElement("span", {
 
-    className: "linha-bolinha " + (c.paga ? "pago" : "saida")
+    className: "linha-bolinha " + (c.pagaMes ? "pago" : "saida")
 
   }), /*#__PURE__*/React.createElement("div", {
 
@@ -9331,13 +9757,13 @@ function TelaHistorico({
 
   }, /*#__PURE__*/React.createElement("b", {
 
-    className: c.paga ? "riscado" : ""
+    className: c.pagaMes ? "riscado" : ""
 
-  }, c.nome), /*#__PURE__*/React.createElement("span", null, dataCompleta(c.vencimento), " \xB7 ", c.paga ? "paga" : "a pagar", c.origem === "cartao" ? " · fatura" : "")), /*#__PURE__*/React.createElement("b", {
+  }, c.nome), /*#__PURE__*/React.createElement("span", null, dataCompleta(c.vencimentoMes), " \xB7 ", c.pagaMes ? "paga" : "a pagar", c.origem === "cartao" ? " · fatura" : "")), /*#__PURE__*/React.createElement("b", {
 
     className: "texto-vermelho"
 
-  }, "\u2212 ", brl(c.valor)), /*#__PURE__*/React.createElement("button", {
+  }, "\u2212 ", brl(c.valorMes)), /*#__PURE__*/React.createElement("button", {
 
     className: "btn-icone btn-icone-pequeno",
 
@@ -9395,15 +9821,15 @@ function TelaHistorico({
 
     className: "linha-info"
 
-  }, /*#__PURE__*/React.createElement("b", null, e.nome), /*#__PURE__*/React.createElement("span", null, dataCompleta(e.data), " \xB7 ", /*#__PURE__*/React.createElement(Etiqueta, {
+  }, /*#__PURE__*/React.createElement("b", null, e.nome), /*#__PURE__*/React.createElement("span", null, dataCompleta(e.dataMes), " \xB7 ", /*#__PURE__*/React.createElement(Etiqueta, {
 
-    cor: e.certa ? "verde" : "amarela"
+    cor: e.recebida || e.confirmada ? "verde" : "amarela"
 
-  }, e.certa ? "CERTA" : e.marcada ? "INCERTA (contando)" : "INCERTA"))), /*#__PURE__*/React.createElement("b", {
+  }, e.recebida ? "RECEBIDA" : e.tipo === "talvez" ? e.confirmada ? "CONFIRMADA" : "INCERTA" : "CERTA"))), /*#__PURE__*/React.createElement("b", {
 
     className: "texto-verde"
 
-  }, "+ ", brl(e.valor)), /*#__PURE__*/React.createElement("button", {
+  }, "+ ", brl(e.valorMes)), /*#__PURE__*/React.createElement("button", {
 
     className: "btn-icone btn-icone-pequeno",
 
@@ -10202,6 +10628,16 @@ function App() {
     setDados(d => Object.assign({}, d, {
 
       fechamento: Object.assign({}, normalizarFechamento(d), mudancas)
+
+    }));
+
+  }
+
+  function salvarConfig(mudancas) {
+
+    setDados(d => Object.assign({}, d, {
+
+      config: Object.assign({}, d.config, mudancas)
 
     }));
 
@@ -11880,6 +12316,8 @@ function App() {
     irPara: irPara,
 
     atualizarFechamento: atualizarFechamento,
+
+    salvarConfig: salvarConfig,
 
     adicionarEntrada: adicionarEntrada,
 
