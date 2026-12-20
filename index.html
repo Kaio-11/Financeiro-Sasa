@@ -4514,9 +4514,13 @@ function normalizarConfig(d) {
 
   const c = d && d.config || {};
 
+  const dia = Math.round(Number(c.diaRecebimento));
+
   return {
 
-    margemDesejo: typeof c.margemDesejo === "number" ? c.margemDesejo : 10
+    margemDesejo: typeof c.margemDesejo === "number" ? c.margemDesejo : 10,
+
+    diaRecebimento: dia >= 1 && dia <= 31 ? dia : 25
 
   };
 
@@ -11159,13 +11163,15 @@ function App() {
 
       let nd = Object.assign({}, d);
 
-      if (conta.efeitoSaldo) nd = ajustarSaldo(nd, conta.efeitoSaldo);
+      const temMarcador = Object.keys(conta.excecoes || {}).some(m => ((conta.excecoes || {})[m] || {}).saldoAplicado === true);
+
+      if (conta.efeitoSaldo && !temMarcador) nd = ajustarSaldo(nd, conta.efeitoSaldo);
 
       Object.keys(conta.excecoes || {}).forEach(m => {
 
         const ex = conta.excecoes[m] || {};
 
-        if (ex.efeitoSaldo) nd = ajustarSaldo(nd, ex.efeitoSaldo);else if (ex.saldoAplicado) nd = ajustarSaldo(nd, valorNoMes(conta, m));
+        if (ex.saldoAplicado) nd = ajustarSaldo(nd, valorNoMes(conta, m));else if (ex.efeitoSaldo) nd = ajustarSaldo(nd, ex.efeitoSaldo);
 
         if (ex.creditoCartao) nd = somarNaFatura(nd, ex.creditoCartao.cartaoId, ex.creditoCartao.mes, -ex.creditoCartao.valor);
 
